@@ -1,0 +1,35 @@
+id: lund
+name: Lund
+country: sweden
+location:
+  lat: 55.708
+  lon: 13.199
+wikidata: Q2167
+eurostat_code: SE013C
+universities:
+  - name: Lund University
+    url: https://www.lunduniversity.lu.se/
+rent:
+  kind: student_housing
+  low: 3350
+  high: 3350
+  currency: SEK
+  bills: unclear
+  description: Average corridor room at AF Bostäder, 2026
+  note: Charged nine months a year
+  source:
+    title: SFS Bostadsrapport 2026 (Swedish National Union of Students)
+    url: https://sfs.se/wp-content/uploads/2026/08/Bostadsrapport-2026.pdf
+    accessed: '2026-12-24'
+  low_eur: 300
+  high_eur: 300
+  eur_per_month: 300
+population:
+  value: 131591
+  year: 2025
+  source: Eurostat
+students: null
+survey: null
+climate:
+  january_c: 1
+  july_c: 17

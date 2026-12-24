@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { countries, type Country } from '../data/countries';
-import { countryUrl, euro } from '../lib/format';
+import { citiesIn } from '../data/cities';
+import { cityUrl, countryUrl, euro, withThe } from '../lib/format';
 import { usePassport, type Passport } from '../lib/passport';
 import './Budget.css';
 
@@ -121,6 +122,9 @@ export default function Budget() {
               </button>
             ))}
           </div>
+          <p className="hint">Rooms alone, for scale: {citiesIn(country.id).map((c, i) => (
+            <React.Fragment key={c.id}>{i > 0 && ', '}<a href={cityUrl(c.id)}>{c.name}</a> {euro(c.rent)}</React.Fragment>
+          ))}.</p>
           <Amount id="budget-fees" label="University fees" per="a year" value={fees} onChange={setFees} hint={`${country.fundedFeesBasis.replace(/\.$/, '')}.`} />
           {list !== funded && (
             <button type="button" className="btn fee-switch" onClick={() => setFees(fees === list ? funded : list)}>
@@ -151,7 +155,7 @@ export default function Budget() {
             <tr className="total"><th scope="row"><i className={left >= 0 ? 'part-left' : 'part-short'} />{left >= 0 ? 'Left over' : 'Shortfall'}</th><td className="num">{euro(left)}</td></tr>
           </tbody>
         </table>
-        <p><a href={countryUrl(country.id)}>Where the {country.name} figures come from</a></p>
+        <p><a href={countryUrl(country.id)}>Where the figures for {withThe(country.name)} come from</a></p>
       </section>
     </div>
   );

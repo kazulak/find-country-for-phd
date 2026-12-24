@@ -1,0 +1,232 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RoomBar from '../../components/RoomBar.astro';
+import { meta } from '../../data/countries';
+import { BILLS, cities, citiesIn, degrees, hours, people, RENT_KIND, SURVEY } from '../../data/cities';
+import { base, cityUrl, countryUrl, euro, flagUrl, withThe } from '../../lib/format';
+import { leftAfterRoom } from '../../../lib/score-engine.js';
+
+export async function getStaticPaths() {
+  return cities.map((city) => ({ params: { id: city.id }, props: { city } }));
+}
+
+const { city } = Astro.props;
+const kind = RENT_KIND[city.rentKind];
+const share = Math.round((city.rent / city.netIncome) * 100);
+const cheaper = cities.filter((c) => c.rent < city.rent).length;
+const sorted = [...cities].sort((a, b) => a.rent - b.rent);
+const [cheapest, dearest] = [sorted[0], sorted[sorted.length - 1]];
+const position = cheaper === 0 ? `No city here is cheaper than ${city.name}.`
+  : `${cheaper} of the other ${cities.length - 1} cities ${cheaper === 1 ? 'is' : 'are'} cheaper.`;
+const rentMax = Math.ceil(dearest.rent / 250) * 250;
+const rentTicks = Array.from({ length: rentMax / 250 + 1 }, (_, i) => i * 250);
+const barMax = Math.max(...citiesIn(city.countryId).map((c) => c.netIncome));
+const siblings = citiesIn(city.countryId);
+
+const surveyed = cities.filter((c) => c.survey);
+const middle = (key: keyof typeof SURVEY) => {
+  const values = surveyed.map((c) => c.survey![key]).sort((a, b) => a - b);
+  return values[Math.floor(values.length / 2)];
+};
+const tagline = [
+  `${people(city.population)} people${city.populationArea ? ` (${city.populationArea})` : ''}`,
+  city.students && `${city.students.per100} students for every 100 residents`,
+].filter(Boolean).join(' · ');
+const populationUrl = city.populationSource === 'Wikidata' ? `https://www.wikidata.org/wiki/${city.wikidata}` : meta.cities.population.url;
+const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== city.id).slice(0, 2);
+---
+
+<Layout
+  title={`Living in ${city.name} on PhD pay: rent and city life | PhD Europe`}
+  description={`A room in a shared flat in ${city.name} costs about ${euro(city.rent)} a month, ${share}% of typical PhD net pay in ${withThe(city.countryName)}. Universities, residents' survey and weather, with sources.`}
+>
+  <p class="crumbs"><a href={`${base}cities/`}>All cities</a> <a href={countryUrl(city.countryId)}><img class="flag" src={flagUrl(city.code)} alt="" width="27" height="18" />{city.countryName}</a></p>
+
+  <header>
+    <h1>{city.name}</h1>
+    <p class="tagline">{tagline}</p>
+  </header>
+
+  <section class="money" aria-labelledby="money-title">
+    <h2 id="money-title" class="sr-only">Monthly figures</h2>
+    <dl class="figures">
+      <div>
+        <dt>Room in a shared flat</dt>
+        <dd class="num">{euro(city.rent)}</dd>
+        <dd class="hint">{city.rentHigh > city.rentLow ? `Middle of ${euro(city.rentLow)}–${city.rentHigh.toLocaleString('en-GB')}, ${BILLS[city.rentBills]}` : BILLS[city.rentBills].replace('bills', 'Bills')}</dd>
+      </div>
+      <div>
+        <dt>Net PhD pay</dt>
+        <dd class="num">{euro(city.netIncome)}</dd>
+        <dd class="hint">{city.payStep ?? `First year, typical for ${withThe(city.countryName)}`}</dd>
+      </div>
+      {[true, false].map((isEu) => {
+        const left = leftAfterRoom(city, isEu);
+        const fees = isEu ? city.fundedFeesEU : city.fundedFeesNonEU;
+        return (
+          <div class={isEu ? 'only-eu' : 'only-noneu'}>
+            <dt>{left >= 0 ? 'Left after the room' : 'Falls short by'}</dt>
+            <dd class="num">{euro(Math.abs(left))}</dd>
+            <dd class="hint">{fees > 0 ? `After ${euro(fees)} a year in fees too. ` : ''}For food, transport and everything else</dd>
+          </div>
+        );
+      })}
+      <div>
+        <dt>Share of pay on rent</dt>
+        <dd class="num">{share}%</dd>
+        <dd class="hint">{position}</dd>
+      </div>
+    </dl>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-dots">
+        {cities.filter((c) => c.id !== city.id).map((c) => <i style={`left:${(c.rent / rentMax) * 100}%`}></i>)}
+        <i class="here" style={`left:${(city.rent / rentMax) * 100}%`}><b class={city.rent > rentMax * 0.75 ? 'flip' : undefined}>{city.name}</b></i>
+      </div>
+      <div class="axis small muted">{rentTicks.map((t) => <span style={`left:${(t / rentMax) * 100}%`}>{euro(t)}</span>)}</div>
+    </div>
+    <p class="small muted">Each dot is a city's room price, from <a href={cityUrl(cheapest.id)}>{cheapest.name}</a> at {euro(cheapest.rent)} to <a href={cityUrl(dearest.id)}>{dearest.name}</a> at {euro(dearest.rent)}.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href={`${base}compare/cities/?c=${[city.id, ...others].join(',')}`}>Compare {city.name} with other cities</a>
+      <a class="btn" href={`${base}budget/?c=${city.countryId}`}>Work out a budget</a>
+    </p>
+  </section>
+
+  <div class="columns">
+    <div class="main-col">
+      <section>
+        <h2>What residents say</h2>
+        {city.survey ? (
+          <>
+            <ul class="plain-list survey">
+              {Object.entries(SURVEY).map(([key, label]) => {
+                const value = city.survey![key as keyof typeof SURVEY];
+                const typical = middle(key as keyof typeof SURVEY);
+                return (
+                  <li>
+                    <span class="q">{label}</span>
+                    <span class="bar" aria-hidden="true"><i style={`width:${value}%`}></i><b style={`left:${typical}%`}></b></span>
+                    <span class="num"><strong>{value}%</strong> <span class="muted">typical {typical}%</span></span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="small muted">Share of residents who agree. "Typical" is the middle of the {surveyed.length} cities here that Eurostat surveyed in {meta.cities.survey.year}; the line marks it.</p>
+          </>
+        ) : <p>No data. Eurostat's survey of residents does not cover {city.name}.</p>}
+      </section>
+
+      <section>
+        <h2>Weather and daylight</h2>
+        <dl class="facts">
+          <div><dt>January</dt><dd>{degrees(city.climate.winterC)} on average, day and night</dd></div>
+          <div><dt>July</dt><dd>{degrees(city.climate.summerC)} on average, day and night</dd></div>
+          <div><dt>Shortest day</dt><dd>{hours(city.shortestDay)} of daylight in late December</dd></div>
+        </dl>
+      </section>
+
+      {siblings.length > 1 && (
+        <section>
+          <h2>Cities in {withThe(city.countryName)}</h2>
+          <table>
+            <thead><tr><th scope="col">City</th><th scope="col" class="plot"><span class="sr-only">Chart</span></th><th scope="col" class="r">Room</th><th scope="col" class="r">Left after it</th></tr></thead>
+            <tbody>
+              {siblings.map((c) => (
+                <tr>
+                  <th scope="row">{c.id === city.id ? c.name : <a href={cityUrl(c.id)}>{c.name}</a>}</th>
+                  <td class="plot"><RoomBar city={c} max={barMax} /></td>
+                  <td class="r num">{euro(c.rent)}</td>
+                  <td class="r num">{[true, false].map((isEu) => <span class={isEu ? 'only-eu' : 'only-noneu'}>{euro(leftAfterRoom(c, isEu))}</span>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </div>
+
+    <aside>
+      <section>
+        <h2>Universities</h2>
+        <ul class="plain-list links">{city.universities.map((u) => <li><a href={u.url} rel="noopener">{u.name}</a></li>)}</ul>
+        <p class="small muted">The main ones that award PhDs, not a full list.</p>
+      </section>
+
+      <section class="rent-source">
+        <h2>About the room price</h2>
+        <p><strong>{kind.label}.</strong> {kind.hint}.</p>
+        <p>{city.rentDescription}: {city.rentPublished}.{city.rentNote ? ` ${city.rentNote}.` : ''}</p>
+        <p><a href={city.rentSource.url} rel="noopener">{city.rentSource.title}</a> <span class="hint">Opened {city.rentSource.accessed}.</span></p>
+      </section>
+
+      <section class="method">
+        <h2>Other sources</h2>
+        <p>Pay is the figure for <a href={countryUrl(city.countryId)}>{city.countryName}</a>, where its sources are listed. Your contract can differ.</p>
+        <p>Population: <a href={populationUrl} rel="noopener">{city.populationSource}</a>, {city.populationYear}.{city.students && <> Students: <a href={meta.cities.students.url} rel="noopener">Eurostat</a>, {city.students.year}{city.students.area === 'greater city' ? ', including the suburbs' : ''}.</>}</p>
+        <p>{city.survey && <>Survey: <a href={meta.cities.survey.url} rel="noopener">Eurostat</a>, {meta.cities.survey.year}. </>}Weather: <a href={meta.cities.climate.url} rel="noopener">ERA5 via Open-Meteo</a>, {meta.cities.climate.period}. Daylight is worked out from the latitude.</p>
+        <p><a href="https://github.com/kazulak/find-country-for-phd/issues">Report a wrong number</a></p>
+      </section>
+    </aside>
+  </div>
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; }
+  .crumbs a { display: inline-flex; align-items: center; gap: 8px; }
+  .crumbs a:first-child::before { content: '←'; }
+  .tagline { margin-top: 8px; font-size: 1.1rem; color: var(--ink-2); }
+
+  .money { margin: 32px 0 48px; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; padding-bottom: 32px; }
+  .figures dt { font-weight: 600; color: var(--ink-2); }
+  .figures dd.num { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1.25; }
+  .strip { margin: 0 8px; }
+  .strip-dots { position: relative; height: 44px; border-bottom: 1px solid var(--line-strong); }
+  .strip-dots i { position: absolute; bottom: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--range); box-shadow: 0 0 0 1px var(--bg); }
+  .strip-dots .here { bottom: 4px; width: 14px; height: 14px; margin-left: -7px; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+  .strip-dots b { position: absolute; bottom: 16px; left: 0; font-style: normal; font-size: 0.95rem; white-space: nowrap; }
+  .strip-dots b.flip { left: auto; right: 0; }
+  .axis { position: relative; height: 1.6em; margin: 4px 0 8px; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .axis span:last-child { transform: translateX(-85%); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px 64px; }
+  .main-col, aside { display: grid; gap: 44px; align-content: start; min-width: 0; }
+  section h2 { margin-bottom: 12px; }
+
+  .survey li { display: grid; grid-template-columns: 1fr 1fr 9.5rem; gap: 4px 20px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .survey .bar { position: relative; height: 12px; background: var(--surface-2); border-radius: 4px; }
+  .survey .bar i { position: absolute; inset: 0 auto 0 0; background: var(--step-4); border-radius: 4px; }
+  .survey .bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1px var(--bg); }
+  .survey .num { text-align: right; }
+  .survey + p { margin-top: 10px; }
+
+  .facts > div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--ink-2); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+  tbody th { font-weight: 600; padding-right: 16px; }
+  .plot { width: 45%; }
+  .r { text-align: right; padding-left: 16px; }
+
+  .links li { padding: 4px 0; }
+  .links a { font-weight: 600; }
+  .links + p { margin-top: 8px; }
+  .rent-source p + p, .method p + p { margin-top: 8px; }
+  .rent-source a { overflow-wrap: anywhere; }
+  .method { font-size: 0.95rem; color: var(--ink-2); }
+  .method h2 { font-size: 1.15rem; color: var(--ink); }
+
+  @media (max-width: 960px) { .columns { grid-template-columns: 1fr; } .figures { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .figures { gap: 20px; }
+    .figures dd.num { font-size: 1.5rem; }
+    .survey li { grid-template-columns: 1fr auto; }
+    .survey .q { grid-column: 1 / -1; }
+    .plot { display: none; }
+    .axis span:nth-child(even) { display: none; }
+  }
+</style>

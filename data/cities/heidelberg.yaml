@@ -1,0 +1,39 @@
+id: heidelberg
+name: Heidelberg
+country: germany
+location:
+  lat: 49.409
+  lon: 8.695
+wikidata: Q2966
+eurostat_code: DE100C
+universities:
+  - name: Heidelberg University
+    url: https://www.uni-heidelberg.de/en
+rent:
+  kind: listings
+  low: 620
+  high: 620
+  currency: EUR
+  bills: unclear
+  description: Average room in a shared flat, 2026
+  note: The page does not say how it was calculated
+  source:
+    title: 'Profiling Institut: student cities in Germany 2026'
+    url: https://www.profiling-institut.de/ranking/beliebteste-studienstaedte/
+    accessed: '2026-12-24'
+  low_eur: 620
+  high_eur: 620
+  eur_per_month: 620
+population:
+  value: 156092
+  year: 2025
+  source: Wikidata
+students:
+  value: 36915
+  per_100_residents: 24
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 3
+  july_c: 21

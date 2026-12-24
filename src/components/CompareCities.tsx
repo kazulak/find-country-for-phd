@@ -1,0 +1,60 @@
+import React from 'react';
+import { BILLS, cities, degrees, hours, people, RENT_KIND, SURVEY, type City } from '../data/cities';
+import { cityUrl, euro } from '../lib/format';
+import { leftAfterRoom } from '../../lib/score-engine.js';
+import SideBySide, { type Group } from './SideBySide';
+
+const share = (c: City) => Math.round((c.rent / c.netIncome) * 100);
+
+const GROUPS: Group<City>[] = [
+  {
+    title: 'Money, per month',
+    rows: [
+      { label: 'Room in a shared flat', show: (c) => euro(c.rent), value: (c) => c.rent, best: 'low' },
+      { label: 'Net PhD pay, first year', show: (c) => euro(c.netIncome), value: (c) => c.netIncome, best: 'high' },
+      { label: 'Left after the room and fees', show: (c, eu) => euro(leftAfterRoom(c, eu)), value: leftAfterRoom, best: 'high' },
+      { label: 'Share of pay on rent', show: (c) => `${share(c)}%`, value: share, best: 'low' },
+      { label: 'Where the room price is from', show: (c) => `${RENT_KIND[c.rentKind].label}, ${BILLS[c.rentBills]}` },
+    ],
+  },
+  {
+    title: 'The city',
+    rows: [
+      { label: 'Country', show: (c) => c.countryName },
+      { label: 'People', show: (c) => people(c.population) },
+      { label: 'Students per 100 residents', show: (c) => c.students?.per100 ?? 'No data' },
+      { label: 'Universities', show: (c) => c.universities.map((u) => u.name).join(', ') },
+    ],
+  },
+  {
+    title: 'What residents say',
+    rows: Object.entries(SURVEY).map(([key, label]) => ({
+      label,
+      show: (c: City) => (c.survey ? `${c.survey[key as keyof typeof SURVEY]}%` : 'No data'),
+      value: (c: City) => c.survey?.[key as keyof typeof SURVEY] ?? null,
+      best: 'high' as const,
+    })),
+  },
+  {
+    title: 'Weather and daylight',
+    rows: [
+      { label: 'January average', show: (c) => degrees(c.climate.winterC) },
+      { label: 'July average', show: (c) => degrees(c.climate.summerC) },
+      { label: 'Daylight on the shortest day', show: (c) => hours(c.shortestDay) },
+    ],
+  },
+];
+
+export default function CompareCities() {
+  return (
+    <SideBySide
+      items={cities}
+      groups={GROUPS}
+      start={['munich', 'london', 'delft', 'poznan']}
+      noun="city"
+      url={cityUrl}
+      option={(c) => `${c.name}, ${c.countryName}`}
+      note={() => 'Room prices come from different sources, so treat gaps under about €100 as a tie. Each city page links to its source.'}
+    />
+  );
+}

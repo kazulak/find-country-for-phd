@@ -1,0 +1,42 @@
+id: prague
+name: Prague
+country: czech_republic
+location:
+  lat: 50.08
+  lon: 14.44
+wikidata: Q1085
+eurostat_code: CZ001C
+universities:
+  - name: Charles University
+    url: https://cuni.cz/UKEN-1.html
+  - name: Czech Technical University
+    url: https://www.cvut.cz/en
+  - name: UCT Prague
+    url: https://www.vscht.cz/?jazyk=en
+rent:
+  kind: listings
+  low: 11950
+  high: 11950
+  currency: CZK
+  bills: unclear
+  description: Median room in a shared flat on Sreality, Q2 2026
+  source:
+    title: Sreality, Q2 2026, reported by Newstream
+    url: https://www.newstream.cz/reality/koleje-nestaci-studenti-zaplavuji-najemni-trh-brno-dohani-prahu
+    accessed: '2026-12-24'
+  low_eur: 480
+  high_eur: 480
+  eur_per_month: 480
+population:
+  value: 1397880
+  year: 2025
+  source: Wikidata
+students: null
+survey:
+  satisfied: 92
+  housing: 24
+  safe_at_night: 61
+  newcomers: 66
+climate:
+  january_c: 1
+  july_c: 21

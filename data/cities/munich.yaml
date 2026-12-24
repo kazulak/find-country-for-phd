@@ -1,0 +1,44 @@
+id: munich
+name: Munich
+country: germany
+location:
+  lat: 48.138
+  lon: 11.575
+wikidata: Q1726
+eurostat_code: DE003C
+universities:
+  - name: LMU Munich
+    url: https://www.lmu.de/en/
+  - name: Technical University of Munich
+    url: https://www.tum.de/en/
+rent:
+  kind: listings
+  low: 850
+  high: 850
+  currency: EUR
+  bills: included
+  description: Median room in a student flatshare, winter 2026/27
+  source:
+    title: 'WG-Gesucht and Moses Mendelssohn Institut: rooms in student flatshares, winter 2026/27'
+    url: https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten
+    accessed: '2026-12-24'
+  low_eur: 850
+  high_eur: 850
+  eur_per_month: 850
+population:
+  value: 1505036
+  year: 2025
+  source: Wikidata
+students:
+  value: 113756
+  per_100_residents: 8
+  year: 2024
+  area: city
+survey:
+  satisfied: 91
+  housing: 10
+  safe_at_night: 77
+  newcomers: 76
+climate:
+  january_c: 1
+  july_c: 19

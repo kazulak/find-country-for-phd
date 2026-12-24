@@ -1,0 +1,44 @@
+id: geneva
+name: Geneva
+country: switzerland
+location:
+  lat: 46.2
+  lon: 6.15
+wikidata: Q71
+eurostat_code: CH003C
+universities:
+  - name: University of Geneva
+    url: https://www.unige.ch/en/
+  - name: Geneva Graduate Institute
+    url: https://www.graduateinstitute.ch/
+rent:
+  kind: estimate
+  low: 750
+  high: 1200
+  currency: CHF
+  bills: unclear
+  description: Room in a shared flat
+  source:
+    title: 'College Council: student cities in Switzerland 2026'
+    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    accessed: '2026-12-24'
+  low_eur: 800
+  high_eur: 1280
+  eur_per_month: 1040
+population:
+  value: 211152
+  year: 2025
+  source: Wikidata
+students:
+  value: 22857
+  per_100_residents: 5
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 94
+  housing: 8
+  safe_at_night: 77
+  newcomers: 75
+climate:
+  january_c: 3
+  july_c: 22

@@ -1,0 +1,42 @@
+id: groningen
+name: Groningen
+country: netherlands
+location:
+  lat: 53.219
+  lon: 6.567
+wikidata: Q749
+eurostat_code: NL018C
+universities:
+  - name: University of Groningen
+    url: https://www.rug.nl/?lang=en
+rent:
+  kind: listings
+  low: 580
+  high: 580
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 580
+  high_eur: 580
+  eur_per_month: 580
+population:
+  value: 243768
+  year: 2024
+  source: Eurostat
+students:
+  value: 40310
+  per_100_residents: 17
+  year: 2024
+  area: city
+survey:
+  satisfied: 95
+  housing: 38
+  safe_at_night: 84
+  newcomers: 78
+climate:
+  january_c: 4
+  july_c: 18

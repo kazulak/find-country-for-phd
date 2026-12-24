@@ -1,0 +1,34 @@
+id: thessaloniki
+name: Thessaloniki
+country: greece
+location:
+  lat: 40.64
+  lon: 22.936
+wikidata: Q17151
+eurostat_code: EL002C
+universities:
+  - name: Aristotle University of Thessaloniki
+    url: https://www.auth.gr/en/
+rent:
+  kind: estimate
+  low: 250
+  high: 400
+  currency: EUR
+  bills: excluded
+  description: Accommodation, from a shared room up to a small studio
+  source:
+    title: 'Aristotle University: living in Thessaloniki'
+    url: https://cese.auth.gr/admissions/living-in-thessaloniki
+    accessed: '2026-12-24'
+  low_eur: 250
+  high_eur: 400
+  eur_per_month: 330
+population:
+  value: 309617
+  year: 2021
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 6
+  july_c: 28

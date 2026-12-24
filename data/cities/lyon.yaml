@@ -1,0 +1,42 @@
+id: lyon
+name: Lyon
+country: france
+location:
+  lat: 45.767
+  lon: 4.835
+wikidata: Q456
+eurostat_code: FR002C
+universities:
+  - name: Université Claude Bernard Lyon 1
+    url: https://www.univ-lyon1.fr/en
+  - name: ENS de Lyon
+    url: https://www.ens-lyon.fr/en/
+  - name: INSA Lyon
+    url: https://www.insa-lyon.fr/en/
+rent:
+  kind: listings
+  low: 485
+  high: 485
+  currency: EUR
+  bills: unclear
+  description: Average room in a shared flat on Studapart, first half of 2026
+  source:
+    title: Studapart rent figures, first half of 2026
+    url: https://www.studapart.com/en/node/1683
+    accessed: '2026-12-24'
+  low_eur: 485
+  high_eur: 485
+  eur_per_month: 485
+population:
+  value: 518921
+  year: 2025
+  source: Wikidata
+students:
+  value: 180934
+  per_100_residents: 14
+  year: 2022
+  area: greater city
+survey: null
+climate:
+  january_c: 4
+  july_c: 23

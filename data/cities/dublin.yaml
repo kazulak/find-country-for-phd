@@ -1,0 +1,42 @@
+id: dublin
+name: Dublin
+country: ireland
+location:
+  lat: 53.35
+  lon: -6.26
+wikidata: Q1761
+eurostat_code: IE001C
+universities:
+  - name: Trinity College Dublin
+    url: https://www.tcd.ie/
+  - name: University College Dublin
+    url: https://www.ucd.ie/
+  - name: Dublin City University
+    url: https://www.dcu.ie/
+rent:
+  kind: listings
+  low: 893
+  high: 944
+  currency: EUR
+  bills: unclear
+  description: Average double room in a house without its own bathroom, north city to centre
+  source:
+    title: Daft.ie Rental Report, Q1 2026
+    url: https://www.rte.ie/documents/news/2026/05/daft.ie-rental-report-2026q1.pdf
+    accessed: '2026-12-24'
+  low_eur: 893
+  high_eur: 944
+  eur_per_month: 920
+population:
+  value: 592713
+  year: 2022
+  source: Wikidata
+students: null
+survey:
+  satisfied: 90
+  housing: 17
+  safe_at_night: 69
+  newcomers: 80
+climate:
+  january_c: 6
+  july_c: 16

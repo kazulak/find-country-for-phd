@@ -12,7 +12,7 @@ function verify() {
   const errors = [];
   const check = (ok, message) => { if (ok) console.log(`[OK] ${message}`); else errors.push(message); };
 
-  for (const page of ['', 'shortlist/', 'budget/', 'compare/']) {
+  for (const page of ['', 'shortlist/', 'budget/', 'compare/', 'compare/cities/', 'cities/']) {
     check(fs.existsSync(path.join(distDir, page, 'index.html')), `${page}index.html exists`);
   }
   check(fs.existsSync(path.join(distDir, '.nojekyll')), '.nojekyll exists');
@@ -38,6 +38,11 @@ function verify() {
     missingPages.length === 0
       ? `all ${expectedIds.length} country pages built`
       : `missing country pages: ${missingPages.join(', ')}`);
+
+  const cityIds = fs.readdirSync(path.join(__dirname, '../data/cities')).filter(f => f.endsWith('.yaml')).map(f => path.basename(f, '.yaml'));
+  const missingCities = cityIds.filter(id => !fs.existsSync(path.join(distDir, 'cities', id, 'index.html')));
+  check(missingCities.length === 0,
+    missingCities.length === 0 ? `all ${cityIds.length} city pages built` : `missing city pages: ${missingCities.join(', ')}`);
 
   if (errors.length > 0) {
     errors.forEach(e => console.error(`[ERROR] ${e}`));

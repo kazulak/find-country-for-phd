@@ -1,0 +1,43 @@
+id: zagreb
+name: Zagreb
+country: croatia
+location:
+  lat: 45.81
+  lon: 15.98
+wikidata: Q1435
+eurostat_code: HR001C
+universities:
+  - name: University of Zagreb
+    url: https://www.unizg.hr/homepage/
+rent:
+  kind: listings
+  low: 571
+  high: 571
+  currency: EUR
+  bills: unclear
+  description: Average private room on Erasmus Play, December 2026
+  note: A small sample of rooms aimed at international students
+  source:
+    title: 'Erasmus Play: market report for Zagreb, December 2026'
+    url: https://erasmusplay.com/en/market-trends/hr/zagreb
+    accessed: '2026-12-24'
+  low_eur: 571
+  high_eur: 571
+  eur_per_month: 571
+population:
+  value: 760020
+  year: 2024
+  source: Eurostat
+students:
+  value: 79149
+  per_100_residents: 10
+  year: 2024
+  area: city
+survey:
+  satisfied: 86
+  housing: 36
+  safe_at_night: 79
+  newcomers: 58
+climate:
+  january_c: 1
+  july_c: 23

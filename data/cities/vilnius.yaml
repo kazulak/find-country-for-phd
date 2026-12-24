@@ -1,0 +1,45 @@
+id: vilnius
+name: Vilnius
+country: lithuania
+location:
+  lat: 54.69
+  lon: 25.28
+wikidata: Q216
+eurostat_code: LT001C
+universities:
+  - name: Vilnius University
+    url: https://www.vu.lt/en/
+  - name: Vilnius Tech
+    url: https://vilniustech.lt/index.php?lang=2
+rent:
+  kind: estimate
+  low: 300
+  high: 500
+  currency: EUR
+  bills: unclear
+  description: Room in a shared flat
+  note: A commercial housing guide
+  source:
+    title: 'Erasmus Play: living in Vilnius 2026–27'
+    url: https://erasmusplay.com/en/vilnius/erasmus-in-vilnius.html
+    accessed: '2026-12-24'
+  low_eur: 300
+  high_eur: 500
+  eur_per_month: 400
+population:
+  value: 619405
+  year: 2026
+  source: Wikidata
+students:
+  value: 56496
+  per_100_residents: 9
+  year: 2025
+  area: city
+survey:
+  satisfied: 92
+  housing: 32
+  safe_at_night: 73
+  newcomers: 75
+climate:
+  january_c: -3
+  july_c: 19

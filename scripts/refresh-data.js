@@ -12,6 +12,8 @@
  *
  * Pay amounts, fees, visa rules and living costs are researched by hand. See docs/DATA_SOURCES.md.
  *
+ * City figures have their own script, scripts/refresh-cities.js; run it afterwards.
+ *
  * Usage: npm run data:refresh                 (writes data/countries/*.yaml and data/meta.yaml)
  *        npm run data:refresh -- --dry-run     (show what would change, write nothing)
  *        npm run data:refresh -- --climate     (also refresh temperatures; slow, see below)
@@ -24,6 +26,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { ISO_CODES } from '../lib/country-model.js';
+import { getJson, getText, sleep } from './http.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const countriesDir = path.join(__dirname, '../data/countries');
@@ -58,33 +61,6 @@ const CAPITAL_COORDS = {
 
 const today = new Date().toISOString().slice(0, 10);
 const lastFullYear = new Date().getUTCFullYear() - 1;
-
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-async function request(url, retries = 3) {
-  let res;
-  try {
-    res = await fetch(url);
-  } catch (err) {
-    if (retries === 0) throw err;
-    console.log(`  network error (${err.cause?.code || err.message}), retrying in 15 s ...`);
-    await sleep(15_000);
-    return request(url, retries - 1);
-  }
-  // Open-Meteo's free tier rate-limits per minute and the OECD API returns sporadic
-  // 5xx errors; wait and retry rather than fail the whole refresh.
-  if ((res.status === 429 || res.status >= 500) && retries > 0) {
-    const wait = res.status === 429 ? 65 : 15 * 2 ** (3 - retries); // 15, 30, 60 s
-    console.log(`  HTTP ${res.status}, retrying in ${wait} s ...`);
-    await sleep(wait * 1000);
-    return request(url, retries - 1);
-  }
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res;
-}
-
-const getJson = async (url) => (await request(url)).json();
-const getText = async (url) => (await request(url)).text();
 
 /** Latest year in which Eurostat has a price level index for every country. */
 async function fetchPriceLevels(isoCodes) {
@@ -329,6 +305,8 @@ async function main() {
         rates: fx.rates,
       },
     },
+    // Written by `npm run data:refresh-cities`
+    ...(previousMeta?.cities ? { cities: previousMeta.cities } : {}),
   };
 
   if (changes.length === 0) {

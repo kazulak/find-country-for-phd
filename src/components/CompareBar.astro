@@ -1,0 +1,19 @@
+---
+interface Props { href: string }
+const { href } = Astro.props;
+---
+
+<div id="compare-bar" class="compare-bar" hidden>
+  <div class="container">
+    <p id="compare-text" role="status"></p>
+    <button id="compare-clear" type="button" class="btn">Clear</button>
+    <a id="compare-link" class="btn btn-primary" href={href}>Compare</a>
+  </div>
+</div>
+
+<style>
+  .compare-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--line-strong); }
+  .compare-bar .container { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .compare-bar p { flex: 1; font-weight: 600; }
+  :global(html:has(.compare-bar:not([hidden]))) { padding-bottom: 72px; scroll-padding-bottom: 90px; }
+</style>

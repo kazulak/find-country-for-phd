@@ -1,0 +1,38 @@
+id: oxford
+name: Oxford
+country: united_kingdom
+location:
+  lat: 51.752
+  lon: -1.258
+wikidata: Q34217
+eurostat_code: UK111C
+universities:
+  - name: University of Oxford
+    url: https://www.ox.ac.uk/
+rent:
+  kind: listings
+  low: 834
+  high: 834
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-24'
+  low_eur: 970
+  high_eur: 970
+  eur_per_month: 970
+population:
+  value: 154455
+  year: 2018
+  source: Eurostat
+students:
+  value: 42085
+  per_100_residents: 27
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 18

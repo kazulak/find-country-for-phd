@@ -1,0 +1,45 @@
+id: sofia
+name: Sofia
+country: bulgaria
+location:
+  lat: 42.7
+  lon: 23.32
+wikidata: Q472
+eurostat_code: BG001C
+universities:
+  - name: Sofia University
+    url: https://www.uni-sofia.bg/index.php/eng
+  - name: Technical University of Sofia
+    url: https://www.tu-sofia.bg/en
+rent:
+  kind: estimate
+  low: 290
+  high: 417
+  currency: EUR
+  bills: unclear
+  description: One third of a three-bedroom flat (€870 outside the centre, €1,250 in it)
+  note: No room price is published, so this splits a whole flat three ways
+  source:
+    title: 'Sofia University: living expenses'
+    url: https://erasmus.uni-sofia.bg/site/income/practical-information-2/living-expenses/
+    accessed: '2026-12-24'
+  low_eur: 290
+  high_eur: 417
+  eur_per_month: 350
+population:
+  value: 1213134
+  year: 2025
+  source: Wikidata
+students:
+  value: 87678
+  per_100_residents: 7
+  year: 2025
+  area: city
+survey:
+  satisfied: 81
+  housing: 42
+  safe_at_night: 48
+  newcomers: 40
+climate:
+  january_c: 0
+  july_c: 23

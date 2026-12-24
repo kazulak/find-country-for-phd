@@ -1,0 +1,42 @@
+id: milan
+name: Milan
+country: italy
+location:
+  lat: 45.467
+  lon: 9.19
+wikidata: Q490
+eurostat_code: IT002C
+universities:
+  - name: University of Milan
+    url: https://www.unimi.it/en
+  - name: Politecnico di Milano
+    url: https://www.polimi.it/en
+  - name: University of Milano-Bicocca
+    url: https://en.unimib.it/
+rent:
+  kind: listings
+  low: 704
+  high: 704
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-24'
+  low_eur: 704
+  high_eur: 704
+  eur_per_month: 704
+population:
+  value: 1363093
+  year: 2026
+  source: Wikidata
+students:
+  value: 214026
+  per_100_residents: 6
+  year: 2021
+  area: greater city
+survey: null
+climate:
+  january_c: 3
+  july_c: 25

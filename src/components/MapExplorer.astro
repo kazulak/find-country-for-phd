@@ -1,0 +1,339 @@
+---
+/**
+ * The home page map. Without JavaScript the outlines are links to the country panels below
+ * (#germany) and the panels link on to the country and city pages, so everything is reachable
+ * and crawlable. With it, picking a country also zooms the map and brings up its cities.
+ */
+import { MAP_WIDTH, MAP_HEIGHT } from '../../lib/projection.js';
+import { leftAfterRoom, leftOver } from '../../lib/score-engine.js';
+import { countries, type Country } from '../data/countries';
+import { cities, citiesIn, degrees } from '../data/cities';
+import { base, cityUrl, countryUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../lib/format';
+import { around, FULL_VIEW, labelSides, outlines, overviewSides, place, viewOf } from '../lib/map';
+import CityDots from './CityDots.astro';
+
+const placed = cities.map(place);
+const inCountry = (id: string) => placed.filter((c) => c.countryId === id);
+const byName = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+
+// Whole-Europe view: the largest cities that do not crowd each other
+const overviewWide = overviewSides(placed, 420);
+// No room for names on a phone, so cities appear there once you pick a country
+const overview = Object.fromEntries(Object.entries(overviewWide).map(([id, wide]) => [id, { wide, phone: 'off' }]));
+const text = (c: { name: string; rent: number }) => `${c.name} €${c.rent}`;
+const zoomed = Object.assign({}, ...countries.map((country) => {
+  const own = inCountry(country.id);
+  const view = viewOf(country.id, own);
+  const [wide, phone] = [labelSides(own, view, 'wide', text), labelSides(own, view, 'phone', text)];
+  return Object.fromEntries(own.map((c) => [c.id, { wide: wide[c.id], phone: phone[c.id] }]));
+}));
+
+/** Upper limits of each colour step; the last step is open-ended. */
+const MEASURES = [
+  {
+    id: 'left', label: 'Money left over', colours: ['short-2', 'short-1', 'left-1', 'left-2', 'left-3', 'left-4'], limits: [-250, 0, 500, 1000, 1500],
+    value: leftOver, show: (n: number) => (n < 0 ? `${euro(-n)} short` : `${euro(n)} left`),
+    steps: ['Over €250 short', 'Short', 'Up to €500', '€500–1,000', '€1,000–1,500', 'Over €1,500'],
+    note: 'a month, after living costs and fees',
+  },
+  {
+    id: 'pay', label: 'Net pay', colours: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5'], limits: [1000, 1500, 2000, 2500],
+    value: (c: Country) => c.netIncome, show: (n: number) => `${euro(n)} net`,
+    steps: ['Under €1,000', '€1,000–1,500', '€1,500–2,000', '€2,000–2,500', 'Over €2,500'], note: 'a month, first year',
+  },
+  {
+    id: 'happy', label: 'Life satisfaction', colours: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5'], limits: [6, 6.4, 6.8, 7.2],
+    value: (c: Country) => c.happinessIndex, show: (n: number) => `${n} out of 10`,
+    steps: ['Under 6', '6–6.4', '6.4–6.8', '6.8–7.2', 'Over 7.2'], note: 'out of 10, World Happiness Report',
+  },
+  {
+    id: 'winter', label: 'January weather', colours: ['step-5', 'step-4', 'step-3', 'step-2', 'step-1'], limits: [-2, 1, 4, 8],
+    value: (c: Country) => c.climate.winterC, show: (n: number) => `${degrees(n)} in January`,
+    steps: ['Below −2°C', '−2 to 0°C', '1 to 3°C', '4 to 7°C', '8°C or more'], note: 'average in the capital',
+  },
+];
+type Measure = (typeof MEASURES)[number];
+const colourOf = (m: Measure, c: Country, isEu: boolean) => {
+  const v = m.value(c, isEu);
+  if (v === null) return 'surface-2';
+  const step = m.limits.findIndex((limit) => v < limit);
+  return m.colours[step === -1 ? m.colours.length - 1 : step];
+};
+/** Custom properties per measure and passport; CSS picks the pair that applies. */
+const fills = (c: Country) => MEASURES.flatMap((m) =>
+  m.id === 'left'
+    ? [`--left-eu:var(--${colourOf(m, c, true)})`, `--left-noneu:var(--${colourOf(m, c, false)})`]
+    : [`--${m.id}:var(--${colourOf(m, c, true)})`]).join(';');
+const say = (m: Measure, c: Country, isEu: boolean) => {
+  const v = m.value(c, isEu);
+  return v === null ? 'No data' : m.show(v);
+};
+
+const ends = [true, false].map((isEu) => {
+  const ranked = cities.map((c) => ({ ...c, left: leftAfterRoom(c, isEu) })).sort((a, b) => b.left - a.left);
+  return { isEu, lists: [['Most left after paying for a room', ranked.slice(0, 4)], ['Least left', ranked.slice(-4).reverse()]] as const };
+});
+---
+
+<section class="explorer" data-measure="left" aria-labelledby="map-title">
+  <h2 id="map-title" class="sr-only">Map of PhD countries and cities</h2>
+
+  <div class="controls">
+    <fieldset>
+      <legend class="sr-only">Colour the map by</legend>
+      {MEASURES.map((m, i) => (
+        <label><input type="radio" name="measure" value={m.id} checked={i === 0} /><span>{m.label}</span></label>
+      ))}
+    </fieldset>
+    <div class="jump">
+      <label for="map-country" class="sr-only">Go to a country on the map</label>
+      <select id="map-country" class="select">
+        <option value="">All of Europe</option>
+        {byName.map((c) => <option value={c.id}>{c.name}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="map-col">
+      <div class="map" style={`--vx:0;--vy:0;--vw:${MAP_WIDTH};--vh:${MAP_HEIGHT};aspect-ratio:${MAP_WIDTH}/${MAP_HEIGHT}`}>
+        <svg viewBox={FULL_VIEW.join(' ')} role="group" aria-label="Countries, coloured by the figure chosen above">
+          <path class="around" d={around} />
+          {byName.map((c) => (
+            <a
+              href={`#${c.id}`}
+              class="land"
+              style={fills(c)}
+              aria-label={c.name}
+              data-id={c.id}
+              data-view={viewOf(c.id, inCountry(c.id)).join(' ')}
+              data-left-eu={say(MEASURES[0], c, true)}
+              data-left-noneu={say(MEASURES[0], c, false)}
+              data-pay={say(MEASURES[1], c, true)}
+              data-happy={say(MEASURES[2], c, true)}
+              data-winter={say(MEASURES[3], c, true)}
+            ><path d={outlines[c.id].d} /></a>
+          ))}
+          <path class="ring" d="" />
+        </svg>
+        <CityDots cities={placed.map((c) => ({ ...c, overview: overview[c.id] ?? null, zoomed: zoomed[c.id] }))} start="overview" />
+        <p class="tip" hidden aria-hidden="true"><strong></strong> <span></span></p>
+      </div>
+
+      {MEASURES.map((m) => (
+        <div class="key" data-for={m.id}>
+          <ul class="plain-list">{m.steps.map((step, i) => <li><i style={`background:var(--${m.colours[i]})`}></i>{step}</li>)}</ul>
+          <p class="small muted">{m.label}, {m.note}. The faintest grey countries are not covered.</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="panel">
+      <p id="map-status" class="sr-only" role="status"></p>
+      <div class="intro">
+        <h3>Pick a country</h3>
+        <p>You will see what a PhD pays there and what a room costs in its cities.</p>
+        {ends.map(({ isEu, lists }) => (
+          <div class={isEu ? 'only-eu' : 'only-noneu'}>
+            {lists.map(([title, list]) => (
+              <h4>{title}</h4>
+              <ul class="plain-list rows">
+                {list.map((c) => <li><a href={cityUrl(c.id)}>{c.name}</a><span class="num">{euro(c.left)}</span></li>)}
+              </ul>
+            ))}
+          </div>
+        ))}
+        <p class="small muted">Net pay minus a room in a shared flat and university fees, a month. Food and everything else comes out of this.</p>
+        <p><a href={`${base}cities/`}>All {cities.length} cities</a></p>
+      </div>
+
+      {byName.map((c) => (
+        <section id={c.id} class="place" aria-labelledby={`${c.id}-title`}>
+          <h3 id={`${c.id}-title`} tabindex="-1"><img class="flag" src={flagUrl(c.code)} alt="" width="27" height="18" loading="lazy" />{c.name}</h3>
+          <p class="muted">{STATUS_LABEL[c.status]}, {c.duration}</p>
+          <dl>
+            <div><dt>Net pay</dt><dd class="num">{euro(c.netIncome)}</dd></div>
+            <div><dt>Living costs</dt><dd class="num">{euro(c.costOfLivingLow)}–{c.costOfLivingHigh.toLocaleString('en-GB')}</dd></div>
+            {[true, false].map((isEu) => (
+              <div class={isEu ? 'only-eu' : 'only-noneu'}><dt>{leftOver(c, isEu) < 0 ? 'Short by' : 'Left over'}</dt><dd class="num"><strong>{euro(Math.abs(leftOver(c, isEu)))}</strong></dd></div>
+            ))}
+          </dl>
+          <table>
+            <caption class="sr-only">Cities in {c.name}, euros a month</caption>
+            <thead><tr><th scope="col">City</th><th scope="col">Room</th><th scope="col">Left after it</th></tr></thead>
+            <tbody>
+              {citiesIn(c.id).map((city) => (
+                <tr>
+                  <th scope="row"><a href={cityUrl(city.id)}>{city.name}</a></th>
+                  <td class="num">{euro(city.rent)}</td>
+                  <td class="num">{[true, false].map((isEu) => <span class={isEu ? 'only-eu' : 'only-noneu'}>{euro(leftAfterRoom(city, isEu))}</span>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {citiesIn(c.id).filter((city) => city.payStep).map((city) => <p class="small muted">{city.name} counts its higher pay there, {euro(city.netIncome)}.</p>)}
+          <p class="go"><a class="btn btn-primary" href={countryUrl(c.id)}>More about {withThe(c.name)}</a> <a class="btn back" href="#map-title">All of Europe</a></p>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
+  fieldset label { position: relative; cursor: pointer; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset span { display: block; padding: 8px 14px; font-weight: 600; font-size: 0.95rem; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  fieldset label:hover span { background: var(--surface); }
+  fieldset input:checked + span { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+  fieldset input:focus-visible + span { outline: 3px solid var(--action); outline-offset: 2px; }
+  .jump { width: 14rem; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .map-col { max-width: 720px; }
+  .map { position: relative; overflow: hidden; border-radius: var(--radius); }
+  svg { display: block; width: 100%; height: 100%; }
+  svg path { stroke: var(--bg); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .around { fill: var(--surface); }
+  .land { cursor: pointer; outline: none; }
+  .land path { fill: var(--left-eu); }
+  :global(:root[data-passport='noneu']) .land path { fill: var(--left-noneu); }
+  [data-measure='pay'] .land path { fill: var(--pay) !important; }
+  [data-measure='happy'] .land path { fill: var(--happy) !important; }
+  [data-measure='winter'] .land path { fill: var(--winter) !important; }
+  .land:hover path { stroke: var(--ink); stroke-width: 2px; }
+  .land:focus-visible path { stroke: var(--ink); stroke-width: 4px; }
+  svg .ring { fill: none; stroke: var(--ink); stroke-width: 2.5px; pointer-events: none; }
+  .tip { position: absolute; left: 0; top: 0; z-index: 4; padding: 4px 10px; font-size: 0.9rem; color: var(--bg); background: var(--ink); border-radius: 4px; pointer-events: none; white-space: nowrap; }
+
+  .key { display: none; margin-top: 12px; }
+  [data-measure='left'] .key[data-for='left'], [data-measure='pay'] .key[data-for='pay'],
+  [data-measure='happy'] .key[data-for='happy'], [data-measure='winter'] .key[data-for='winter'] { display: block; }
+  .key ul { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; color: var(--ink-2); }
+  .key li { display: flex; align-items: center; gap: 7px; }
+  .key i { width: 16px; height: 12px; border-radius: 3px; }
+  .key p { margin-top: 6px; }
+
+  .map:not(.is-zoomed) :global(.price) { display: none; }
+
+  .place { display: none; scroll-margin-top: 90px; }
+  .place table + p { margin-top: 8px; }
+  .place:target, .place.is-open { display: block; }
+  .panel:has(.place:target, .place.is-open) .intro { display: none; }
+  .panel h3 { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; }
+  .panel h4 { margin: 20px 0 4px; font-size: 1rem; }
+  .intro > p { margin-top: 8px; }
+  .rows li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  dl { margin: 14px 0 20px; }
+  dl > div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 7px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
+  tbody th { font-weight: 600; }
+  th:not(:first-child), td { text-align: right; padding-left: 16px; }
+  .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  @media (max-width: 1080px) {
+    .stage { grid-template-columns: 1fr; gap: 24px; }
+    .place { scroll-margin-top: 100vw; }
+    .map-col { max-width: 640px; }
+  }
+  @media (max-width: 640px) { .jump { width: 100%; } fieldset span { padding: 7px 10px; font-size: 0.9rem; } }
+</style>
+
+<script>
+  import { getPassport } from '../lib/passport';
+
+  const explorer = document.querySelector<HTMLElement>('.explorer')!;
+  const map = explorer.querySelector<HTMLElement>('.map')!;
+  const svg = map.querySelector('svg')!;
+  const ring = map.querySelector('.ring')!;
+  const tip = map.querySelector<HTMLElement>('.tip')!;
+  const status = document.getElementById('map-status')!;
+  const jump = document.getElementById('map-country') as HTMLSelectElement;
+  const lands = [...svg.querySelectorAll<SVGAElement>('.land')];
+  const dots = [...map.querySelectorAll<HTMLElement>('.dot')];
+  const places = [...explorer.querySelectorAll<HTMLElement>('.place')];
+  const full = svg.getAttribute('viewBox')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let view = full.split(' ').map(Number);
+  let selected = '';
+  let frame = 0;
+
+  function draw(next: number[]) {
+    view = next;
+    svg.setAttribute('viewBox', next.join(' '));
+    ['--vx', '--vy', '--vw', '--vh'].forEach((name, i) => map.style.setProperty(name, String(next[i])));
+  }
+
+  function moveTo(target: number[]) {
+    cancelAnimationFrame(frame);
+    if (calm.matches) { draw(target); return; }
+    const from = view;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 350));
+      const eased = 1 - (1 - t) ** 3;
+      draw(t === 1 ? target : from.map((v, i) => v + (target[i] - v) * eased));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  function show(id: string) {
+    const land = lands.find((l) => l.dataset.id === id);
+    selected = land ? id : '';
+    jump.value = selected;
+    for (const place of places) place.classList.toggle('is-open', place.id === selected);
+    for (const dot of dots) {
+      const sides = selected ? (dot.dataset.country === selected ? dot.dataset.zoomed : undefined) : dot.dataset.overview;
+      dot.hidden = !sides;
+      [dot.dataset.wide, dot.dataset.phone] = (sides ?? '').split(' ');
+    }
+    map.classList.toggle('is-zoomed', !!selected);
+    ring.setAttribute('d', land ? land.querySelector('path')!.getAttribute('d')! : '');
+    tip.hidden = true;
+    moveTo((land?.dataset.view ?? full).split(' ').map(Number));
+  }
+
+  /** The address keeps the country, so Back, reload and shared links work. */
+  function go(id: string, moveFocus = false) {
+    history.pushState(null, '', id ? `#${id}` : location.pathname + location.search);
+    show(id);
+    const title = id ? document.getElementById(`${id}-title`) : null;
+    status.textContent = title ? `${title.textContent}: figures and cities shown` : 'All of Europe';
+    if (moveFocus) (title ?? jump).focus();
+  }
+
+  for (const land of lands) {
+    land.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      go(land.dataset.id === selected ? '' : land.dataset.id!, e.detail === 0);
+    });
+    land.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const measure = explorer.dataset.measure!;
+      const key = measure === 'left' ? (getPassport() === 'eu' ? 'leftEu' : 'leftNoneu') : measure;
+      tip.querySelector('strong')!.textContent = land.getAttribute('aria-label');
+      tip.querySelector('span')!.textContent = land.dataset[key]!;
+      tip.hidden = false;
+      const box = map.getBoundingClientRect();
+      const x = Math.min(e.clientX - box.left + 14, box.width - tip.offsetWidth - 4);
+      tip.style.transform = `translate(${Math.max(4, x)}px, ${Math.max(4, e.clientY - box.top - tip.offsetHeight - 10)}px)`;
+    });
+    land.addEventListener('pointerleave', () => { tip.hidden = true; });
+  }
+  jump.addEventListener('change', () => go(jump.value));
+  for (const back of explorer.querySelectorAll('.back')) {
+    back.addEventListener('click', (e) => { e.preventDefault(); go('', true); });
+  }
+  const setMeasure = () => { explorer.dataset.measure = explorer.querySelector<HTMLInputElement>('[name=measure]:checked')!.value; };
+  for (const input of explorer.querySelectorAll('[name=measure]')) input.addEventListener('change', setMeasure);
+  setMeasure(); // Browsers restore form fields on Back
+  const sync = () => show(location.hash.slice(1));
+  addEventListener('popstate', sync);
+  sync();
+</script>

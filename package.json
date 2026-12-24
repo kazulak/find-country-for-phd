@@ -25,6 +25,7 @@
     "test:e2e": "playwright test",
     "verify": "node scripts/verify-output.js",
     "data:refresh": "node scripts/refresh-data.js",
+    "data:refresh-cities": "node scripts/refresh-cities.js",
     "data:check-links": "node scripts/check-links.js"
   },
   "dependencies": {

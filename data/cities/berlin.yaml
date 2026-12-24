@@ -1,0 +1,48 @@
+id: berlin
+name: Berlin
+country: germany
+location:
+  lat: 52.52
+  lon: 13.4
+wikidata: Q64
+eurostat_code: DE001C
+universities:
+  - name: Freie Universität Berlin
+    url: https://www.fu-berlin.de/en/
+  - name: Humboldt-Universität zu Berlin
+    url: https://www.hu-berlin.de/en
+  - name: TU Berlin
+    url: https://www.tu.berlin/en/
+  - name: Charité
+    url: https://www.charite.de/en/
+rent:
+  kind: listings
+  low: 650
+  high: 650
+  currency: EUR
+  bills: included
+  description: Median room in a student flatshare, winter 2026/27
+  source:
+    title: 'WG-Gesucht and Moses Mendelssohn Institut: rooms in student flatshares, winter 2026/27'
+    url: https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten
+    accessed: '2026-12-24'
+  low_eur: 650
+  high_eur: 650
+  eur_per_month: 650
+population:
+  value: 3913644
+  year: 2025
+  source: Wikidata
+students:
+  value: 200852
+  per_100_residents: 5
+  year: 2024
+  area: city
+survey:
+  satisfied: 86
+  housing: 19
+  safe_at_night: 59
+  newcomers: 70
+climate:
+  january_c: 2
+  july_c: 20

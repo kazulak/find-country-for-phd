@@ -1,0 +1,47 @@
+id: madrid
+name: Madrid
+country: spain
+location:
+  lat: 40.42
+  lon: -3.7
+wikidata: Q2807
+eurostat_code: ES001C
+universities:
+  - name: Complutense University of Madrid
+    url: https://www.ucm.es/english
+  - name: Autonomous University of Madrid
+    url: https://www.uam.es/uam/en/inicio
+  - name: Technical University of Madrid
+    url: https://www.upm.es/internacional
+rent:
+  kind: listings
+  low: 600
+  high: 600
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 600
+  high_eur: 600
+  eur_per_month: 600
+population:
+  value: 3506730
+  year: 2025
+  source: Wikidata
+students:
+  value: 353557
+  per_100_residents: 8
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 81
+  housing: 32
+  safe_at_night: 69
+  newcomers: 78
+climate:
+  january_c: 5
+  july_c: 28

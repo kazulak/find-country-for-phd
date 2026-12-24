@@ -1,0 +1,44 @@
+id: lisbon
+name: Lisbon
+country: portugal
+location:
+  lat: 38.72
+  lon: -9.14
+wikidata: Q597
+eurostat_code: PT001C
+universities:
+  - name: University of Lisbon
+    url: https://www.ulisboa.pt/en
+  - name: NOVA University Lisbon
+    url: https://www.unl.pt/en/
+rent:
+  kind: listings
+  low: 550
+  high: 550
+  currency: EUR
+  bills: unclear
+  description: Average room on idealista, 2026
+  source:
+    title: idealista, 2026, reported by Executive Digest
+    url: https://executivedigest.sapo.pt/?p=747117
+    accessed: '2026-12-24'
+  low_eur: 550
+  high_eur: 550
+  eur_per_month: 550
+population:
+  value: 545796
+  year: 2021
+  source: Wikidata
+students:
+  value: 158649
+  per_100_residents: 8
+  year: 2023
+  area: greater city
+survey:
+  satisfied: 89
+  housing: 15
+  safe_at_night: 68
+  newcomers: 84
+climate:
+  january_c: 12
+  july_c: 22

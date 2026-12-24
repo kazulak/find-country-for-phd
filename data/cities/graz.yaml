@@ -1,0 +1,40 @@
+id: graz
+name: Graz
+country: austria
+location:
+  lat: 47.071
+  lon: 15.439
+wikidata: Q13298
+eurostat_code: AT002C
+universities:
+  - name: University of Graz
+    url: https://www.uni-graz.at/en/
+  - name: Graz University of Technology
+    url: https://www.tugraz.at/en/home
+rent:
+  kind: estimate
+  low: 350
+  high: 430
+  currency: EUR
+  bills: unclear
+  description: Room in a shared flat in Jakomini or Geidorf
+  source:
+    title: 'Study-Abroad.org: student cities in Austria'
+    url: https://www.study-abroad.org/de/blog/beste-studentenstaedte-oesterreich/
+    accessed: '2026-12-24'
+  low_eur: 350
+  high_eur: 430
+  eur_per_month: 390
+population:
+  value: 306971
+  year: 2026
+  source: Wikidata
+students: null
+survey:
+  satisfied: 90
+  housing: 25
+  safe_at_night: 73
+  newcomers: 79
+climate:
+  january_c: -0.0
+  july_c: 21

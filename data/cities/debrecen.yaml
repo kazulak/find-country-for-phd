@@ -1,0 +1,38 @@
+id: debrecen
+name: Debrecen
+country: hungary
+location:
+  lat: 47.53
+  lon: 21.639
+wikidata: Q79880
+eurostat_code: HU005C
+universities:
+  - name: University of Debrecen
+    url: https://unideb.hu/en
+rent:
+  kind: listings
+  low: 69000
+  high: 69000
+  currency: HUF
+  bills: unclear
+  description: Average room on ingatlan.com, July 2026
+  source:
+    title: ingatlan.com, July 2026, reported by Pénzcentrum
+    url: https://www.penzcentrum.hu/otthon/20260721/elhulnek-a-leendo-egyetemistak-az-alberletarakon-eselyuk-sincs-olcso-lakast-berelni-1202570
+    accessed: '2026-12-24'
+  low_eur: 170
+  high_eur: 170
+  eur_per_month: 170
+population:
+  value: 202331
+  year: 2026
+  source: Wikidata
+students:
+  value: 28209
+  per_100_residents: 14
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 0
+  july_c: 23

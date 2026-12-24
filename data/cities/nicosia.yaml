@@ -1,0 +1,39 @@
+id: nicosia
+name: Nicosia
+country: cyprus
+location:
+  lat: 35.17
+  lon: 33.36
+wikidata: Q3856
+eurostat_code: CY001C
+universities:
+  - name: University of Cyprus
+    url: https://www.ucy.ac.cy/en/
+rent:
+  kind: estimate
+  low: 455
+  high: 455
+  currency: EUR
+  bills: unclear
+  description: Half of an average two-bedroom flat (€910)
+  note: No room price is published, so this splits a whole flat two ways
+  source:
+    title: Eurostat rent survey, second half of 2025, reported by Euronews
+    url: https://www.euronews.com/business/2026/06/22/average-rents-across-european-capitals-eurostat-reveals-the-most-expensive-countries
+    accessed: '2026-12-24'
+  low_eur: 455
+  high_eur: 455
+  eur_per_month: 455
+population:
+  value: 56848
+  year: 2021
+  source: Wikidata
+students: null
+survey:
+  satisfied: 86
+  housing: 35
+  safe_at_night: 68
+  newcomers: 65
+climate:
+  january_c: 11
+  july_c: 30

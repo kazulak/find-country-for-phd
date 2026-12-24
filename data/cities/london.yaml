@@ -1,0 +1,45 @@
+id: london
+name: London
+country: united_kingdom
+location:
+  lat: 51.51
+  lon: -0.13
+wikidata: Q84
+eurostat_code: UK001C
+universities:
+  - name: University College London
+    url: https://www.ucl.ac.uk/
+  - name: Imperial College London
+    url: https://www.imperial.ac.uk/
+  - name: King's College London
+    url: https://www.kcl.ac.uk/
+  - name: LSE
+    url: https://www.lse.ac.uk/
+pay_step: UKRI minimum, London (with weighting)
+rent:
+  kind: listings
+  low: 932
+  high: 932
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026, Greater London
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-24'
+  low_eur: 1090
+  high_eur: 1090
+  eur_per_month: 1090
+population:
+  value: 8799728
+  year: 2021
+  source: Wikidata
+students: null
+survey:
+  satisfied: 84
+  housing: 21
+  safe_at_night: 59
+  newcomers: 73
+climate:
+  january_c: 5
+  july_c: 19

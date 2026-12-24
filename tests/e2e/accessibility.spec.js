@@ -4,6 +4,11 @@ import AxeBuilder from '@axe-core/playwright';
 const BASE = '/find-country-for-phd/';
 const PAGES = {
   home: '',
+  'map zoomed in': '#netherlands',
+  cities: 'cities/',
+  'city page': 'cities/munich/',
+  'city page without a survey': 'cities/delft/',
+  'compare cities': 'compare/cities/',
   'shortlist, EU': 'shortlist/',
   'shortlist, non-EU with every must-have': 'shortlist/?passport=noneu&must=contract,covers,stay12&winters=3',
   budget: 'budget/',

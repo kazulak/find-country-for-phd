@@ -1,0 +1,38 @@
+id: utrecht
+name: Utrecht
+country: netherlands
+location:
+  lat: 52.091
+  lon: 5.122
+wikidata: Q803
+eurostat_code: NL042C
+universities:
+  - name: Utrecht University
+    url: https://www.uu.nl/en
+rent:
+  kind: listings
+  low: 800
+  high: 800
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 800
+  high_eur: 800
+  eur_per_month: 800
+population:
+  value: 359370
+  year: 2021
+  source: Wikidata
+students:
+  value: 39120
+  per_100_residents: 8
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 4
+  july_c: 18

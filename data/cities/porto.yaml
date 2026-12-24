@@ -1,0 +1,38 @@
+id: porto
+name: Porto
+country: portugal
+location:
+  lat: 41.15
+  lon: -8.611
+wikidata: Q36433
+eurostat_code: PT002C
+universities:
+  - name: University of Porto
+    url: https://www.up.pt/portal/en/
+rent:
+  kind: listings
+  low: 450
+  high: 450
+  currency: EUR
+  bills: unclear
+  description: Average room on idealista, 2026
+  source:
+    title: idealista, 2026, reported by Executive Digest
+    url: https://executivedigest.sapo.pt/?p=747117
+    accessed: '2026-12-24'
+  low_eur: 450
+  high_eur: 450
+  eur_per_month: 450
+population:
+  value: 273476
+  year: 2025
+  source: Wikidata
+students:
+  value: 80621
+  per_100_residents: 8
+  year: 2023
+  area: greater city
+survey: null
+climate:
+  january_c: 10
+  july_c: 20

@@ -20,6 +20,11 @@
   --on-action: #ffffff;
   --note: #fdf1ea;
 
+  /* Map: short of money, then more and more left over; greys for everything that is not money */
+  --short-2: #b8420f; --short-1: #e69a79;
+  --left-1: #8db8df; --left-2: #5a96cf; --left-3: #2b70b4; --left-4: #0f4680;
+  --step-1: #a4b2be; --step-2: #8494a2; --step-3: #657785; --step-4: #475968; --step-5: #2a3a49;
+
   --radius: 6px;
   --font: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Bricolage Grotesque Variable', var(--font);
@@ -42,6 +47,10 @@
   --action: #85b9f5;
   --on-action: #10151a;
   --note: #2c211c;
+
+  --short-2: #e0703f; --short-1: #8c4c32;
+  --left-1: #2f5680; --left-2: #3d78b5; --left-3: #62a4ea; --left-4: #b0d5fc;
+  --step-1: #46555f; --step-2: #617280; --step-3: #8192a0; --step-4: #a5b4c1; --step-5: #d5dfe7;
   color-scheme: dark;
 }
 

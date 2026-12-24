@@ -1,0 +1,42 @@
+id: rotterdam
+name: Rotterdam
+country: netherlands
+location:
+  lat: 51.92
+  lon: 4.48
+wikidata: Q34370
+eurostat_code: NL037C
+universities:
+  - name: Erasmus University Rotterdam
+    url: https://www.eur.nl/en
+rent:
+  kind: listings
+  low: 710
+  high: 710
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 710
+  high_eur: 710
+  eur_per_month: 710
+population:
+  value: 664311
+  year: 2023
+  source: Wikidata
+students:
+  value: 59770
+  per_100_residents: 5
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 90
+  housing: 30
+  safe_at_night: 73
+  newcomers: 71
+climate:
+  january_c: 4
+  july_c: 18

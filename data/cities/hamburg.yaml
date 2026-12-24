@@ -1,0 +1,44 @@
+id: hamburg
+name: Hamburg
+country: germany
+location:
+  lat: 53.55
+  lon: 10
+wikidata: Q1055
+eurostat_code: DE002C
+universities:
+  - name: University of Hamburg
+    url: https://www.uni-hamburg.de/en.html
+  - name: Hamburg University of Technology
+    url: https://www.tuhh.de/tuhh/en/startpage
+rent:
+  kind: listings
+  low: 650
+  high: 650
+  currency: EUR
+  bills: included
+  description: Median room in a student flatshare, winter 2026/27
+  source:
+    title: 'WG-Gesucht and Moses Mendelssohn Institut: rooms in student flatshares, winter 2026/27'
+    url: https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten
+    accessed: '2026-12-24'
+  low_eur: 650
+  high_eur: 650
+  eur_per_month: 650
+population:
+  value: 1869473
+  year: 2025
+  source: Wikidata
+students:
+  value: 121178
+  per_100_residents: 7
+  year: 2024
+  area: city
+survey:
+  satisfied: 92
+  housing: 11
+  safe_at_night: 74
+  newcomers: 80
+climate:
+  january_c: 3
+  july_c: 18

@@ -1,0 +1,45 @@
+id: bratislava
+name: Bratislava
+country: slovakia
+location:
+  lat: 48.15
+  lon: 17.11
+wikidata: Q1780
+eurostat_code: SK001C
+universities:
+  - name: Comenius University
+    url: https://uniba.sk/en/
+  - name: Slovak University of Technology
+    url: https://www.stuba.sk/
+rent:
+  kind: estimate
+  low: 283
+  high: 400
+  currency: EUR
+  bills: unclear
+  description: One third of a three-room flat (€850–1,200)
+  note: No room price is published, so this splits a whole flat three ways
+  source:
+    title: 'Refresher: student rents by city, 2026'
+    url: https://news.refresher.sk/212066-Studentske-podnajmy-trhaju-rekordy-V-Bratislave-zaplatis-za-byvanie-aj-vyse-900-eur
+    accessed: '2026-12-24'
+  low_eur: 283
+  high_eur: 400
+  eur_per_month: 340
+population:
+  value: 480902
+  year: 2025
+  source: Wikidata
+students:
+  value: 52397
+  per_100_residents: 12
+  year: 2020
+  area: greater city
+survey:
+  satisfied: 90
+  housing: 14
+  safe_at_night: 63
+  newcomers: 61
+climate:
+  january_c: 1
+  july_c: 23

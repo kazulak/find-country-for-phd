@@ -1,0 +1,41 @@
+id: wroclaw
+name: Wrocław
+country: poland
+location:
+  lat: 51.11
+  lon: 17.032
+wikidata: Q1799
+eurostat_code: PL004C
+universities:
+  - name: University of Wrocław
+    url: https://uwr.edu.pl/en/
+  - name: Wrocław University of Science and Technology
+    url: https://pwr.edu.pl/en/
+rent:
+  kind: estimate
+  low: 1100
+  high: 2000
+  currency: PLN
+  bills: included
+  description: Room in a shared flat
+  note: An informal guide
+  source:
+    title: 'Move to Poland: renting in 2026'
+    url: https://movetopoland.wiki/how-to-rent-an-apartment-in-poland/
+    accessed: '2026-12-24'
+  low_eur: 260
+  high_eur: 470
+  eur_per_month: 370
+population:
+  value: 673531
+  year: 2024
+  source: Wikidata
+students:
+  value: 83058
+  per_100_residents: 13
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 1
+  july_c: 20

@@ -47,6 +47,34 @@ If the pay doesn't cover the living-cost estimate, that is reported, not "fixed"
 
 **Weaker sources are fine; hiding them is not.** A best-fit figure from a news report or a job ad beats no figure, as long as the `sources` entry says exactly where it comes from (and `note:` says what to double-check). Notes are shown on the country page.
 
+## Cities
+
+`data/cities/*.yaml` holds one file per city. The rule is the same as for countries: a figure has a source or it is left out, and the page says "No data".
+
+| Field | Source | How it's updated |
+| --- | --- | --- |
+| Room price (`rent`) | One source per city, cited in `rent.source` | **Manual**, yearly |
+| Room price in EUR (`rent.low_eur`, `high_eur`, `eur_per_month` = midpoint) | Computed with the same ECB rate as pay | Automatic |
+| Population | [Wikidata](https://www.wikidata.org/) (`wikidata` id) or [Eurostat `urb_cpop1`](https://ec.europa.eu/eurostat/databrowser/view/urb_cpop1/default/table), whichever is newer | Automatic |
+| Students per 100 residents | [Eurostat `urb_ceduc`](https://ec.europa.eu/eurostat/databrowser/view/urb_ceduc/default/table) (`eurostat_code`) | Automatic |
+| What residents say (`survey`) | [Eurostat `urb_percep`](https://ec.europa.eu/eurostat/databrowser/view/urb_percep/default/table), 2023: share who agree, among those asked | Automatic; the survey runs every few years and covers about half of the cities |
+| Temperatures (`climate`) | ERA5 via Open-Meteo, as for countries; capitals use the same figures as their country | Automatic, opt-in (`--climate`) |
+| Daylight on the shortest day | Worked out from the latitude | Computed at build time |
+
+**Rent rules.**
+
+1. The figure is one **room in a shared flat**, per month. If a source only has whole flats, use the per-person share and say how in `description`.
+2. `kind` says what sort of number it is: `listings` (advertised rents, usually above what sitting tenants pay), `contracts` (agreed rents), `student_housing` or `estimate` (a guide's range). The page shows this next to the price.
+3. `bills` is `included`, `excluded` or `unclear`. Do not guess.
+4. `low` and `high` are equal for a single median or average. A single-number `estimate` needs a `note`.
+5. Pay on a city page is the country's headline figure. `pay_step` points at another step where a city has its own rate (only the London weighting so far).
+
+Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --climate` for temperatures, about 7 minutes because of the free rate limit).
+
+**Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
+
+**The map.** `data/map.json` holds the country outlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain, 1:50m), projected with `lib/projection.js`. It only needs `scripts/make-map.js` again if a country is added.
+
 ## Yearly refresh checklist
 
 Do this once a year, ideally in **October**. Most pay tables change between January and October, and the UK, Swedish and Danish rates change in August to October.
@@ -56,6 +84,7 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
    ```bash
    npm run data:refresh -- --dry-run   # preview what would change
    npm run data:refresh                # write it
+   npm run data:refresh-cities         # population, students, survey, rents in EUR
    ```
 
    Every three to five years, add `--climate` to also refresh temperatures. It downloads ten years of daily weather for 30 cities and can hit Open-Meteo's free rate limit. The script waits and retries, but expect about 5 minutes.
@@ -74,13 +103,15 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 
    **Every year or two:** recheck the `living_costs` and `tuition` sources the same way (update `cost_of_living.local` and `tuition_fees`, then `npm run data:refresh`).
 
-5. **See what's left**
+5. **Rents, city by city.** Open `rent.source` in each file in `data/cities/`, update the figures, the `description` and the `accessed` date, then run `npm run data:refresh-cities`. Several cities share one report (WG-Gesucht for Germany, Kamernet for the Netherlands, SpareRoom for the UK), so this goes faster than the number of files suggests.
+
+6. **See what's left**
 
    ```bash
    npm run report
    ```
 
-6. **Ship it**
+7. **Ship it**
 
    ```bash
    npm run validate && npm test && npm run build && npm run test:e2e
@@ -126,6 +157,8 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 Honest list of what is **not** properly sourced yet:
 
 - **Living costs are student-style budgets.** Official portals budget for a student (often shared housing or a dormitory). An employed PhD renting their own flat usually spends more (Aarhus University: about EUR 1,950/month for an employed single PhD vs EUR 1,000 for a student). Sources also differ in what they include, and some ends are derived from listed component costs rather than stated totals (both ends for Bulgaria; the upper end for Estonia, Greece, Romania and Luxembourg); their source notes say so.
+- **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate`: search for `kind: estimate` in `data/cities/`.
+- **No survey for about half of the cities**, including Delft and Poznań.
 - **Typical duration is not time to completion.** Real averages are longer and were only found for Germany (5.1 years).
 - **Funded fees depend on the case.** UK universities and Irish funders may leave international candidates to pay the difference, and Malta's scholarships cover no fees; `funded.basis` says so.
 - **Our own calculations.** Net rates for Dutch years 2-4, Latvia and the salaried posts in Cyprus and Malta, Latvia's gross pay, Belgian pay in years 2-4 and Finnish pay after the first level are derived, and say so.

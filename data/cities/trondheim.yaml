@@ -1,0 +1,34 @@
+id: trondheim
+name: Trondheim
+country: norway
+location:
+  lat: 63.44
+  lon: 10.4
+wikidata: Q25804
+eurostat_code: NO003C
+universities:
+  - name: NTNU
+    url: https://www.ntnu.edu/
+rent:
+  kind: contracts
+  low: 6586
+  high: 6586
+  currency: NOK
+  bills: unclear
+  description: Average agreed rent for a room in a shared flat, Q3 2026
+  source:
+    title: Husleiebarometeret Q3 2026, Menon Economics and Hybel.no
+    url: https://kommunikasjon.ntb.no/files/17849481/19093349/430329/no
+    accessed: '2026-12-24'
+  low_eur: 560
+  high_eur: 560
+  eur_per_month: 560
+population:
+  value: 202397
+  year: 2026
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: -1
+  july_c: 16

@@ -1,0 +1,38 @@
+id: coimbra
+name: Coimbra
+country: portugal
+location:
+  lat: 40.211
+  lon: -8.429
+wikidata: Q45412
+eurostat_code: PT005C
+universities:
+  - name: University of Coimbra
+    url: https://www.uc.pt/en/
+rent:
+  kind: listings
+  low: 335
+  high: 335
+  currency: EUR
+  bills: unclear
+  description: Average room on idealista, 2026
+  source:
+    title: idealista, 2026, reported by Executive Digest
+    url: https://executivedigest.sapo.pt/?p=747117
+    accessed: '2026-12-24'
+  low_eur: 335
+  high_eur: 335
+  eur_per_month: 335
+population:
+  value: 156359
+  year: 2025
+  source: Wikidata
+students:
+  value: 38156
+  per_100_residents: 27
+  year: 2023
+  area: greater city
+survey: null
+climate:
+  january_c: 10
+  july_c: 22

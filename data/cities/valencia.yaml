@@ -1,0 +1,41 @@
+id: valencia
+name: Valencia
+country: spain
+location:
+  lat: 39.47
+  lon: -0.376
+wikidata: Q8818
+eurostat_code: ES003C
+universities:
+  - name: University of Valencia
+    url: https://www.uv.es/uvweb/college/en/university-valencia-1285845048380.html
+  - name: Universitat Politècnica de València
+    url: https://www.upv.es/index-en.html
+rent:
+  kind: listings
+  low: 425
+  high: 425
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 425
+  high_eur: 425
+  eur_per_month: 425
+population:
+  value: 840792
+  year: 2025
+  source: Wikidata
+students:
+  value: 157607
+  per_100_residents: 11
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 11
+  july_c: 26

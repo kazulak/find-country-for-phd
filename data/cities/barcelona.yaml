@@ -1,0 +1,47 @@
+id: barcelona
+name: Barcelona
+country: spain
+location:
+  lat: 41.383
+  lon: 2.177
+wikidata: Q1492
+eurostat_code: ES002C
+universities:
+  - name: University of Barcelona
+    url: https://web.ub.edu/en/
+  - name: Autonomous University of Barcelona
+    url: https://www.uab.cat/en/
+  - name: Universitat Politècnica de Catalunya
+    url: https://www.upc.edu/en
+rent:
+  kind: listings
+  low: 650
+  high: 650
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 650
+  high_eur: 650
+  eur_per_month: 650
+population:
+  value: 1717247
+  year: 2025
+  source: Wikidata
+students:
+  value: 257293
+  per_100_residents: 10
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 83
+  housing: 25
+  safe_at_night: 67
+  newcomers: 81
+climate:
+  january_c: 9
+  july_c: 25

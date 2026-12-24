@@ -1,0 +1,38 @@
+id: basel
+name: Basel
+country: switzerland
+location:
+  lat: 47.558
+  lon: 7.588
+wikidata: Q78
+eurostat_code: CH004C
+universities:
+  - name: University of Basel
+    url: https://www.unibas.ch/en.html
+rent:
+  kind: estimate
+  low: 650
+  high: 1000
+  currency: CHF
+  bills: unclear
+  description: Room in a shared flat
+  source:
+    title: 'College Council: student cities in Switzerland 2026'
+    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    accessed: '2026-12-24'
+  low_eur: 690
+  high_eur: 1070
+  eur_per_month: 880
+population:
+  value: 180097
+  year: 2025
+  source: Wikidata
+students:
+  value: 22002
+  per_100_residents: 6
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 3
+  july_c: 21

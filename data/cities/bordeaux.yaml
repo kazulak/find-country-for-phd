@@ -1,0 +1,42 @@
+id: bordeaux
+name: Bordeaux
+country: france
+location:
+  lat: 44.838
+  lon: -0.579
+wikidata: Q1479
+eurostat_code: FR005C
+universities:
+  - name: University of Bordeaux
+    url: https://www.u-bordeaux.fr/en
+rent:
+  kind: listings
+  low: 549
+  high: 549
+  currency: EUR
+  bills: unclear
+  description: Average room in a shared flat on Studapart, first half of 2026
+  source:
+    title: Studapart rent figures, first half of 2026
+    url: https://www.studapart.com/en/node/1683
+    accessed: '2026-12-24'
+  low_eur: 549
+  high_eur: 549
+  eur_per_month: 549
+population:
+  value: 272596
+  year: 2025
+  source: Wikidata
+students:
+  value: 105164
+  per_100_residents: 14
+  year: 2022
+  area: greater city
+survey:
+  satisfied: 92
+  housing: 23
+  safe_at_night: 65
+  newcomers: 56
+climate:
+  january_c: 7
+  july_c: 22

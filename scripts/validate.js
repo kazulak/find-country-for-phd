@@ -4,10 +4,13 @@ import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import { rentEur } from '../lib/city-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(__dirname, '../schemas/country.schema.json');
 const countriesDir = path.join(__dirname, '../data/countries');
+const citiesDir = path.join(__dirname, '../data/cities');
+const citySchemaPath = path.join(__dirname, '../schemas/city.schema.json');
 const metaPath = path.join(__dirname, '../data/meta.yaml');
 
 function validate() {
@@ -127,11 +130,40 @@ function validate() {
     }
   }
 
+  // Cities
+  const validateCity = ajv.compile(JSON.parse(fs.readFileSync(citySchemaPath, 'utf8')));
+  const countryIds = new Set(files.map((f) => path.basename(f, path.extname(f))));
+  const covered = new Set();
+  const cityFiles = fs.readdirSync(citiesDir).filter((f) => f.endsWith('.yaml'));
+  for (const file of cityFiles) {
+    const problems = [];
+    const city = yaml.load(fs.readFileSync(path.join(citiesDir, file), 'utf8'));
+    if (city.id !== path.basename(file, '.yaml')) problems.push(`'id' "${city.id}" does not match the filename`);
+    if (!countryIds.has(city.country)) problems.push(`unknown country "${city.country}"`);
+    covered.add(city.country);
+    if (!validateCity(city)) {
+      problems.push(...validateCity.errors.map((e) => `${e.instancePath || '/'} ${e.message}`));
+    } else {
+      const { rent } = city;
+      if (rent.low > rent.high) problems.push('rent.low is above rent.high');
+      if (rent.kind === 'estimate' && rent.low === rent.high && !rent.note) problems.push('a single-number estimate needs a rent.note saying what it is');
+      const expected = rentEur(rent, rates);
+      for (const [key, value] of Object.entries(expected)) {
+        if (rent[key] !== value) problems.push(`rent.${key} is ${rent[key]}, expected ${value}. Run \`npm run data:refresh-cities\``);
+      }
+    }
+    if (problems.length) { hasErrors = true; problems.forEach((p) => console.error(`[ERROR] City "${file}": ${p}.`)); }
+  }
+  for (const id of countryIds) {
+    if (!covered.has(id)) { hasErrors = true; console.error(`[ERROR] No city in data/cities/ for ${id}.`); }
+  }
+  if (!hasErrors) console.log(`[OK] ${cityFiles.length} cities are valid.`);
+
   if (hasErrors) {
     console.error('\nValidation failed! Please fix the errors listed above.');
     process.exit(1);
   } else {
-    console.log('\nAll country files successfully validated against the schema!');
+    console.log('\nAll country and city files successfully validated against the schema!');
     process.exit(0);
   }
 }

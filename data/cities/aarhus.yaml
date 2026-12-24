@@ -1,0 +1,35 @@
+id: aarhus
+name: Aarhus
+country: denmark
+location:
+  lat: 56.156
+  lon: 10.21
+wikidata: Q25319
+eurostat_code: DK002C
+universities:
+  - name: Aarhus University
+    url: https://international.au.dk/
+rent:
+  kind: estimate
+  low: 3000
+  high: 6500
+  currency: DKK
+  bills: included
+  description: National range for student rents, not specific to Aarhus
+  note: No reliable room price for Aarhus itself
+  source:
+    title: 'Study in Denmark: living costs'
+    url: https://studyindenmark.dk/live-in-denmark/bank-budget
+    accessed: '2026-12-24'
+  low_eur: 400
+  high_eur: 870
+  eur_per_month: 640
+population:
+  value: 290598
+  year: 2023
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 2
+  july_c: 17

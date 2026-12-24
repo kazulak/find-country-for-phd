@@ -1,0 +1,35 @@
+---
+/** One country and its cities. The dots are links; everything they show is also in the city table. */
+import { MAP_WIDTH, MAP_HEIGHT } from '../../lib/projection.js';
+import type { Country } from '../data/countries';
+import type { City } from '../data/cities';
+import { around, labelSides, outlines, place, viewOf } from '../lib/map';
+import CityDots from './CityDots.astro';
+
+interface Props { country: Country; cities: City[] }
+const { country, cities } = Astro.props;
+const placed = cities.map(place);
+const view = viewOf(country.id, placed);
+const text = (c: City) => `${c.name} €${c.rent}`;
+const sides = labelSides(placed, view, 'phone', text); // the map is narrow here on every screen
+const [vx, vy, vw, vh] = view;
+// Leave out countries that are nowhere near the frame
+const near = Object.entries(outlines).filter(([, o]) =>
+  o.box[0] < vx + vw * 1.2 && o.box[2] > vx - vw * 0.2 && o.box[1] < vy + vh * 1.2 && o.box[3] > vy - vh * 0.2);
+---
+
+<div class="country-map" style={`--vx:${vx};--vy:${vy};--vw:${vw};--vh:${vh};aspect-ratio:${MAP_WIDTH}/${MAP_HEIGHT}`}>
+  <svg viewBox={view.join(' ')} aria-hidden="true">
+    <path class="land" d={around} />
+    {near.map(([id, o]) => <path class={id === country.id ? 'here' : 'land'} d={o.d} />)}
+  </svg>
+  <CityDots cities={placed.map((c) => ({ ...c, zoomed: { wide: sides[c.id], phone: sides[c.id] } }))} start="zoomed" />
+</div>
+
+<style>
+  .country-map { position: relative; max-width: 560px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+  svg { display: block; width: 100%; height: 100%; }
+  path { stroke: var(--bg); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .land { fill: var(--surface); }
+  .here { fill: var(--range); }
+</style>

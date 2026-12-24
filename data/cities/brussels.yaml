@@ -1,0 +1,45 @@
+id: brussels
+name: Brussels
+country: belgium
+location:
+  lat: 50.85
+  lon: 4.35
+wikidata: Q240
+eurostat_code: BE001C
+universities:
+  - name: Université libre de Bruxelles
+    url: https://www.ulb.be/en
+  - name: Vrije Universiteit Brussel
+    url: https://www.vub.be/en
+rent:
+  kind: listings
+  low: 600
+  high: 600
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 600
+  high_eur: 600
+  eur_per_month: 600
+population:
+  value: 1255795
+  year: 2025
+  source: Wikidata
+students:
+  value: 126538
+  per_100_residents: 10
+  year: 2022
+  area: greater city
+survey:
+  satisfied: 87
+  housing: 17
+  safe_at_night: 59
+  newcomers: 65
+climate:
+  january_c: 4
+  july_c: 19

@@ -34,3 +34,19 @@ automated_sources:
       PLN: 4.2397
       RON: 5.0424
       SEK: 11.0663
+cities:
+  refreshed: '2026-12-24'
+  population:
+    source: Wikidata or Eurostat (urb_cpop1), whichever is newer
+    url: https://ec.europa.eu/eurostat/databrowser/view/urb_cpop1/default/table
+  students:
+    source: 'Eurostat, urb_ceduc: students in higher education per 100 residents'
+    url: https://ec.europa.eu/eurostat/databrowser/view/urb_ceduc/default/table
+  survey:
+    source: 'Eurostat, urb_percep: survey of residents, share who agree'
+    year: 2023
+    url: https://ec.europa.eu/eurostat/databrowser/view/urb_percep/default/table
+  climate:
+    source: 'Open-Meteo historical weather API (ERA5 reanalysis): mean daily temperature, January and July'
+    period: 2016–2025
+    url: https://open-meteo.com/en/docs/historical-weather-api

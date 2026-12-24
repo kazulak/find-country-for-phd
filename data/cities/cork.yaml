@@ -1,0 +1,34 @@
+id: cork
+name: Cork
+country: ireland
+location:
+  lat: 51.9
+  lon: -8.473
+wikidata: Q36647
+eurostat_code: IE002C
+universities:
+  - name: University College Cork
+    url: https://www.ucc.ie/en/
+rent:
+  kind: listings
+  low: 746
+  high: 746
+  currency: EUR
+  bills: unclear
+  description: Average double room in a house without its own bathroom
+  source:
+    title: Daft.ie Rental Report, Q1 2026
+    url: https://www.rte.ie/documents/news/2026/05/daft.ie-rental-report-2026q1.pdf
+    accessed: '2026-12-24'
+  low_eur: 746
+  high_eur: 746
+  eur_per_month: 746
+population:
+  value: 222333
+  year: 2022
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 6
+  july_c: 16

@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CountryMap from '../../components/CountryMap.astro';
 import PayGap from '../../components/PayGap.astro';
 import { countries, meta, type Source } from '../../data/countries';
-import { base, euro, flagUrl, STATUS_LABEL } from '../../lib/format';
-import { leftOver } from '../../../lib/score-engine.js';
+import { citiesIn, people, RENT_KIND } from '../../data/cities';
+import { base, cityUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../../lib/format';
+import { leftAfterRoom, leftOver } from '../../../lib/score-engine.js';
 
 export async function getStaticPaths() {
   return countries.map((country) => ({
@@ -14,9 +16,10 @@ export async function getStaticPaths() {
 
 const { country } = Astro.props;
 
+const towns = citiesIn(country.id);
 const fee = (n: number) => (n === 0 ? 'None' : `${euro(n)} a year`);
 
-const description = `Rough numbers for doing a PhD in ${country.name}: about ${euro(country.netIncome)}/month net pay, ${euro(country.costOfLiving)}/month living costs, and a ${country.postStudyVisaMonths}-month post-PhD stay for non-EU graduates.`;
+const description = `Rough numbers for doing a PhD in ${withThe(country.name)}: about ${euro(country.netIncome)}/month net pay, ${euro(country.costOfLiving)}/month living costs, and a ${country.postStudyVisaMonths}-month post-PhD stay for non-EU graduates.`;
 
 const auto = meta.automated_sources;
 const TOPIC_LABELS: Record<string, string> = {
@@ -60,11 +63,11 @@ const topics = Object.entries(TOPIC_LABELS)
 const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'));
 ---
 
-<Layout title={`PhD in ${country.name}: pay, living costs and visas | PhD Europe`} description={description}>
+<Layout title={`PhD in ${withThe(country.name)}: pay, living costs and visas | PhD Europe`} description={description}>
   <a class="back-link" href={base}>All countries</a>
 
   <header>
-    <h1 class="country-title"><img class="flag big-flag" src={flagUrl(country.code)} alt="" width="45" height="30" />PhD in {country.name}</h1>
+    <h1 class="country-title"><img class="flag big-flag" src={flagUrl(country.code)} alt="" width="45" height="30" />PhD in {withThe(country.name)}</h1>
     <p class="tagline">{STATUS_LABEL[country.status]} · {country.duration} · {country.region}</p>
   </header>
 
@@ -108,6 +111,28 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
       <section>
         <h2>How it works</h2>
         <p class="overview-text">{country.overview}</p>
+      </section>
+
+      <section>
+        <h2>{towns.length > 1 ? 'Cities' : towns[0].name}</h2>
+        <div class="cities">
+          <CountryMap country={country} cities={towns} />
+          <div>
+            <table class="city-table">
+              <thead><tr><th scope="col">City</th><th scope="col" class="r">Room</th><th scope="col" class="r">Left after it</th></tr></thead>
+              <tbody>
+                {towns.map((c) => (
+                  <tr>
+                    <th scope="row"><a href={cityUrl(c.id)}>{c.name}</a><span class="hint">{people(c.population)} people</span></th>
+                    <td class="r num">{euro(c.rent)}</td>
+                    <td class="r num">{[true, false].map((isEu) => <span class={isEu ? 'only-eu' : 'only-noneu'}>{euro(leftAfterRoom(c, isEu))}</span>)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="small muted">A room in a shared flat, euros a month ({[...new Set(towns.map((c) => RENT_KIND[c.rentKind].label.toLowerCase()))].join(', ')}). What is left still has to cover food and everything else.{towns.filter((c) => c.payStep).map((c) => ` ${c.name} counts its higher pay there, ${euro(c.netIncome)}.`)}</p>
+          </div>
+        </div>
       </section>
 
       {country.warnings.length > 0 && (
@@ -243,6 +268,10 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
   section h2 { margin-bottom: 12px; }
   .overview-text { font-size: 1.1rem; max-width: 42rem; }
   .note h2 { font-size: 1.15rem; }
+  .cities { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+  .city-table { margin-bottom: 12px; }
+  .city-table tbody th { font-weight: 600; }
+  .city-table .hint { font-weight: 400; }
   .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   li + li { margin-top: 6px; }
 
@@ -278,7 +307,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
   @media (max-width: 560px) {
     .figures { gap: 20px; }
     .figures dd.num { font-size: 1.5rem; }
-    .pros-cons { grid-template-columns: 1fr; }
+    .pros-cons, .cities { grid-template-columns: 1fr; }
     .facts > div { grid-template-columns: 1fr; gap: 2px; }
     th, td { padding-right: 10px; }
   }

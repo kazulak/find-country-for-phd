@@ -1,0 +1,34 @@
+id: bergen
+name: Bergen
+country: norway
+location:
+  lat: 60.392
+  lon: 5.323
+wikidata: Q26793
+eurostat_code: NO002C
+universities:
+  - name: University of Bergen
+    url: https://www.uib.no/en
+rent:
+  kind: contracts
+  low: 6801
+  high: 6801
+  currency: NOK
+  bills: unclear
+  description: Average agreed rent for a room in a shared flat, Q3 2026
+  source:
+    title: Husleiebarometeret Q3 2026, Menon Economics and Hybel.no
+    url: https://kommunikasjon.ntb.no/files/17849481/19093349/430329/no
+    accessed: '2026-12-24'
+  low_eur: 580
+  high_eur: 580
+  eur_per_month: 580
+population:
+  value: 291189
+  year: 2023
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 1
+  july_c: 15

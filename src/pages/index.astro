@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MapExplorer from '../components/MapExplorer.astro';
 import CountryTable from '../components/CountryTable.astro';
 import { countries } from '../data/countries';
+import { cities } from '../data/cities';
 import { base } from '../lib/format';
 ---
 
@@ -16,14 +18,18 @@ import { base } from '../lib/format';
 
   <section class="hero">
     <h1>Where in Europe should you do your PhD?</h1>
-    <p>The same degree is a salaried job in Denmark and a stipend in Italy. Here is what {countries.length} countries pay, what living there costs and what is left at the end of the month.</p>
-    <a class="btn btn-primary" href={`${base}shortlist/`}>Build my shortlist</a>
+    <p>The same degree is a salaried job in Denmark and a stipend in Italy. See what it pays in {countries.length} countries, and what a room costs in {cities.length} cities.</p>
   </section>
+
+  <MapExplorer />
+
+  <p class="next">Not sure what matters to you? <a href={`${base}shortlist/`}>Build a shortlist</a> from your own priorities.</p>
 
   <CountryTable />
 </Layout>
 
 <style>
-  .hero { max-width: 46rem; margin-bottom: 48px; }
-  .hero p { margin: 16px 0 24px; font-size: 1.2rem; color: var(--ink-2); }
+  .hero { margin-bottom: 28px; }
+  .hero p { max-width: 46rem; margin-top: 14px; font-size: 1.2rem; color: var(--ink-2); }
+  .next { margin: 40px 0 56px; padding: 16px 0; border-block: 1px solid var(--line); font-size: 1.1rem; }
 </style>

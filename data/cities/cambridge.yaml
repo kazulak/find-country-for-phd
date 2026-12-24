@@ -1,0 +1,38 @@
+id: cambridge
+name: Cambridge
+country: united_kingdom
+location:
+  lat: 52.208
+  lon: 0.122
+wikidata: Q350
+eurostat_code: UK016C
+universities:
+  - name: University of Cambridge
+    url: https://www.cam.ac.uk/
+rent:
+  kind: listings
+  low: 792
+  high: 792
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-24'
+  low_eur: 920
+  high_eur: 920
+  eur_per_month: 920
+population:
+  value: 125339
+  year: 2018
+  source: Eurostat
+students:
+  value: 20510
+  per_100_residents: 16
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 5
+  july_c: 18
