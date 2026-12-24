@@ -10,19 +10,19 @@ universities:
   - name: Ghent University
     url: https://www.ugent.be/en
 rent:
-  kind: estimate
-  low: 400
-  high: 650
+  kind: listings
+  low: 542
+  high: 542
   currency: EUR
-  bills: unclear
-  description: Shared room or student housing
+  bills: included
+  description: 'Average private student room with bills, 2025–26'
   source:
-    title: 'Ghent University, Faculty of Economics: information sheet 2026–27'
-    url: https://www.ugent.be/eb/en/exchange/facultyeconandbusadmin_ghent-university_informationsheet_2026-2027.pdf
+    title: 'Ghent University: information for tenants'
+    url: https://www.ugent.be/student/nl/studentenleven/huisvesting/kot/studenten
     accessed: '2026-12-24'
-  low_eur: 400
-  high_eur: 650
-  eur_per_month: 530
+  low_eur: 542
+  high_eur: 542
+  eur_per_month: 542
 population:
   value: 272657
   year: 2025

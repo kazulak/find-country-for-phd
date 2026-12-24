@@ -12,20 +12,20 @@ universities:
   - name: University of Lausanne
     url: https://www.unil.ch/unil/en/home.html
 rent:
-  kind: estimate
-  low: 900
-  high: 900
+  kind: listings
+  low: 990
+  high: 990
   currency: CHF
   bills: unclear
-  description: Housing in EPFL’s student budget
-  note: One planning figure for all kinds of student housing
+  description: 'Median of 35 flatshare rooms on Flatfox, 24 December 2026; half cost CHF 900–1,090'
+  note: 'A count of the adverts open that day, so it moves with the season'
   source:
-    title: 'EPFL: student budget'
-    url: https://www.epfl.ch/education/studies/en/financing-study/
+    title: 'Flatfox public listings feed (our count)'
+    url: https://flatfox.ch/api/v1/public-listing/?object_category=SHARED
     accessed: '2026-12-24'
-  low_eur: 960
-  high_eur: 960
-  eur_per_month: 960
+  low_eur: 1060
+  high_eur: 1060
+  eur_per_month: 1060
 population:
   value: 145596
   year: 2025

@@ -12,18 +12,19 @@ universities:
   - name: Vytautas Magnus University
     url: https://www.vdu.lt/en/
 rent:
-  kind: estimate
-  low: 200
-  high: 310
+  kind: listings
+  low: 260
+  high: 260
   currency: EUR
   bills: unclear
-  description: Private shared room
+  description: 'Median of 22 rooms on Skelbiu.lt, 24 December 2026; half cost €220–300'
+  note: 'A small local site in Lithuanian; rooms advertised to people from abroad cost more'
   source:
-    title: 'Kaunas University of Technology: study in Kaunas'
-    url: https://admissions.ktu.edu/news/study-in-kaunas/
+    title: 'Skelbiu.lt: long-term room adverts (our count)'
+    url: https://www.skelbiu.lt/skelbimai/nekilnojamasis-turtas/nuoma/ilgalaike/kambariu-nuoma/
     accessed: '2026-12-24'
-  low_eur: 200
-  high_eur: 310
+  low_eur: 260
+  high_eur: 260
   eur_per_month: 260
 population:
   value: 304114

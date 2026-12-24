@@ -12,20 +12,20 @@ universities:
   - name: University of Zurich
     url: https://www.uzh.ch/en.html
 rent:
-  kind: estimate
-  low: 700
-  high: 1100
+  kind: listings
+  low: 1200
+  high: 1200
   currency: CHF
   bills: unclear
-  description: Room in a shared flat
-  note: ETH Zurich puts a room at CHF 700–1,400
+  description: 'Median flatshare room on meinWgZimmer.ch, December 2026; half cost CHF 1,000–1,350'
+  note: 'Our count of 681 rooms on Flatfox the same month gives CHF 1,175'
   source:
-    title: 'College Council: student cities in Switzerland 2026'
-    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    title: 'meinWgZimmer.ch: rooms in Zurich'
+    url: https://www.meinwgzimmer.ch/wg/search/Z%C3%BCrich
     accessed: '2026-12-24'
-  low_eur: 750
-  high_eur: 1170
-  eur_per_month: 960
+  low_eur: 1280
+  high_eur: 1280
+  eur_per_month: 1280
 population:
   value: 452421
   year: 2025

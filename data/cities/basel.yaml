@@ -10,19 +10,20 @@ universities:
   - name: University of Basel
     url: https://www.unibas.ch/en.html
 rent:
-  kind: estimate
-  low: 650
-  high: 1000
+  kind: listings
+  low: 890
+  high: 890
   currency: CHF
   bills: unclear
-  description: Room in a shared flat
+  description: 'Median flatshare room on meinWgZimmer.ch, December 2026; half cost CHF 700–950'
+  note: 'Our count of 85 rooms on Flatfox the same month gives CHF 850'
   source:
-    title: 'College Council: student cities in Switzerland 2026'
-    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    title: 'meinWgZimmer.ch: rooms in Basel'
+    url: https://www.meinwgzimmer.ch/wg/search/Basel
     accessed: '2026-12-24'
-  low_eur: 690
-  high_eur: 1070
-  eur_per_month: 880
+  low_eur: 950
+  high_eur: 950
+  eur_per_month: 950
 population:
   value: 180097
   year: 2025

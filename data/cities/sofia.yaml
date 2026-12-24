@@ -12,20 +12,19 @@ universities:
   - name: Technical University of Sofia
     url: https://www.tu-sofia.bg/en
 rent:
-  kind: estimate
-  low: 290
-  high: 417
+  kind: listings
+  low: 249
+  high: 249
   currency: EUR
   bills: unclear
-  description: One third of a three-bedroom flat (€870 outside the centre, €1,250 in it)
-  note: No room price is published, so this splits a whole flat three ways
+  description: 'Median of 95 advertised rooms on imot.bg, 24 December 2026'
   source:
-    title: 'Sofia University: living expenses'
-    url: https://erasmus.uni-sofia.bg/site/income/practical-information-2/living-expenses/
+    title: 'imot.bg: rooms to rent in Sofia'
+    url: https://www.imot.bg/obiavi/naemi/grad-sofiya/staya
     accessed: '2026-12-24'
-  low_eur: 290
-  high_eur: 417
-  eur_per_month: 350
+  low_eur: 249
+  high_eur: 249
+  eur_per_month: 249
 population:
   value: 1213134
   year: 2025

@@ -10,20 +10,20 @@ universities:
   - name: University of Luxembourg (Esch-Belval)
     url: https://www.uni.lu/en/
 rent:
-  kind: estimate
-  low: 800
-  high: 800
+  kind: listings
+  low: 1055
+  high: 1055
   currency: EUR
-  bills: unclear
-  description: Where room prices start
-  note: A starting price, so expect to pay more
+  bills: included
+  description: 'Average of 698 furnished rooms on Furnished.lu, July 2026'
+  note: 'One landlord’s rooms, including some in Esch-sur-Alzette, where they are cheaper'
   source:
-    title: 'EURAXESS Luxembourg: accommodation'
-    url: https://www.euraxess.lu/luxembourg/information-researchers/accommodation
+    title: 'L''essentiel: furnished rooms in Luxembourg'
+    url: https://www.lessentiel.lu/fr/story/logement-pourquoi-de-plus-en-plus-de-chambres-meublees-au-luxembourg-103638460
     accessed: '2026-12-24'
-  low_eur: 800
-  high_eur: 800
-  eur_per_month: 800
+  low_eur: 1055
+  high_eur: 1055
+  eur_per_month: 1055
 population:
   value: 137678
   year: 2026

@@ -26,6 +26,7 @@
     "verify": "node scripts/verify-output.js",
     "data:refresh": "node scripts/refresh-data.js",
     "data:refresh-cities": "node scripts/refresh-cities.js",
+    "data:count-rooms": "node scripts/count-rooms.js",
     "data:check-links": "node scripts/check-links.js"
   },
   "dependencies": {

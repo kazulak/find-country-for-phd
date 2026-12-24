@@ -10,20 +10,20 @@ universities:
   - name: University of Cyprus
     url: https://www.ucy.ac.cy/en/
 rent:
-  kind: estimate
-  low: 455
-  high: 455
+  kind: listings
+  low: 461
+  high: 461
   currency: EUR
   bills: unclear
-  description: Half of an average two-bedroom flat (€910)
-  note: No room price is published, so this splits a whole flat two ways
+  description: 'Average of 21 private rooms on Erasmus Play, December 2026'
+  note: 'A small number of adverts, on a platform for exchange students'
   source:
-    title: Eurostat rent survey, second half of 2025, reported by Euronews
-    url: https://www.euronews.com/business/2026/06/22/average-rents-across-european-capitals-eurostat-reveals-the-most-expensive-countries
+    title: 'Erasmus Play: student housing in Nicosia'
+    url: https://erasmusplay.com/en/nicosia.html
     accessed: '2026-12-24'
-  low_eur: 455
-  high_eur: 455
-  eur_per_month: 455
+  low_eur: 461
+  high_eur: 461
+  eur_per_month: 461
 population:
   value: 56848
   year: 2021

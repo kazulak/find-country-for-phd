@@ -40,7 +40,7 @@ export const citiesIn = (countryId: string) =>
   cities.filter((c) => c.countryId === countryId).sort((a, b) => b.population - a.population);
 
 export const RENT_KIND: Record<City['rentKind'], { label: string; hint: string }> = {
-  contracts: { label: 'Agreed rents', hint: 'From signed contracts, so close to what people really pay' },
+  contracts: { label: 'Agreed rents', hint: 'From signed contracts or a survey of tenants, so close to what people really pay' },
   listings: { label: 'Advertised rents', hint: 'From adverts, which tend to be above what long-term tenants pay' },
   student_housing: { label: 'Student housing', hint: 'Cheaper than a private room, but you have to queue for it' },
   estimate: { label: 'Rough guide', hint: 'A range from a university, city or housing guide, not a measured average' },

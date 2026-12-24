@@ -10,20 +10,19 @@ universities:
   - name: Aarhus University
     url: https://international.au.dk/
 rent:
-  kind: estimate
-  low: 3000
-  high: 6500
+  kind: listings
+  low: 5650
+  high: 5650
   currency: DKK
-  bills: included
-  description: National range for student rents, not specific to Aarhus
-  note: No reliable room price for Aarhus itself
+  bills: excluded
+  description: 'Median of 40 advertised rooms, December 2026'
   source:
-    title: 'Study in Denmark: living costs'
-    url: https://studyindenmark.dk/live-in-denmark/bank-budget
+    title: 'Rentevi: rents in Aarhus'
+    url: https://rentevi.dk/huslejepriser/aarhus
     accessed: '2026-12-24'
-  low_eur: 400
-  high_eur: 870
-  eur_per_month: 640
+  low_eur: 760
+  high_eur: 760
+  eur_per_month: 760
 population:
   value: 290598
   year: 2023

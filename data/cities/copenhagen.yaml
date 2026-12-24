@@ -18,6 +18,7 @@ rent:
   currency: DKK
   bills: unclear
   description: Room for one person in a shared flat
+  note: 'Adverts ask more: the median room on Rentevi was DKK 10,251 in December 2026'
   source:
     title: City of Copenhagen rent guide, quoted by SettleBuddy
     url: https://settlebuddy.io/blog/cost-of-moving-to-denmark

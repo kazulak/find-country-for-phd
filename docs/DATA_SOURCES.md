@@ -64,10 +64,12 @@ If the pay doesn't cover the living-cost estimate, that is reported, not "fixed"
 **Rent rules.**
 
 1. The figure is one **room in a shared flat**, per month. If a source only has whole flats, use the per-person share and say how in `description`.
-2. `kind` says what sort of number it is: `listings` (advertised rents, usually above what sitting tenants pay), `contracts` (agreed rents), `student_housing` or `estimate` (a guide's range). The page shows this next to the price.
+2. `kind` says what sort of number it is: `listings` (advertised rents, usually above what sitting tenants pay), `contracts` (agreed rents, from contracts or a survey of tenants), `student_housing` or `estimate` (a guide's range). The page shows this next to the price.
 3. `bills` is `included`, `excluded` or `unclear`. Do not guess.
 4. `low` and `high` are equal for a single median or average. A single-number `estimate` needs a `note`.
-5. Pay on a city page is the country's headline figure. `pay_step` points at another step where a city has its own rate (only the London weighting so far).
+5. **Counting adverts.** Where nobody publishes an average, `npm run data:count-rooms` prints the median of the adverts open that day (Geneva and Lausanne from Flatfox, Vilnius and Kaunas from Skelbiu.lt). At least 20 adverts, or the city stays an `estimate`. Only use sites that allow scripts; BoligPortal and kv.ee refuse them.
+6. **Check a platform before trusting it.** Erasmus Play's averages are plausible where other evidence agrees (Riga, Thessaloniki, Helsinki, Ljubljana, Nicosia) and plainly wrong elsewhere (€1,730 for a room in Graz).
+7. Pay on a city page is the country's headline figure. `pay_step` points at another step where a city has its own rate (only the London weighting so far).
 
 Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --climate` for temperatures, about 7 minutes because of the free rate limit).
 
@@ -157,7 +159,7 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 Honest list of what is **not** properly sourced yet:
 
 - **Living costs are student-style budgets.** Official portals budget for a student (often shared housing or a dormitory). An employed PhD renting their own flat usually spends more (Aarhus University: about EUR 1,950/month for an employed single PhD vs EUR 1,000 for a student). Sources also differ in what they include, and some ends are derived from listed component costs rather than stated totals (both ends for Bulgaria; the upper end for Estonia, Greece, Romania and Luxembourg); their source notes say so.
-- **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate`: search for `kind: estimate` in `data/cities/`.
+- **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate` (Bratislava, Bucharest, Cluj-Napoca, Copenhagen, Tallinn, Tartu and Valletta).
 - **No survey for about half of the cities**, including Delft and Poznań.
 - **Typical duration is not time to completion.** Real averages are longer and were only found for Germany (5.1 years).
 - **Funded fees depend on the case.** UK universities and Irish funders may leave international candidates to pay the difference, and Malta's scholarships cover no fees; `funded.basis` says so.

@@ -14,20 +14,20 @@ universities:
   - name: Medical University of Warsaw
     url: https://www.wum.edu.pl/en
 rent:
-  kind: contracts
-  low: 1600
-  high: 1600
+  kind: listings
+  low: 1306
+  high: 1306
   currency: PLN
-  bills: included
-  description: Median room with charges, from signed contracts, October 2026
-  note: Published as almost PLN 1,600
+  bills: unclear
+  description: 'Average advertised room on Otodom, July 2026'
+  note: 'Signed contracts with charges had a median of almost PLN 1,600 in October 2026 (Mzuri)'
   source:
-    title: Mzuri rent report, October 2026, via Infor
-    url: https://www.infor.pl/twoje-pieniadze/koszty-utrzymania/7705915,jaki-czynsz-za-wynajem-mieszkania-lub-pokoju-trzeba-zaplacic-w-najwiekszych-miastach-polski-pod-koniec-2026-roku.html
+    title: 'Rzeczpospolita: student rents in July 2026 (Otodom data)'
+    url: https://www.rp.pl/nieruchomosci/art45013971-pokoj-albo-pol-kawalerki-dla-studenta-ile-to-kosztuje
     accessed: '2026-12-24'
-  low_eur: 380
-  high_eur: 380
-  eur_per_month: 380
+  low_eur: 310
+  high_eur: 310
+  eur_per_month: 310
 population:
   value: 1862402
   year: 2024

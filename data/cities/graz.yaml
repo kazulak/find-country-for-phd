@@ -12,19 +12,19 @@ universities:
   - name: Graz University of Technology
     url: https://www.tugraz.at/en/home
 rent:
-  kind: estimate
-  low: 350
-  high: 430
+  kind: contracts
+  low: 450
+  high: 450
   currency: EUR
   bills: unclear
-  description: Room in a shared flat in Jakomini or Geidorf
+  description: 'Average paid by students in shared flats, 2025'
   source:
-    title: 'Study-Abroad.org: student cities in Austria'
-    url: https://www.study-abroad.org/de/blog/beste-studentenstaedte-oesterreich/
+    title: 'Studierenden-Sozialerhebung 2025, Table 18 (IHS)'
+    url: https://www.sozialerhebung.at/images/Berichte/Sola25/Studierenden-Sozialerhebung-2025---Kernbericht.pdf
     accessed: '2026-12-24'
-  low_eur: 350
-  high_eur: 430
-  eur_per_month: 390
+  low_eur: 450
+  high_eur: 450
+  eur_per_month: 450
 population:
   value: 306971
   year: 2026
