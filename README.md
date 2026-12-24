@@ -25,10 +25,11 @@ This project was built with heavy use of AI coding assistants, including [Claude
 
 ## What you can do with it
 
-- **Explore:** a card per country with estimated net pay, living costs, tuition and post-PhD stay rights. Filter by candidate status, region and price level.
-- **Take the Match Quiz:** four questions (citizenship, money priority, programme length, life outside the lab) and a transparent ranking. Every answer maps to a scoring dimension.
-- **Run the Budget Calculator:** start from a country's defaults, pick a cheaper or pricier city, choose who pays the fees, adjust income and expenses, and see your monthly balance.
-- **Compare side by side:** up to three countries in one table.
+- **See every country at once:** one table with net pay drawn against living costs on a shared euro axis, so you can see where money is left over and where it runs short. Sort it, filter it, tick a few countries to compare.
+- **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
+- **Work out a budget:** start from a country's sourced figures, then replace them with the ones from your offer.
+- **Compare side by side:** up to four countries in one table.
+- **Say which passport you have, once:** fees and visa rules follow it on every page. Shortlists and comparisons live in the address, so you can bookmark or share them.
 - **Read the country pages:** one static page per country (e.g. [`/countries/germany/`](https://kazulak.github.io/find-country-for-phd/countries/germany/)), with how pay changes by year, stage or contract (e.g. Dutch salary steps, German 50–100% contracts, Polish pre/post-evaluation tiers), its sources and access dates, upsides, downsides and official portals.
 
 The compiled dataset is also published as JSON at [`/data/countries.json`](https://kazulak.github.io/find-country-for-phd/data/countries.json) if you'd rather do your own analysis.
@@ -77,9 +78,9 @@ npm run build && npm run test:e2e
 
 ## Tech
 
-- [Astro](https://astro.build/) for static pages, with React for the two interactive widgets (budget calculator, comparison table).
+- [Astro](https://astro.build/) for static pages, with React for the three interactive tools (shortlist, budget, compare).
 - The data lives in **YAML**, one file per country, validated against a **JSON Schema** with [AJV](https://ajv.js.org/) plus consistency rules (sources present, pay conversions consistent, shortfalls explained).
-- There's no backend and no tracking. Everything runs in the browser, and quiz answers never leave your device.
+- There's no backend and no tracking, and the pages load nothing from other sites (fonts and flags are self-hosted). Shortlist answers are kept in the page address so you can share them; the passport and theme choice stay in your browser.
 - Tested with **`node:test`** (data model and scoring) and **Playwright** (end-to-end, against the production build).
 - Deployed to GitHub Pages by GitHub Actions. Every deploy (and every pull request) runs validation, unit tests, build verification and E2E tests first. Dependabot opens monthly update PRs for npm packages and Actions.
 
@@ -88,7 +89,7 @@ data/countries/*.yaml      ← the canonical dataset (edit these)
 data/meta.yaml             ← provenance of the automated figures (written by data:refresh)
 schemas/country.schema.json
 lib/country-model.js       ← YAML → site data (net pay, labels, pros/cons)
-lib/score-engine.js        ← quiz scoring
+lib/score-engine.js        ← shortlist ranking
 scripts/                   ← validate, refresh, check links, build data, verify output, report
 docs/DATA_SOURCES.md       ← method and yearly refresh guide
 src/                       ← Astro pages, components and styles
@@ -108,7 +109,7 @@ npm run dev          # compiles the data, then starts the dev server at http://l
 | Command | What it does |
 | --- | --- |
 | `npm run validate` | Schema + consistency checks for every country file. |
-| `npm test` | Unit tests for the data model and scoring engine. |
+| `npm test` | Unit tests for the data model and shortlist ranking. |
 | `npm run build` | Validate → test → compile data → build the site → verify `dist/`. |
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first; first time: `npx playwright install chromium`). |
 | `npm run data:refresh` | Pulls the automated figures (add `-- --dry-run` to preview, `-- --climate` to include temperatures). |
@@ -123,4 +124,4 @@ npm run dev          # compiles the data, then starts the dev server at http://l
 
 ## License
 
-[MIT](LICENSE) © 2026 Tomasz Kazulak. The data compiles public information from the sources cited in each country file; please check those sources' own terms if you reuse their figures in bulk.
+[MIT](LICENSE) © 2026 Tomasz Kazulak. Flags come from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) (MIT, see `public/flags/LICENSE`); the fonts are Atkinson Hyperlegible Next and Bricolage Grotesque (SIL Open Font License). The data compiles public information from the sources cited in each country file; please check those sources' own terms if you reuse their figures in bulk.

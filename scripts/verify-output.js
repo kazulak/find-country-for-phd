@@ -12,7 +12,9 @@ function verify() {
   const errors = [];
   const check = (ok, message) => { if (ok) console.log(`[OK] ${message}`); else errors.push(message); };
 
-  check(fs.existsSync(path.join(distDir, 'index.html')), 'index.html exists');
+  for (const page of ['', 'shortlist/', 'budget/', 'compare/']) {
+    check(fs.existsSync(path.join(distDir, page, 'index.html')), `${page}index.html exists`);
+  }
   check(fs.existsSync(path.join(distDir, '.nojekyll')), '.nojekyll exists');
 
   const assetsDir = path.join(distDir, 'assets');

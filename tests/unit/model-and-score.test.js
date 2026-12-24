@@ -5,7 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { toFlatCountry, estimateNetMonthly } from '../../lib/country-model.js';
-import { calculateMatchScore } from '../../lib/score-engine.js';
+import { rankCountries, leftOver, PRIORITIES, MUST_HAVES, CLOSE_CALL } from '../../lib/score-engine.js';
 
 const countriesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/countries');
 const raw = Object.fromEntries(
@@ -134,57 +134,103 @@ describe('country model', () => {
   });
 });
 
-describe('score engine', () => {
-  test('employee-status filter keeps contracts and excludes stipend systems', () => {
-    assert.equal(calculateMatchScore(flat.germany, { requireEmployeeStatus: true }).eligible, true);
-    assert.equal(calculateMatchScore(flat.united_kingdom, { requireEmployeeStatus: true }).eligible, false);
+describe('shortlist ranking', () => {
+  const all = Object.values(flat);
+  const rank = (prefs) => rankCountries(all, prefs);
+  const ids = (list) => list.map((r) => r.country.id);
+  const only = (key, isEu = false) => rank({ isEu, weights: { [key]: 1 } }).ranked;
+
+  test('money left over takes off living costs and the fees a funded candidate pays', () => {
+    const c = { netIncome: 2000, costOfLiving: 1500, fundedFeesEU: 0, fundedFeesNonEU: 1200 };
+    assert.equal(leftOver(c, true), 500);
+    assert.equal(leftOver(c, false), 400);
   });
 
-  test('visa only matters for non-EU applicants', () => {
-    const eu = calculateMatchScore(flat.switzerland, { isEuStudent: true });
-    const nonEu = calculateMatchScore(flat.switzerland, { isEuStudent: false });
-    assert.equal(eu.breakdown.visa, 100);
-    assert.ok(nonEu.breakdown.visa < 100);
-  });
-
-  test('longer stay-back rights score higher for non-EU applicants', () => {
-    const dk = calculateMatchScore(flat.denmark, { isEuStudent: false });
-    const de = calculateMatchScore(flat.germany, { isEuStudent: false });
-    assert.ok(dk.breakdown.visa > de.breakdown.visa);
-  });
-
-  test('affordability follows the share of pay that living costs and fees take', () => {
-    for (const c of Object.values(flat)) {
-      const { affordability_risk: risk } = calculateMatchScore(c, { isEuStudent: true });
-      const share = (c.costOfLiving + c.fundedFeesEU / 12) / c.netIncome;
-      assert.equal(risk, share > 0.85 ? 'High Risk' : share > 0.65 ? 'Moderate Risk' : 'Low Risk', c.id);
+  test('every country is either ranked or excluded with a reason', () => {
+    for (const isEu of [true, false]) {
+      const { ranked, excluded } = rank({ isEu, mustHaves: Object.keys(MUST_HAVES), weights: { money: 3 } });
+      assert.equal(ranked.length + excluded.length, all.length);
+      assert.ok(excluded.length > 0);
+      for (const e of excluded) assert.ok(e.reasons.length > 0 && e.reasons.every(Boolean), e.country.id);
     }
   });
 
-  test('higher pay scores higher on the stipend dimension', () => {
-    assert.ok(calculateMatchScore(flat.switzerland).breakdown.stipend > calculateMatchScore(flat.italy).breakdown.stipend);
+  test('without must-haves nothing is excluded, whatever the priorities', () => {
+    const { excluded } = rank({ weights: { money: 3, security: 3, happiness: 3 } });
+    assert.equal(excluded.length, 0);
   });
 
-  test('shorter-duration preference favours 3-year systems', () => {
-    const prefs = { preferShorterDuration: true };
-    assert.ok(calculateMatchScore(flat.italy, prefs).breakdown.duration > calculateMatchScore(flat.switzerland, prefs).breakdown.duration);
+  test('must-haves exclude exactly the countries that fail them', () => {
+    const contract = rank({ mustHaves: ['contract'] });
+    assert.ok(contract.ranked.every((r) => r.country.status === 'Employed'));
+    assert.ok(contract.excluded.every((r) => r.country.status !== 'Employed'));
+    const covers = rank({ mustHaves: ['covers'] });
+    assert.ok(covers.ranked.every((r) => leftOver(r.country, true) >= 0));
+    assert.ok(covers.excluded.every((r) => leftOver(r.country, true) < 0));
   });
 
-  test('warm-climate preference favours the south', () => {
-    const prefs = { preferWarmClimate: true };
-    assert.ok(calculateMatchScore(flat.cyprus, prefs).breakdown.climate > calculateMatchScore(flat.finland, prefs).breakdown.climate);
+  test('stay-back rights only count for non-EU applicants', () => {
+    const prefs = { mustHaves: ['stay12'], weights: { stay: 3, money: 1 } };
+    const eu = rank({ ...prefs, isEu: true });
+    assert.equal(eu.excluded.length, 0);
+    assert.ok(eu.ranked.every((r) => r.parts.every((p) => p.key !== 'stay')));
+    const nonEu = rank({ ...prefs, isEu: false });
+    assert.ok(nonEu.excluded.length > 0);
+    assert.ok(nonEu.ranked.every((r) => r.country.postStudyVisaMonths >= 12));
   });
 
-  test('every country gets a finite score, even with missing data', () => {
-    for (const c of Object.values(flat)) {
-      const { totalScore } = calculateMatchScore(c, { priorityHappiness: 5 });
-      assert.ok(Number.isFinite(totalScore), c.id);
+  test('each priority puts the best figure first', () => {
+    const best = (value) => Math.max(...all.map(value).filter((v) => v !== null));
+    assert.equal(leftOver(only('money')[0].country, false), best((c) => leftOver(c, false)));
+    assert.equal(only('stay')[0].country.postStudyVisaMonths, best((c) => c.postStudyVisaMonths));
+    assert.equal(only('happiness')[0].country.happinessIndex, best((c) => c.happinessIndex));
+    assert.equal(only('winters')[0].country.climate.winterC, best((c) => c.climate.winterC));
+    assert.equal(only('length')[0].country.durationYears, Math.min(...all.map((c) => c.durationYears)));
+    assert.equal(only('security')[0].country.status, 'Employed');
+  });
+
+  test('a shortfall never earns money points', () => {
+    for (const r of only('money')) {
+      if (leftOver(r.country, false) <= 0) assert.equal(r.points, 0, r.country.id);
+      else assert.ok(r.points > 0, r.country.id);
     }
   });
 
-  test('explanation wording follows the score instead of always saying "excellent"', () => {
-    const res = calculateMatchScore(flat.bulgaria, { priorityStipend: 5, priorityCostOfLiving: 1, priorityTuitionFees: 1, prioritySavings: 1, priorityHappiness: 1 });
-    assert.ok(res.totalScore < 60);
-    assert.match(res.explanation, /^Weak match/);
+  test('a heavier weight pulls the ranking towards that priority', () => {
+    const place = (weights) => ids(rank({ weights }).ranked).indexOf(ids(only('winters'))[0]);
+    assert.ok(place({ money: 1, winters: 3 }) <= place({ money: 3, winters: 1 }));
+    assert.notDeepEqual(ids(rank({ weights: { money: 3, winters: 1 } }).ranked), ids(rank({ weights: { money: 1, winters: 3 } }).ranked));
   });
+
+  test('scores stay between 0 and 100, even with missing data', () => {
+    const weights = Object.fromEntries(Object.keys(PRIORITIES).map((k) => [k, 1]));
+    const gap = { ...flat.germany, id: 'gap', happinessIndex: null };
+    const { ranked } = rankCountries([...all, gap], { isEu: false, weights });
+    for (const r of ranked) {
+      assert.ok(r.points >= 0 && r.points <= 100, r.country.id);
+      for (const p of r.parts) assert.ok(p.score >= 0 && p.score <= 100 && p.text, `${r.country.id} ${p.key}`);
+    }
+    assert.equal(ranked.find((r) => r.country.id === 'gap').parts.find((p) => p.key === 'happiness').text, 'No data');
+  });
+
+  test('with no priorities nothing is scored and the order is alphabetical', () => {
+    const { ranked, closeCalls } = rank({ weights: {} });
+    assert.ok(ranked.every((r) => r.points === null));
+    assert.equal(closeCalls, 0);
+    const names = ranked.map((r) => r.country.name);
+    assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+  });
+
+  test('close calls counts the leaders the data cannot separate', () => {
+    const { ranked, closeCalls } = rank({ weights: { money: 3, security: 1, happiness: 1 } });
+    assert.ok(closeCalls >= 1);
+    assert.ok(ranked.slice(0, closeCalls).every((r) => ranked[0].points - r.points <= CLOSE_CALL));
+    if (ranked[closeCalls]) assert.ok(ranked[0].points - ranked[closeCalls].points > CLOSE_CALL);
+  });
+});
+
+test('every country has a flag file', () => {
+  for (const c of Object.values(flat)) {
+    assert.ok(fs.existsSync(path.join(countriesDir, `../../public/flags/${c.code.toLowerCase()}.svg`)), c.id);
+  }
 });

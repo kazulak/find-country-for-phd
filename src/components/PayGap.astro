@@ -1,0 +1,26 @@
+---
+/**
+ * One country on the shared euro axis: grey band = living costs (cheaper to most
+ * expensive university city), dot = net pay, line = the gap between them.
+ * Decorative by itself: the same figures are always printed next to it.
+ */
+import type { Country } from '../data/countries';
+import { leftOver } from '../../lib/score-engine.js';
+
+interface Props { country: Country; max: number }
+const { country, max } = Astro.props;
+const pct = (n: number) => `${(Math.min(n, max) / max) * 100}%`;
+const from = Math.min(country.netIncome, country.costOfLiving);
+const to = Math.max(country.netIncome, country.costOfLiving);
+const tone = (isEu: boolean) => (leftOver(country, isEu) >= 0 ? 'is-surplus' : 'is-shortfall');
+---
+
+<span class="gap" aria-hidden="true">
+  <span class="gap-range" style={`left:${pct(country.costOfLivingLow)};width:${pct(country.costOfLivingHigh - country.costOfLivingLow)}`}></span>
+  {[true, false].map((isEu) => (
+    <>
+      <span class={`gap-line ${tone(isEu)} ${isEu ? 'only-eu' : 'only-noneu'}`} style={`left:${pct(from)};width:${pct(to - from)}`}></span>
+      <span class={`gap-pay ${tone(isEu)} ${isEu ? 'only-eu' : 'only-noneu'}`} style={`left:${pct(country.netIncome)}`}></span>
+    </>
+  ))}
+</span>

@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Compare from '../components/Compare';
+---
+
+<Layout
+  title="Compare PhD countries side by side | PhD Europe"
+  description="Put up to four European countries side by side: PhD pay, living costs, fees, visas and more."
+>
+  <div class="page-intro">
+    <h1>Compare countries</h1>
+    <p>Up to four side by side. The address updates as you choose, so you can bookmark or share it.</p>
+  </div>
+  <Compare client:load />
+</Layout>

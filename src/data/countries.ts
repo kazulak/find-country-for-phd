@@ -39,8 +39,7 @@ export interface PayStep {
 export interface Country {
   id: string;
   name: string;
-  code: string;
-  flag: string;
+  code: string; // ISO 3166-1 alpha-2; the flag is public/flags/<code>.svg
   region: string;
   capital: string;
   durationYears: number;
