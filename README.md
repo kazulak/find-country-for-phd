@@ -29,6 +29,7 @@ This project was built with heavy use of AI coding assistants, including [Claude
 - **Compare cities:** what is left of a PhD salary after paying for a room in Munich, London, Delft or Poznań, what residents say about living there (where Eurostat surveyed them), and how short the winter days get. Every city has its own page (e.g. [`/cities/poznan/`](https://kazulak.github.io/find-country-for-phd/cities/poznan/)).
 - **See every country at once:** one table with net pay drawn against living costs on a shared euro axis, so you can see where money is left over and where it runs short. Sort it, filter it, tick a few countries to compare.
 - **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
+- **See how far from home it is:** pick your home city and sort the cities by distance.
 - **Work out a budget:** start from the sourced figures for a country or a city, then replace them with your own.
 - **Compare your offers:** up to three side by side, each month and over the whole contract. They stay in your browser.
 - **Compare side by side:** up to four countries, or four cities, in one table.
@@ -98,6 +99,7 @@ npm run build && npm run test:e2e
 data/countries/*.yaml      ← the canonical dataset (edit these)
 data/cities/*.yaml         ← one file per city: rent and its source, universities, figures
 data/map.json              ← country outlines (made once by scripts/make-map.js)
+data/places.json           ← cities to pick as home (made once by scripts/make-places.js)
 data/meta.yaml             ← provenance of the automated figures (written by data:refresh)
 schemas/                   ← country and city schemas
 lib/country-model.js       ← YAML → site data (net pay, labels, pros/cons)

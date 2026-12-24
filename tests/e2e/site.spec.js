@@ -458,3 +458,34 @@ test.describe('navigation', () => {
     expect(problems).toEqual([]);
   });
 });
+
+test.describe('distance from home', () => {
+  test('sorts cities, and carries over to city and compare pages', async ({ page }) => {
+    await page.goto(`${BASE}cities/`);
+    await expect(page.locator('#sort-home')).toBeDisabled();
+    await page.locator('#home-city').fill('Poznan');
+    await page.locator('#home-city').blur();
+    await expect(page.locator('#home-city')).toHaveValue('Poznań, Poland');
+    await page.locator('#sort').selectOption('home');
+    await expect(page.locator('.city-row').first()).toHaveAttribute('data-id', 'poznan');
+    await expect(page.locator('.city-row[data-id="berlin"] .km')).toHaveText(', 240 km from home');
+
+    await page.goto(`${BASE}cities/munich/`);
+    await expect(page.locator('#home-km')).toHaveText(/^Munich is about \d+ km from Poznań\.$/);
+    await expect(page.locator('#home-route a')).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&origin=Pozna.*&destination=Munich.*transit$/);
+
+    await open(page, 'compare/cities/?c=munich,berlin');
+    await expect(page.locator('tr', { hasText: 'Distance from Poznań' }).locator('td.best')).toContainText('240 km');
+  });
+
+  test('explains an unknown place and can be cleared', async ({ page }) => {
+    await page.goto(`${BASE}cities/`);
+    await page.locator('#home-city').fill('Nowhereville');
+    await page.locator('#home-city').blur();
+    await expect(page.locator('#home-hint')).toContainText('Not on the list');
+    await page.locator('#home-city').fill('Warsaw, Poland');
+    await expect(page.locator('.city-row[data-id="warsaw"] .km')).toHaveText(', home');
+    await page.locator('#home-city').fill('');
+    await expect(page.locator('.city-row[data-id="warsaw"] .km')).toHaveText('');
+  });
+});

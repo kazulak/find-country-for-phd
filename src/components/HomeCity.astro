@@ -1,0 +1,61 @@
+---
+/** Pick a home city. One per page; the list is only downloaded when someone uses the field. */
+import { base } from '../lib/format';
+---
+
+<div class="field home-city">
+  <label for="home-city">Your home city</label>
+  <input id="home-city" class="input" list="home-options" autocomplete="off" placeholder="Optional" aria-describedby="home-hint" data-places={`${base}data/places.json`} />
+  <datalist id="home-options"></datalist>
+  <p id="home-hint" class="hint" role="status"></p>
+</div>
+
+<style>
+  .hint:empty { display: none; }
+</style>
+
+<script>
+  import { getHome, setHome, type Home } from '../lib/home';
+  import { plain } from '../lib/format';
+
+  const input = document.getElementById('home-city') as HTMLInputElement;
+  const list = document.getElementById('home-options')!;
+  const hint = document.getElementById('home-hint')!;
+  const label = (h: Home) => `${h.name}, ${h.country}`;
+  let places: Home[] = [];
+  let loading: Promise<void> | null = null;
+
+  const load = () => (loading ??= fetch(input.dataset.places!)
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then((rows: [string, string, number, number][]) => {
+      places = rows.map(([name, country, lat, lon]) => ({ name, country, lat, lon }));
+      list.append(...places.map((p) => new Option('', label(p))));
+    })
+    .catch(() => { loading = null; hint.textContent = 'The list of cities did not load. Try again in a moment.'; }));
+
+  /** "warsaw" is enough when only one place has that name. */
+  function find(text: string) {
+    const wanted = plain(text.trim());
+    const exact = places.find((p) => plain(label(p)) === wanted);
+    const named = places.filter((p) => plain(p.name) === wanted);
+    return exact ?? (named.length === 1 ? named[0] : null);
+  }
+  async function pick(final: boolean) {
+    if (!input.value.trim()) { hint.textContent = ''; if (getHome()) setHome(null); return; }
+    await load();
+    const place = places.length ? find(input.value) : null;
+    if (place && (final || plain(input.value) === plain(label(place)))) {
+      input.value = label(place);
+      hint.textContent = '';
+      setHome(place);
+    } else if (final && places.length) {
+      hint.textContent = 'Not on the list. Pick the nearest bigger city.';
+      if (getHome()) setHome(null);
+    }
+  }
+  input.addEventListener('focus', load);
+  input.addEventListener('input', () => pick(false));
+  input.addEventListener('change', () => pick(true));
+  const saved = getHome();
+  input.value = saved ? label(saved) : '';
+</script>

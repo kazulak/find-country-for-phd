@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HomeCity from '../../components/HomeCity.astro';
 import CompareCities from '../../components/CompareCities';
 import PageSwitch from '../../components/PageSwitch.astro';
 import { COMPARE_PAGES } from '../../lib/switches';
@@ -15,4 +16,13 @@ import { COMPARE_PAGES } from '../../lib/switches';
     <p>Up to four side by side. The address updates as you choose, so you can bookmark or share it.</p>
   </div>
   <CompareCities client:load />
+  <div class="home">
+    <HomeCity />
+    <p class="small muted">Adds how far each city is from home, in a straight line.</p>
+  </div>
 </Layout>
+
+<style>
+  .home { display: grid; gap: 8px; margin-top: 32px; }
+  .home :global(.home-city) { max-width: 340px; }
+</style>

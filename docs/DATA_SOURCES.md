@@ -75,6 +75,8 @@ Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --cli
 
 **Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
 
+**Home cities.** `data/places.json` lists about 1,500 cities people can pick as home, from [Natural Earth](https://www.naturalearthdata.com/) (public domain, 1:10m populated places), made by `scripts/make-places.js`. Distances are straight lines between city centres, rounded to 10 km. There is no free, reliable source of travel times between all of them, so city pages link to Google Maps instead of guessing.
+
 **The map.** `data/map.json` holds the country outlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain, 1:50m), projected with `lib/projection.js`. It only needs `scripts/make-map.js` again if a country is added.
 
 ## Yearly refresh checklist

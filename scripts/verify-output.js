@@ -33,6 +33,8 @@ function verify() {
     check(false, `data/countries.json is readable JSON (${e.message})`);
   }
 
+  check(fs.existsSync(path.join(distDir, 'data', 'places.json')), 'data/places.json exists');
+
   const missingPages = expectedIds.filter(id => !fs.existsSync(path.join(distDir, 'countries', id, 'index.html')));
   check(missingPages.length === 0,
     missingPages.length === 0

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../../lib/country-model.js';
 import { rentEur, shortestDayHours, toFlatCity } from '../../lib/city-model.js';
+import { distanceKm, roundKm } from '../../lib/distance.js';
 import { leftAfterRoom } from '../../lib/score-engine.js';
 import { project, MAP_WIDTH, MAP_HEIGHT } from '../../lib/projection.js';
 import { FULL_VIEW, placeLabels, spreadOut, viewFor } from '../../lib/map-view.js';
@@ -124,5 +125,24 @@ describe('map', () => {
     assert.ok(Object.values(sides).some((s) => s !== 'none'));
     const labelled = placeLabels(crowd, FULL_VIEW, () => 0.15, 0.03, { onlyLabelled: true });
     assert.ok(Object.keys(labelled).length > 0 && !Object.values(labelled).includes('none'));
+  });
+});
+
+describe('distance from home', () => {
+  const places = JSON.parse(fs.readFileSync(path.join(dataDir, 'places.json'), 'utf8'));
+
+  test('matches known distances', () => {
+    const at = (id) => cities[id];
+    assert.ok(Math.abs(distanceKm(at('berlin'), at('munich')) - 504) < 10);
+    assert.ok(Math.abs(distanceKm({ lat: 40.64, lon: -73.78 }, { lat: 51.47, lon: -0.45 }) - 5540) < 20); // JFK to Heathrow
+    assert.equal(roundKm(distanceKm(at('delft'), at('delft'))), 0);
+    assert.equal(roundKm(504.4), 500);
+  });
+
+  test('every city here can be picked as home, once', () => {
+    const labels = places.map(([name, country]) => `${name}, ${country}`);
+    assert.equal(new Set(labels).size, labels.length);
+    for (const c of Object.values(cities)) assert.ok(labels.includes(`${c.name}, ${c.countryName}`), c.id);
+    for (const [name, , lat, lon] of places) assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, name);
   });
 });

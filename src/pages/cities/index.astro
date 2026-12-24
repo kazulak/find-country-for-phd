@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CompareBar from '../../components/CompareBar.astro';
+import HomeCity from '../../components/HomeCity.astro';
 import RoomBar from '../../components/RoomBar.astro';
 import { cities, RENT_KIND, SIZES } from '../../data/cities';
 import { base, cityUrl, euro, flagUrl } from '../../lib/format';
@@ -49,9 +50,11 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
         <option value="share">Smallest share of pay on rent</option>
         <option value="students">Most students per resident</option>
         <option value="winter">Mildest January</option>
+        <option value="home" id="sort-home" disabled>Closest to home</option>
         <option value="name">Name</option>
       </select>
     </div>
+    <HomeCity />
   </div>
 
   <div class="legend">
@@ -91,12 +94,14 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
           data-share={c.rent / c.netIncome}
           data-students={c.students?.per100 ?? -1}
           data-winter={c.climate.winterC}
+          data-lat={c.lat}
+          data-lon={c.lon}
           data-left-eu={leftAfterRoom(c, true)}
           data-left-noneu={leftAfterRoom(c, false)}
         >
           <th role="rowheader" scope="row" class="who"><div>
             <img class="flag" src={flagUrl(c.code)} alt="" width="27" height="18" loading="lazy" />
-            <span><a class="city-link" href={cityUrl(c.id)}>{c.name}</a><span class="sub">{c.countryName}</span></span>
+            <span><a class="city-link" href={cityUrl(c.id)}>{c.name}</a><span class="sub">{c.countryName}<span class="km"></span></span></span>
           </div></th>
           <td role="cell" class="plot"><RoomBar city={c} max={max} /></td>
           <td role="cell" class="r num rent" data-label="Room">
@@ -128,7 +133,7 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
 </Layout>
 
 <style>
-  .filters { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 16px; margin-bottom: 24px; }
+  .filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 16px; margin-bottom: 24px; }
   .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-bottom: 8px; font-size: 0.95rem; color: var(--ink-2); }
   .legend ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
   :where(.legend li) { display: flex; align-items: center; gap: 8px; }
@@ -171,6 +176,8 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
 
 <script>
   import { comparePicker } from '../../lib/compare-picker';
+  import { plain } from '../../lib/format';
+  import { getHome, kmFrom, kmText, onHomeChange } from '../../lib/home';
   import { getPassport, onPassportChange } from '../../lib/passport';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -181,8 +188,6 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
   const size = $<HTMLSelectElement>('filter-size');
   const sort = $<HTMLSelectElement>('sort');
 
-  // "Poznan" should find Poznań
-  const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase();
   const num = (row: HTMLElement, key: string) => Number(row.dataset[key]);
   const left = (row: HTMLElement) => num(row, getPassport() === 'eu' ? 'leftEu' : 'leftNoneu');
   const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
@@ -192,6 +197,7 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
     share: (a, b) => num(a, 'share') - num(b, 'share'),
     students: (a, b) => num(b, 'students') - num(a, 'students'),
     winter: (a, b) => num(b, 'winter') - num(a, 'winter'),
+    home: (a, b) => num(a, 'km') - num(b, 'km'),
     name: byName,
   };
 
@@ -211,11 +217,25 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
   }
   for (const el of [search, country, size, sort]) el.addEventListener('input', update);
   onPassportChange(update);
+
+  const homeSort = $<HTMLOptionElement>('sort-home');
+  function measure() {
+    const home = getHome();
+    homeSort.disabled = !home;
+    if (!home && sort.value === 'home') sort.value = 'left';
+    for (const row of rows) {
+      const km = home ? kmFrom(home, { lat: num(row, 'lat'), lon: num(row, 'lon') }) : 0;
+      row.dataset.km = String(km);
+      row.querySelector('.km')!.textContent = home ? `, ${km ? `${kmText(km)} from home` : 'home'}` : '';
+    }
+    update();
+  }
+  onHomeChange(measure);
   $('clear-filters').addEventListener('click', () => {
     search.value = country.value = size.value = '';
     update();
     search.focus();
   });
-  update(); // Browsers restore form fields on Back
+  measure(); // Browsers restore form fields on Back
   comparePicker(rows);
 </script>
