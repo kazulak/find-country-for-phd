@@ -12,7 +12,7 @@ Welcome, Agent. You are tasked with contributing code, data, or tests to the **E
   * Cities work the same way: `data/cities/*.yaml` → `lib/city-model.js` → `public/data/cities.json` → `/cities/[id]/`. A city figure without a source is left out and shown as "No data". Country outlines are in `data/map.json` (made by `scripts/make-map.js`).
   * The map on the home page is SVG made of plain links (`#germany` panels, city pages). Zooming and colouring are extras on top; it must keep working without JavaScript.
   * Dynamic, serverless country detail routes are generated statically at `/find-country-for-phd/countries/[id]/` using Astro pages.
-  * The tools are real pages too: `/` (map and country table), `/cities/`, `/shortlist/`, `/budget/`, `/budget/offers/`, `/compare/` and `/compare/cities/`. Do not turn them back into JavaScript tabs. Shared state is the passport setting (`src/lib/passport.ts`), the optional home city (`src/lib/home.ts`) and the page address.
+  * The tools are real pages too: `/` (map and country table), `/cities/`, `/shortlist/`, `/budget/`, `/budget/offers/`, `/compare/`, `/compare/cities/` and `/fields/`. Do not turn them back into JavaScript tabs. Shared state is the passport setting (`src/lib/passport.ts`), the optional home city (`src/lib/home.ts`) and the page address.
   * Colour carries data only: blue for money left over, orange for a shortfall (tokens in `src/styles/global.css`). Map ramps must stay in one hue, step evenly and keep 2:1 contrast with the page at their faintest.
   * Base URL is `/find-country-for-phd/` (for GitHub Pages deployment compatibility). All relative links MUST include this prefix.
 

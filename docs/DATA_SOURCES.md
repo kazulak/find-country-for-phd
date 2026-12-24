@@ -77,6 +77,8 @@ Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --cli
 
 **Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
 
+**Pay by field.** `data/fields.yaml` holds the two places where we found a published split. Germany: the government's answer to the Bundestag (paper 20/9939, 2022) counts DFG-funded PhD positions by contract size and field; the pay comes from Germany's own pay steps. ETH Zurich: the 2026 rate table and each department's doctoral rules. Check both yearly: DFG form 55.02 and ETH's salary page. Add another country only with a published figure, not a rule of thumb.
+
 **Home cities.** `data/places.json` lists about 1,500 cities people can pick as home, from [Natural Earth](https://www.naturalearthdata.com/) (public domain, 1:10m populated places), made by `scripts/make-places.js`. Distances are straight lines between city centres, rounded to 10 km. There is no free, reliable source of travel times between all of them, so city pages link to Google Maps instead of guessing.
 
 **The map.** `data/map.json` holds the country outlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain, 1:50m), projected with `lib/projection.js`. It only needs `scripts/make-map.js` again if a country is added.

@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { countries, meta } from '../data/countries';
+import { fieldPay, HAS_FIELDS, SIZE_LABEL, type Size } from '../data/fields';
+import { base, countryUrl, euro } from '../lib/format';
+
+const { germany, eth } = fieldPay;
+const sizes = Object.keys(SIZE_LABEL) as Size[];
+const rows = [...germany.fields].sort((a, b) => b.netMonthly - a.netMonthly || b.share.full - a.share.full || a.share.p65 - b.share.p65);
+const pays = rows.map((f) => f.netMonthly);
+const [low, high] = [Math.min(...pays), Math.max(...pays)];
+const chf = meta.automated_sources.exchange_rates!.rates!.CHF;
+const perMonth = (n: number) => euro(Math.round(n / chf / 12 / 10) * 10);
+const others = countries.filter((c) => !HAS_FIELDS.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<Layout
+  title="PhD pay by field: where it matters | PhD Europe"
+  description={`In Germany a PhD in computer science is usually a full-time contract and one in biology 65%: ${euro(high)} against ${euro(low)} a month after tax. Where else the field changes your pay, with sources.`}
+>
+  <div class="page-intro">
+    <h1>Does your field change your pay?</h1>
+    <p>In Germany and at ETH Zurich, yes, by a lot. For the rest of Europe we found no published difference.</p>
+  </div>
+
+  <section>
+    <h2>Germany</h2>
+    <p class="lead">Everyone is on the same pay scale, but fields differ in how much of a contract you get. These are the {germany.fields.reduce((n, f) => n + f.positions, 0).toLocaleString('en-GB')} PhD positions the main research funder, the DFG, paid for in {germany.year}.</p>
+    <ul class="plain-list key">{sizes.map((s) => <li><i class={s}></i>{SIZE_LABEL[s]}</li>)}</ul>
+    <table class="contracts">
+      <caption class="sr-only">Contract sizes and pay by field in Germany</caption>
+      <thead><tr>
+        <th scope="col">Field</th>
+        <th scope="col">Contracts</th>
+        <th scope="col">Most common</th>
+        <th scope="col" class="r">Net pay on it</th>
+        <th scope="col"><span class="sr-only">Budget</span></th>
+      </tr></thead>
+      <tbody>
+        {rows.map((f) => (
+          <tr>
+            <th scope="row">{f.name}</th>
+            <td class="chart">
+              <span class="bar" aria-hidden="true">{sizes.filter((s) => f.share[s] > 0).map((s) => <i class={s} style={`flex-grow:${f.share[s]}`} title={`${SIZE_LABEL[s]}: ${f.share[s]}%`}></i>)}</span>
+              <span class="sr-only">{sizes.map((s) => `${SIZE_LABEL[s]}: ${f.share[s]}%`).join(', ')}</span>
+            </td>
+            <td class="usual">{SIZE_LABEL[f.usual]}<span class="hint">{f.share[f.usual]}% of positions</span></td>
+            <td class="r num"><strong>{euro(f.netMonthly)}</strong></td>
+            <td class="go"><a href={`${base}budget/?c=germany&field=${f.id}`}>Budget<span class="sr-only"> for {f.name}</span></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted">Net pay is for the first year, after estimated tax and contributions, a month. 65–67% uses the 65% figure. The counts leave out Excellence Strategy positions and stipends, and posts paid by universities or companies can differ. A few contracts of other sizes are not drawn. Sources: <a href={germany.source.url} rel="noopener">{germany.source.title}</a>; <a href={germany.guideline.url} rel="noopener">{germany.guideline.title}</a>, which still gives the same pattern. <a href={countryUrl('germany')}>All pay levels in Germany</a>.</p>
+  </section>
+
+  <section>
+    <h2>ETH Zurich</h2>
+    <p class="lead">ETH has five fixed rates and each department decides which ones it uses. Computer science commits to the top two. Other Swiss universities set their own pay, so do not read this as all of Switzerland.</p>
+    <div class="two">
+      <table>
+        <caption>Before tax, full-time, CHF a year</caption>
+        <thead><tr><th scope="col">Rate</th><th scope="col" class="r">Year 1</th><th scope="col" class="r">Year 2</th><th scope="col" class="r">Year 3 on</th><th scope="col" class="r">Year 1, € a month</th></tr></thead>
+        <tbody>{eth.rates.map((r) => <tr><th scope="row">{r.name}</th>{r.chf.map((n) => <td class="r num">{n.toLocaleString('en-GB')}</td>)}<td class="r num">{perMonth(r.chf[0])}</td></tr>)}</tbody>
+      </table>
+      <table>
+        <caption>What the departments' rules say</caption>
+        <thead><tr><th scope="col">Department</th><th scope="col">Rule</th></tr></thead>
+        <tbody>{eth.departments.map((d) => <tr><th scope="row"><a href={d.url} rel="noopener">{d.name}</a></th><td>{d.rule}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="small muted">Rates: <a href={eth.source.url} rel="noopener">{eth.source.title}</a>. Other departments do not name a rate in their rules, so ask the professor. <a href={countryUrl('switzerland')}>Pay elsewhere in Switzerland</a>.</p>
+  </section>
+
+  <section>
+    <h2>Everywhere else</h2>
+    <p class="lead">The pay tables and funder rules we use for the other {others.length} countries do not split pay by field. That is not proof that it never differs: a project, a company or a university can pay more than the scale. If your offer is well above or below the figure here, ask why.</p>
+    <ul class="plain-list others">{others.map((c) => <li><a href={countryUrl(c.id)}>{c.name}</a></li>)}</ul>
+  </section>
+</Layout>
+
+<style>
+  section { margin-bottom: 56px; }
+  .lead { max-width: 44rem; margin: 10px 0 20px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 8px; font-size: 0.95rem; color: var(--ink-2); }
+  .key li { display: flex; align-items: center; gap: 8px; }
+  .key i { width: 18px; height: 12px; border-radius: 3px; }
+  .p50 { background: var(--step-1); }
+  .p65 { background: var(--step-2); }
+  .p75 { background: var(--step-3); }
+  .full { background: var(--step-5); }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+  th, td { padding: 10px 14px 10px 0; text-align: left; vertical-align: middle; font-weight: 400; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); vertical-align: bottom; }
+  tbody th { font-weight: 600; }
+  .r { text-align: right; }
+  .contracts tbody th { width: 27%; }
+  .chart { width: 38%; }
+  .bar { display: flex; gap: 2px; height: 16px; }
+  .bar i { flex-basis: 0; min-width: 2px; }
+  .bar i:last-child { border-radius: 0 4px 4px 0; }
+  .hint { display: block; }
+  .go { text-align: right; padding-right: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: start; }
+  .others { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .others a { display: inline-block; padding: 4px 0; }
+
+  @media (max-width: 860px) {
+    .two { grid-template-columns: 1fr; }
+    .contracts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .contracts, .contracts tbody { display: block; }
+    .contracts tr { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .contracts tr > * { padding: 0; border: 0; }
+    .contracts tbody th, .contracts .chart { grid-column: 1 / -1; width: auto; }
+  }
+</style>

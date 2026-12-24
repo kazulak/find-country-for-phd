@@ -12,7 +12,7 @@ function verify() {
   const errors = [];
   const check = (ok, message) => { if (ok) console.log(`[OK] ${message}`); else errors.push(message); };
 
-  for (const page of ['', 'shortlist/', 'budget/', 'budget/offers/', 'compare/', 'compare/cities/', 'cities/']) {
+  for (const page of ['', 'shortlist/', 'budget/', 'budget/offers/', 'compare/', 'compare/cities/', 'cities/', 'fields/']) {
     check(fs.existsSync(path.join(distDir, page, 'index.html')), `${page}index.html exists`);
   }
   check(fs.existsSync(path.join(distDir, '.nojekyll')), '.nojekyll exists');

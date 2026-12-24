@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { countries, meta } from '../data/countries';
 import { cities, citiesIn } from '../data/cities';
-import { cityUrl, countryUrl, euro, flagUrl, withThe } from '../lib/format';
+import { HAS_FIELDS } from '../data/fields';
+import { base, cityUrl, countryUrl, euro, flagUrl, withThe } from '../lib/format';
 import { usePassport } from '../lib/passport';
 import { offerResult, typicalPay, type Offer } from '../../lib/offers.js';
 import Amount from './Amount';
@@ -103,6 +104,7 @@ export default function Offers() {
                 id={id('pay')} label="Pay" currency={offer.currency} value={offer.pay ?? typicalPay(offer, { country, city, rates })} onChange={(pay) => change(i, { pay })}
                 hint={offer.pay === null ? 'Typical first-year pay there. Replace it with your offer.' : offer.beforeTax && country.deductionsPercent > 0 ? `Tax and contributions estimated at ${country.deductionsPercent}%.` : undefined}
               />
+              {HAS_FIELDS.includes(country.id) && <p className="hint">Pay here can depend on your field. <a href={`${base}fields/`}>See how much</a></p>}
               <div className="choices">
                 <div className="field">
                   <label htmlFor={id('tax')}>That is</label>
