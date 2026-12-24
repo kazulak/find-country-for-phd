@@ -12,6 +12,8 @@ const PAGES = {
   'shortlist, EU': 'shortlist/',
   'shortlist, non-EU with every must-have': 'shortlist/?passport=noneu&must=contract,covers,stay12&winters=3',
   budget: 'budget/',
+  'budget for a city': 'budget/?city=poznan',
+  offers: 'budget/offers/',
   compare: 'compare/?c=denmark,germany,italy,poland',
   'country page': 'countries/germany/',
   'country page with a shortfall': 'countries/poland/',

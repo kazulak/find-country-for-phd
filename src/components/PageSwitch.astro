@@ -1,16 +1,12 @@
 ---
-import { base } from '../lib/format';
-interface Props { now: 'countries' | 'cities' }
-const { now } = Astro.props;
-const pages = [
-  { id: 'countries', label: 'Countries', href: `${base}compare/` },
-  { id: 'cities', label: 'Cities', href: `${base}compare/cities/` },
-];
+/** Links between two versions of the same tool. */
+interface Props { label: string; pages: { label: string; href: string }[] }
+const { label, pages } = Astro.props;
 ---
 
-<nav aria-label="What to compare">
+<nav aria-label={label}>
   <ul class="plain-list">
-    {pages.map((p) => <li><a href={p.href} aria-current={p.id === now ? 'page' : undefined}>{p.label}</a></li>)}
+    {pages.map((p) => <li><a href={p.href} aria-current={p.href === Astro.url.pathname ? 'page' : undefined}>{p.label}</a></li>)}
   </ul>
 </nav>
 

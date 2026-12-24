@@ -29,7 +29,8 @@ This project was built with heavy use of AI coding assistants, including [Claude
 - **Compare cities:** what is left of a PhD salary after paying for a room in Munich, London, Delft or Poznań, what residents say about living there (where Eurostat surveyed them), and how short the winter days get. Every city has its own page (e.g. [`/cities/poznan/`](https://kazulak.github.io/find-country-for-phd/cities/poznan/)).
 - **See every country at once:** one table with net pay drawn against living costs on a shared euro axis, so you can see where money is left over and where it runs short. Sort it, filter it, tick a few countries to compare.
 - **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
-- **Work out a budget:** start from a country's sourced figures, then replace them with the ones from your offer.
+- **Work out a budget:** start from the sourced figures for a country or a city, then replace them with your own.
+- **Compare your offers:** up to three side by side, each month and over the whole contract. They stay in your browser.
 - **Compare side by side:** up to four countries, or four cities, in one table.
 - **Say which passport you have, once:** fees and visa rules follow it on every page. Shortlists and comparisons live in the address, so you can bookmark or share them.
 - **Read the country pages:** one static page per country (e.g. [`/countries/germany/`](https://kazulak.github.io/find-country-for-phd/countries/germany/)), with how pay changes by year, stage or contract (e.g. Dutch salary steps, German 50–100% contracts, Polish pre/post-evaluation tiers), its sources and access dates, upsides, downsides and official portals.
@@ -87,7 +88,7 @@ npm run build && npm run test:e2e
 
 ## Tech
 
-- [Astro](https://astro.build/) for static pages, with React for the three interactive tools (shortlist, budget, compare). The map is plain SVG made of links, so it works without JavaScript; a small script adds the zoom.
+- [Astro](https://astro.build/) for static pages, with React for the three interactive tools (shortlist, budget and offers, compare). The map is plain SVG made of links, so it works without JavaScript; a small script adds the zoom.
 - The data lives in **YAML**, one file per country and per city, validated against a **JSON Schema** with [AJV](https://ajv.js.org/) plus consistency rules (sources present, pay conversions consistent, shortfalls explained).
 - There's no backend and no tracking, and the pages load nothing from other sites (fonts and flags are self-hosted). Shortlist answers are kept in the page address so you can share them; the passport and theme choice stay in your browser.
 - Tested with **`node:test`** (data model and scoring) and **Playwright** (end-to-end, against the production build).

@@ -1,69 +1,58 @@
 import React, { useEffect, useState } from 'react';
 import { countries, type Country } from '../data/countries';
-import { citiesIn } from '../data/cities';
+import { cities, citiesIn, type City } from '../data/cities';
 import { cityUrl, countryUrl, euro, withThe } from '../lib/format';
 import { usePassport, type Passport } from '../lib/passport';
+import Amount from './Amount';
 import './Budget.css';
 
 const fundedFee = (c: Country, p: Passport) => (p === 'eu' ? c.fundedFeesEU : c.fundedFeesNonEU);
 const listFee = (c: Country, p: Passport) => (p === 'eu' ? c.tuitionFeesEU : c.tuitionFeesNonEU);
 const byName = [...countries].sort((a, b) => a.name.localeCompare(b.name));
 
-interface AmountProps { id: string; label: string; hint?: React.ReactNode; value: number; onChange: (n: number) => void; per?: string }
-function Amount({ id, label, hint, value, onChange, per = 'a month' }: AmountProps) {
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <div className="amount">
-        <span aria-hidden="true">€</span>
-        <input
-          id={id}
-          type="number"
-          inputMode="numeric"
-          min="0"
-          step="10"
-          value={value === 0 ? '' : value}
-          placeholder="0"
-          aria-describedby={hint ? `${id}-hint` : undefined}
-          onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
-        />
-        <span>{per}</span>
-      </div>
-      {hint && <p id={`${id}-hint`} className="hint">{hint}</p>}
-    </div>
-  );
-}
-
 export default function Budget() {
   const passport = usePassport();
   const [country, setCountry] = useState<Country>(byName.find((c) => c.id === 'germany') ?? byName[0]);
   const [step, setStep] = useState(0);
   const [pay, setPay] = useState(country.netIncome);
+  const [city, setCity] = useState<City | null>(null); // null = living costs for the country as a whole
+  const [room, setRoom] = useState(0);
+  const [other, setOther] = useState(0); // food, transport and the rest, when a city is picked
   const [living, setLiving] = useState(country.costOfLiving);
   const [ownFees, setFees] = useState<number | null>(null); // null = the funded fee for this country and passport
   const [extraIn, setExtraIn] = useState(0);
   const [extraOut, setExtraOut] = useState(0);
 
-  function pick(next: Country) {
+  function pick(next: Country, town: City | null = null) {
+    const level = town?.payStep ? next.payScale.findIndex((s) => s.label === town.payStep) : 0;
     setCountry(next);
-    setStep(0);
-    setPay(next.netIncome);
+    setCity(town);
+    setRoom(town?.rent ?? 0);
+    setStep(level);
+    setPay(next.payScale[level].netMonthly);
     setLiving(next.costOfLiving);
     setFees(null);
   }
 
   useEffect(() => {
-    const wanted = countries.find((c) => c.id === new URLSearchParams(location.search).get('c'));
-    if (wanted) pick(wanted);
+    const query = new URLSearchParams(location.search);
+    const town = cities.find((c) => c.id === query.get('city')) ?? null;
+    const wanted = countries.find((c) => c.id === (town?.countryId ?? query.get('c')));
+    if (wanted) pick(wanted, town);
   }, []);
   useEffect(() => { setFees(null); }, [passport]);
 
   const fees = ownFees ?? fundedFee(country, passport);
   const feesMonthly = Math.round(fees / 12);
-  const left = pay + extraIn - living - feesMonthly - extraOut;
+  const basics = city ? room + other : living;
+  const left = pay + extraIn - basics - feesMonthly - extraOut;
+  // Without food and transport the result is not what is left at the end of the month, so don't call it that
+  const unfinished = city !== null && other === 0;
   const income = pay + extraIn;
   const spent = [
-    { key: 'living', label: 'Living costs', amount: living },
+    ...(city
+      ? [{ key: 'living', label: 'Room', amount: room }, { key: 'other', label: 'Food, transport and the rest', amount: other }]
+      : [{ key: 'living', label: 'Living costs', amount: living }]),
     { key: 'fees', label: 'University fees', amount: feesMonthly },
     { key: 'extra', label: 'Your extra costs', amount: extraOut },
   ].filter((s) => s.amount > 0);
@@ -93,6 +82,25 @@ export default function Budget() {
           </select>
         </div>
 
+        <div className="field">
+          <label htmlFor="budget-city">City</label>
+          <select
+            id="budget-city"
+            className="select"
+            value={city?.id ?? ''}
+            aria-describedby="budget-city-hint"
+            onChange={(e) => {
+              const town = cities.find((c) => c.id === e.target.value) ?? null;
+              pick(country, town);
+              history.replaceState(null, '', `?c=${country.id}${town ? `&city=${town.id}` : ''}`);
+            }}
+          >
+            <option value="">Not sure yet</option>
+            {citiesIn(country.id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          <p id="budget-city-hint" className="hint">Pick one to use what a room costs there.</p>
+        </div>
+
         <fieldset>
           <legend>Coming in</legend>
           {country.payScale.length > 1 && (
@@ -114,17 +122,26 @@ export default function Budget() {
 
         <fieldset>
           <legend>Going out</legend>
-          <Amount id="budget-living" label="Living costs" value={living} onChange={setLiving} hint="Rent, food, transport and other basics on a student-style budget." />
-          <div className="presets" role="group" aria-label="Fill in living costs">
-            {presets.map((p) => (
-              <button key={p.label} type="button" className="btn" aria-pressed={living === p.amount} onClick={() => setLiving(p.amount)}>
-                {p.label} <span className="num">{euro(p.amount)}</span>
-              </button>
-            ))}
-          </div>
-          <p className="hint">Rooms alone, for scale: {citiesIn(country.id).map((c, i) => (
-            <React.Fragment key={c.id}>{i > 0 && ', '}<a href={cityUrl(c.id)}>{c.name}</a> {euro(c.rent)}</React.Fragment>
-          ))}.</p>
+          {city ? (
+            <>
+              <Amount id="budget-room" label="Room" value={room} onChange={setRoom} hint={<>A room in a shared flat. <a href={cityUrl(city.id)}>Where the {city.name} price comes from</a></>} />
+              <Amount id="budget-other" label="Food, transport and the rest" value={other} onChange={setOther} hint={`Fill in your own. With rent, living costs in ${withThe(country.name)} are put at ${euro(country.costOfLivingLow)}–${country.costOfLivingHigh.toLocaleString('en-GB')}.`} />
+            </>
+          ) : (
+            <>
+              <Amount id="budget-living" label="Living costs" value={living} onChange={setLiving} hint="Rent, food, transport and other basics on a student-style budget." />
+              <div className="presets" role="group" aria-label="Fill in living costs">
+                {presets.map((p) => (
+                  <button key={p.label} type="button" className="btn" aria-pressed={living === p.amount} onClick={() => setLiving(p.amount)}>
+                    {p.label} <span className="num">{euro(p.amount)}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="hint">Rooms alone, for scale: {citiesIn(country.id).map((c, i) => (
+                <React.Fragment key={c.id}>{i > 0 && ', '}<a href={cityUrl(c.id)}>{c.name}</a> {euro(c.rent)}</React.Fragment>
+              ))}.</p>
+            </>
+          )}
           <Amount id="budget-fees" label="University fees" per="a year" value={fees} onChange={setFees} hint={`${country.fundedFeesBasis.replace(/\.$/, '')}.`} />
           {list !== funded && (
             <button type="button" className="btn fee-switch" onClick={() => setFees(fees === list ? funded : list)}>
@@ -133,13 +150,13 @@ export default function Budget() {
           )}
           <Amount id="budget-extra-out" label="Extra costs" value={extraOut} onChange={setExtraOut} hint="Anything the living costs leave out: flights home, visa fees, a flat of your own." />
         </fieldset>
-        <a className="peek" href="#outcome"><strong className="num">{euro(Math.abs(left))} {left >= 0 ? 'left' : 'short'} each month</strong><span>Details</span></a>
+        <a className="peek" href="#outcome"><strong className="num">{euro(Math.abs(left))} {left < 0 ? 'short each month' : unfinished ? 'left for food and the rest' : 'left each month'}</strong><span>Details</span></a>
       </form>
 
       <section id="outcome" className="outcome" tabIndex={-1} aria-labelledby="outcome-title">
-        <h2 id="outcome-title">{left >= 0 ? 'Left each month' : 'Short each month'}</h2>
+        <h2 id="outcome-title">{left < 0 ? 'Short each month' : unfinished ? 'Left for food and everything else' : 'Left each month'}</h2>
         <p id="budget-left" className="big num" role="status">{euro(Math.abs(left))}</p>
-        <p className="muted">{left >= 0 ? `About ${euro(left * 12)} over a year.` : `You would need ${euro(-left * 12)} a year from somewhere else.`}</p>
+        <p className="muted">{left >= 0 ? (unfinished ? 'Add food, transport and the rest to see what really stays with you.' : `About ${euro(left * 12)} over a year.`) : `You would need ${euro(-left * 12)} a year from somewhere else.`}</p>
 
         {income > 0 && (
           <div className="split" aria-hidden="true">
@@ -152,7 +169,7 @@ export default function Budget() {
           <tbody>
             <tr><th scope="row">Net pay{extraIn > 0 ? ' and other income' : ''}</th><td className="num">{euro(income)}</td></tr>
             {spent.map((s) => <tr key={s.key}><th scope="row"><i className={`part-${s.key}`} />{s.label}</th><td className="num">{euro(-s.amount)}</td></tr>)}
-            <tr className="total"><th scope="row"><i className={left >= 0 ? 'part-left' : 'part-short'} />{left >= 0 ? 'Left over' : 'Shortfall'}</th><td className="num">{euro(left)}</td></tr>
+            <tr className="total"><th scope="row"><i className={left >= 0 ? 'part-left' : 'part-short'} />{left < 0 ? 'Shortfall' : unfinished ? 'Left for the rest' : 'Left over'}</th><td className="num">{euro(left)}</td></tr>
           </tbody>
         </table>
         <p><a href={countryUrl(country.id)}>Where the figures for {withThe(country.name)} come from</a></p>

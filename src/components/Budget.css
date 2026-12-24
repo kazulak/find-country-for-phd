@@ -19,6 +19,7 @@
 .split span:last-child { border-radius: 0 4px 4px 0; }
 .part-living { background: var(--range); }
 .part-fees { background: var(--line-strong); }
+.part-other { background: var(--step-3); }
 .part-extra { background: var(--ink-2); }
 .part-left { background: var(--surplus); }
 .part-short { background: var(--shortfall); }

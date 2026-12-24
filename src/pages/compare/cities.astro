@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CompareCities from '../../components/CompareCities';
-import CompareSwitch from '../../components/CompareSwitch.astro';
+import PageSwitch from '../../components/PageSwitch.astro';
+import { COMPARE_PAGES } from '../../lib/switches';
 ---
 
 <Layout
@@ -9,7 +10,7 @@ import CompareSwitch from '../../components/CompareSwitch.astro';
   description="Munich or Delft, London or Poznań? Put up to four European university cities side by side: rent, PhD pay, students, residents' survey and weather."
 >
   <div class="page-intro">
-    <CompareSwitch now="cities" />
+    <PageSwitch label="What to compare" pages={COMPARE_PAGES} />
     <h1>Compare cities</h1>
     <p>Up to four side by side. The address updates as you choose, so you can bookmark or share it.</p>
   </div>
