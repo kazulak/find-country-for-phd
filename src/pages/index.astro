@@ -1,92 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import CountryExplorer from '../components/CountryExplorer.astro';
-import Quiz from '../components/Quiz.astro';
-import BudgetCalculator from '../components/BudgetCalculator.astro';
-import ComparisonHub from '../components/ComparisonHub.astro';
-import Footer from '../components/Footer.astro';
+import CountryTable from '../components/CountryTable.astro';
+import { countries } from '../data/countries';
+import { base } from '../lib/format';
 ---
 
 <Layout>
-  <!-- Global Navigation Header -->
-  <Header />
+  <!-- Links from before the tools had their own pages -->
+  <script is:inline define:vars={{ base }}>
+    (function () {
+      var moved = { '#quiz': 'shortlist/', '#calculator': 'budget/', '#comparison': 'compare/' }[location.hash];
+      if (moved) location.replace(base + moved);
+    })();
+  </script>
 
-  <!-- Main Content Dashboard -->
-  <main class="container site-main">
-    
-    <!-- Tab 1: Country Explorer -->
-    <div id="explorer-tab" class="tab-content active">
-      <Hero />
-      <CountryExplorer />
-    </div>
+  <section class="hero">
+    <h1>Where in Europe should you do your PhD?</h1>
+    <p>The same degree is a salaried job in Denmark and a stipend in Italy. Here is what {countries.length} countries pay, what living there costs and what is left at the end of the month.</p>
+    <a class="btn btn-primary" href={`${base}shortlist/`}>Build my shortlist</a>
+  </section>
 
-    <!-- Tab 2: Match Quiz -->
-    <div id="quiz-tab" class="tab-content">
-      <div class="tab-header">
-        <span class="tab-sub">Interactive Questionnaire</span>
-        <h2 class="tab-title font-display">PhD Country Match Quiz</h2>
-      </div>
-      <Quiz />
-    </div>
-
-    <!-- Tab 3: Affordability Calculator -->
-    <div id="calculator-tab" class="tab-content">
-      <div class="tab-header">
-        <span class="tab-sub">Financial Simulator</span>
-        <h2 class="tab-title font-display">PhD Cost-of-Living Calculator</h2>
-      </div>
-      <BudgetCalculator />
-    </div>
-
-    <!-- Tab 4: Comparison Hub -->
-    <div id="comparison-tab" class="tab-content">
-      <div class="tab-header">
-        <span class="tab-sub">Metrics Matrix</span>
-        <h2 class="tab-title font-display">Academic & Economic Comparison</h2>
-      </div>
-      <ComparisonHub />
-    </div>
-
-  </main>
-
-  <!-- Global Footer -->
-  <Footer />
+  <CountryTable />
 </Layout>
 
 <style>
-  .site-main {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    padding-top: 10px;
-  }
-  
-  .tab-header {
-    margin-bottom: 24px;
-    padding: 0 8px;
-  }
-  
-  .tab-sub {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--secondary-hover);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  
-  .tab-title {
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-top: 4px;
-    letter-spacing: -0.03em;
-  }
-
-  @media (max-width: 768px) {
-    .tab-title {
-      font-size: 1.8rem;
-    }
-  }
+  .hero { max-width: 46rem; margin-bottom: 48px; }
+  .hero p { margin: 16px 0 24px; font-size: 1.2rem; color: var(--ink-2); }
 </style>

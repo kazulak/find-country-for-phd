@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Budget from '../components/Budget';
+---
+
+<Layout
+  title="PhD budget: what is left each month | PhD Europe"
+  description="Start from a country's sourced PhD pay and living costs, change any number, and see what is left at the end of the month."
+>
+  <div class="page-intro">
+    <h1>Work out your budget</h1>
+    <p>Starts from the figures for the country you pick. Replace them with the ones from your offer.</p>
+  </div>
+  <Budget client:load />
+</Layout>

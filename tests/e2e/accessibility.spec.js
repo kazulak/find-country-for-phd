@@ -3,54 +3,50 @@ import AxeBuilder from '@axe-core/playwright';
 
 const BASE = '/find-country-for-phd/';
 const PAGES = {
-  explorer: '',
-  quiz: '#quiz',
-  calculator: '#calculator',
-  comparison: '#comparison',
+  home: '',
+  'shortlist, EU': 'shortlist/',
+  'shortlist, non-EU with every must-have': 'shortlist/?passport=noneu&must=contract,covers,stay12&winters=3',
+  budget: 'budget/',
+  compare: 'compare/?c=denmark,germany,italy,poland',
   'country page': 'countries/germany/',
   'country page with a shortfall': 'countries/poland/',
 };
-
-// Colours are only final once fade-ins have finished.
-const settled = (page) => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 for (const theme of ['light', 'dark']) {
-  for (const [name, path] of Object.entries(PAGES)) {
-    test(`${name} meets WCAG 2.2 AA (${theme} theme)`, async ({ page }) => {
-      await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
-      await page.goto(BASE + path);
-      await settled(page);
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      const summary = violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target} ${n.any[0]?.message ?? ''}`));
-      expect(summary).toEqual([]);
-    });
-  }
-
-  test(`quiz questions and results meet WCAG 2.2 AA (${theme} theme)`, async ({ page }) => {
-    await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
-    await page.goto(`${BASE}#quiz`);
-    await page.locator('#start-quiz-btn').click();
-    const scan = async () => (await settled(page), await new AxeBuilder({ page }).include('#quiz-tab').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze())
-      .violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target} ${n.any[0]?.message ?? ''}`));
-    expect(await scan()).toEqual([]);
-    for (const [q, v] of [['citizenship', 'eu'], ['finance', 'salary'], ['duration', 'any'], ['lifestyle', 'wlb']]) {
-      await page.locator(`input[name="q-${q}"][value="${v}"]`).click();
-      await page.locator('#next-step-btn').click();
+  for (const width of [1280, 375]) {
+    for (const [name, path] of Object.entries(PAGES)) {
+      test(`${name} meets WCAG 2.2 AA (${theme}, ${width}px)`, async ({ page }) => {
+        // Tall enough to show the whole page, so a sticky bar isn't reported as covering what it scrolls past
+        await page.setViewportSize({ width, height: 6000 });
+        await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+        await page.goto(BASE + path);
+        // Scan the interactive version, with everything folded open
+        await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+        expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target} ${n.any[0]?.message ?? ''}`))).toEqual([]);
+        // Wide content scrolls inside its own box, never the page
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      });
     }
-    await expect(page.locator('#quiz-results')).toBeVisible();
-    expect(await scan()).toEqual([]);
-  });
+  }
 }
 
-test('quiz moves keyboard focus to each question and to the results', async ({ page }) => {
-  await page.goto(`${BASE}#quiz`);
-  await page.locator('#start-quiz-btn').click();
-  for (const [i, [q, v]] of [['citizenship', 'eu'], ['finance', 'living'], ['duration', 'any'], ['lifestyle', 'wlb']].entries()) {
-    await expect(page.locator(`#step-${i + 1} .step-title`)).toBeFocused();
-    await page.locator(`input[name="q-${q}"][value="${v}"]`).click();
-    await page.locator('#next-step-btn').click();
-  }
-  await expect(page.locator('#results-title')).toBeFocused();
+test('a skip link jumps past the header', async ({ page }) => {
+  await page.goto(BASE);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('the shortlist works from the keyboard and shows focus', async ({ page }) => {
+  await page.goto(`${BASE}shortlist/`);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const skip = page.locator('input[name="money"][value="0"]');
+  await page.locator('input[name="money"][value="3"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(skip).toBeChecked();
+  expect(await skip.evaluate((el) => getComputedStyle(el.nextElementSibling).outlineStyle)).toBe('solid');
 });

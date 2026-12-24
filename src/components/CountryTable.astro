@@ -1,0 +1,256 @@
+---
+import { countries } from '../data/countries';
+import { base, countryUrl, euro, flagUrl, STATUS_LABEL } from '../lib/format';
+import { leftOver, needsPermit } from '../../lib/score-engine.js';
+import PayGap from './PayGap.astro';
+
+const top = Math.max(...countries.flatMap((c) => [c.netIncome, c.costOfLivingHigh]));
+const max = Math.ceil(top / 1000) * 1000;
+const ticks = Array.from({ length: max / 1000 + 1 }, (_, i) => i * 1000);
+const regions = [...new Set(countries.map((c) => c.region))].sort();
+const rows = [...countries].sort((a, b) => leftOver(b, true) - leftOver(a, true));
+const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
+---
+
+<section aria-labelledby="countries-title">
+  <h2 id="countries-title">Pay against living costs</h2>
+
+  <div class="filters">
+    <div class="field">
+      <label for="filter-search">Find a country</label>
+      <input id="filter-search" class="input" type="search" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="filter-status">How you are paid</label>
+      <select id="filter-status" class="select">
+        <option value="">Any</option>
+        {Object.entries(STATUS_LABEL).map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-region">Region</label>
+      <select id="filter-region" class="select">
+        <option value="">All of Europe</option>
+        {regions.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="left">Most left over</option>
+        <option value="pay">Highest net pay</option>
+        <option value="cost">Lowest living costs</option>
+        <option value="stay">Longest stay after the PhD</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+    <label class="check covers"><input id="filter-covers" type="checkbox" /> <span>Only where pay covers living costs</span></label>
+  </div>
+
+  <div class="legend">
+    <p id="count" role="status">{countries.length} countries</p>
+    <ul class="plain-list">
+      <li><i class="key-range"></i>Living costs, cheaper to pricier city</li>
+      <li><i class="key-pay is-surplus"></i>Net pay, with money left over</li>
+      <li><i class="key-pay is-shortfall"></i>Net pay, falling short</li>
+    </ul>
+  </div>
+
+  <table id="country-table" role="table">
+    <caption class="sr-only">First-year net pay and living costs per month, in euros</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Country</th>
+        <th role="columnheader" scope="col" class="plot">
+          <span class="sr-only">Chart of net pay against living costs</span>
+          <span class="axis" aria-hidden="true">{ticks.map((t) => <span style={`left:${(t / max) * 100}%`}>{euro(t)}</span>)}</span>
+        </th>
+        <th role="columnheader" scope="col" class="r">Net pay</th>
+        <th role="columnheader" scope="col" class="r">Living costs</th>
+        <th role="columnheader" scope="col" class="r">Left over</th>
+        <th role="columnheader" scope="col" class="r">Stay after<span class="only-eu"> (non-EU)</span></th>
+        <th role="columnheader" scope="col">Compare</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map((c) => (
+        <tr
+          role="row"
+          class="country-row"
+          data-id={c.id}
+          data-name={c.name}
+          data-status={c.status}
+          data-region={c.region}
+          data-pay={c.netIncome}
+          data-cost={c.costOfLiving}
+          data-stay={c.postStudyVisaMonths}
+          data-left-eu={leftOver(c, true)}
+          data-left-noneu={leftOver(c, false)}
+        >
+          <th role="rowheader" scope="row" class="who"><div>
+            <img class="flag" src={flagUrl(c.code)} alt="" width="27" height="18" loading="lazy" />
+            <span><a class="country-link" href={countryUrl(c.id)}>{c.name}</a><span class="sub">{STATUS_LABEL[c.status]}</span></span>
+          </div></th>
+          <td role="cell" class="plot"><PayGap country={c} max={max} /></td>
+          <td role="cell" class="r num pay" data-label="Net pay">
+            {euro(c.netIncome)}
+            {c.netIncomeMax > c.netIncomeMin && <span class="sub">{euro(c.netIncomeMin)}–{c.netIncomeMax.toLocaleString('en-GB')}</span>}
+          </td>
+          <td role="cell" class="r num cost" data-label="Living costs">{euro(c.costOfLivingLow)}–{c.costOfLivingHigh.toLocaleString('en-GB')}</td>
+          <td role="cell" class="r num left" data-label="Left over">
+            {[true, false].map((isEu) => (
+              <span class={isEu ? 'only-eu' : 'only-noneu'}>
+                <strong>{euro(leftOver(c, isEu))}</strong>
+                {fees(isEu ? c.fundedFeesEU : c.fundedFeesNonEU) && <span class="sub">{fees(isEu ? c.fundedFeesEU : c.fundedFeesNonEU)}</span>}
+              </span>
+            ))}
+          </td>
+          <td role="cell" class="r num stay" data-label="Stay after">
+            {c.postStudyVisaMonths} months
+            {needsPermit(c, true) && <span class="sub only-eu">EU citizens too</span>}
+          </td>
+          <td role="cell" class="pick"><label><input type="checkbox" value={c.id} /><span class="sr-only">Compare {c.name}</span></label></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div id="no-results" class="empty" hidden>
+    <p>No country fits all of these filters.</p>
+    <button id="clear-filters" type="button" class="btn">Clear filters</button>
+  </div>
+
+  <p class="footnote small muted">First-year pay for a typical funded position, for one person without children; the smaller range shows other years or contracts. Living costs are student-style budgets: a flat of your own usually costs more. Left over uses the middle of the range and takes off the fees a funded candidate pays. Every country page lists its sources.</p>
+</section>
+
+<div id="compare-bar" class="compare-bar" hidden>
+  <div class="container">
+    <p id="compare-text" role="status"></p>
+    <button id="compare-clear" type="button" class="btn">Clear</button>
+    <a id="compare-link" class="btn btn-primary" href={`${base}compare/`}>Compare</a>
+  </div>
+</div>
+
+<style>
+  .filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 16px; margin: 20px 0 24px; }
+  .covers { grid-column: 1 / -1; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-bottom: 8px; font-size: 0.95rem; color: var(--ink-2); }
+  .legend ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .key-range { width: 24px; height: 10px; border-radius: 4px; background: var(--range); }
+  .key-pay { width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); vertical-align: bottom; }
+  thead th:first-child, tbody th { padding-left: 0; }
+  .r { text-align: right; }
+  .plot { width: 34%; padding: 0 28px; }
+  .axis { position: relative; display: block; height: 1.4em; font-weight: 400; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .sub { display: block; font-size: 0.85rem; font-weight: 400; color: var(--ink-2); }
+  .who { font-weight: 400; }
+  .who div { display: flex; align-items: center; gap: 12px; }
+  .country-link { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration-color: var(--line-strong); }
+  .country-row:hover { background: var(--surface); }
+  .country-row:hover :global(.gap-pay) { box-shadow: 0 0 0 2px var(--surface); }
+  .pick { text-align: center; }
+  .pick label { display: inline-grid; place-items: center; width: 40px; height: 40px; cursor: pointer; }
+  .pick input { margin: 0; }
+  .empty { padding: 48px 0; text-align: center; }
+  .empty .btn { margin-top: 12px; }
+  .footnote { margin-top: 16px; max-width: 52rem; }
+
+  .compare-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--line-strong); }
+  .compare-bar .container { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .compare-bar p { flex: 1; font-weight: 600; }
+
+  :global(html:has(.compare-bar:not([hidden]))) { padding-bottom: 72px; scroll-padding-bottom: 90px; }
+
+  @media (max-width: 900px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    .country-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.7fr) 44px; gap: 6px 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .country-row > * { padding: 0; border: 0; text-align: left; }
+    .who { grid-column: 1 / 4; }
+    .pick { grid-column: 4; grid-row: 1; }
+    .plot { grid-column: 1 / -1; width: auto; padding: 4px 7px; }
+    td.pay, td.cost, td.left { grid-row: 3; }
+    td.left { grid-column: 3 / -1; }
+    .stay { grid-column: 1 / -1; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; color: var(--ink-2); }
+    .stay::before { display: inline !important; margin-right: 6px; }
+    td.stay { font-size: 0.95rem; }
+  }
+  @media (max-width: 480px) { .filters { gap: 12px; } }
+</style>
+
+<script>
+  import { getPassport, onPassportChange } from '../lib/passport';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const body = document.querySelector('#country-table tbody')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.country-row')];
+  const search = $<HTMLInputElement>('filter-search');
+  const status = $<HTMLSelectElement>('filter-status');
+  const region = $<HTMLSelectElement>('filter-region');
+  const covers = $<HTMLInputElement>('filter-covers');
+  const sort = $<HTMLSelectElement>('sort');
+
+  const left = (row: HTMLElement) => Number(getPassport() === 'eu' ? row.dataset.leftEu : row.dataset.leftNoneu);
+  const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
+  const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    left: (a, b) => left(b) - left(a),
+    pay: (a, b) => Number(b.dataset.pay) - Number(a.dataset.pay),
+    cost: (a, b) => Number(a.dataset.cost) - Number(b.dataset.cost),
+    stay: (a, b) => Number(b.dataset.stay) - Number(a.dataset.stay),
+    name: byName,
+  };
+
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = !(row.dataset.name!.toLowerCase().includes(query)
+        && (!status.value || row.dataset.status === status.value)
+        && (!region.value || row.dataset.region === region.value)
+        && (!covers.checked || left(row) >= 0));
+      if (!row.hidden) shown++;
+    }
+    body.append(...rows.sort((a, b) => order[sort.value](a, b) || byName(a, b)));
+    $('count').textContent = shown === rows.length ? `${rows.length} countries` : `${shown} of ${rows.length} countries`;
+    $('no-results').hidden = shown > 0;
+    $('country-table').hidden = shown === 0;
+  }
+  for (const el of [search, status, region, covers, sort]) el.addEventListener('input', update);
+  onPassportChange(update);
+  $('clear-filters').addEventListener('click', () => {
+    search.value = status.value = region.value = '';
+    covers.checked = false;
+    update();
+    search.focus();
+  });
+  update(); // Browsers restore form fields on Back
+
+  // Pick up to four countries and open them side by side
+  const MAX = 4;
+  const boxes = rows.map((row) => row.querySelector<HTMLInputElement>('.pick input')!);
+  const link = $<HTMLAnchorElement>('compare-link');
+  const compareUrl = link.href;
+  function updateCompare() {
+    const picked = boxes.filter((b) => b.checked);
+    for (const box of boxes) box.disabled = !box.checked && picked.length >= MAX;
+    $('compare-bar').hidden = picked.length === 0;
+    const names = picked.map((b) => b.closest('tr')!.dataset.name).join(', ');
+    $('compare-text').textContent = picked.length === 1 ? `${names}: pick one more to compare` : names + (picked.length === MAX ? ' (the maximum)' : '');
+    link.hidden = picked.length < 2;
+    link.href = `${compareUrl}?c=${picked.map((b) => b.value).join(',')}`;
+  }
+  for (const box of boxes) box.addEventListener('change', updateCompare);
+  $('compare-clear').addEventListener('click', () => {
+    for (const box of boxes) box.checked = false;
+    updateCompare();
+  });
+  updateCompare();
+</script>

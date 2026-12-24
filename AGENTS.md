@@ -10,6 +10,8 @@ Welcome, Agent. You are tasked with contributing code, data, or tests to the **E
   * Canonical country data is maintained in YAML format under [data/countries/](data/countries/).
   * At build time, `scripts/build.js` compiles the YAML files (via `lib/country-model.js`) into `public/data/countries.json`, which Astro bundles and also publishes to `dist/data/`. Every derived label (pros, cons, price level) must be traceable to a YAML field.
   * Dynamic, serverless country detail routes are generated statically at `/find-country-for-phd/countries/[id]/` using Astro pages.
+  * The tools are real pages too: `/` (country table), `/shortlist/`, `/budget/` and `/compare/`. Do not turn them back into JavaScript tabs. Shared state is the passport setting (`src/lib/passport.ts`) and the page address.
+  * Colour carries data only: blue for money left over, orange for a shortfall (tokens in `src/styles/global.css`).
   * Base URL is `/find-country-for-phd/` (for GitHub Pages deployment compatibility). All relative links MUST include this prefix.
 
 ---

@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Shortlist from '../components/Shortlist';
+import { countries } from '../data/countries';
+---
+
+<Layout
+  title="Build a PhD country shortlist | PhD Europe"
+  description={`Set your must-haves and priorities and see how ${countries.length} European countries rank for a PhD, with the real figures behind every place.`}
+>
+  <div class="page-intro">
+    <h1>Build your shortlist</h1>
+    <p>Say what you can't do without and what you care about. The ranking follows as you go, and every bar shows the figure behind it.</p>
+  </div>
+  <Shortlist client:load />
+</Layout>

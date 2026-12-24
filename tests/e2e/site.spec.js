@@ -1,0 +1,263 @@
+import fs from 'fs';
+import { test, expect } from '@playwright/test';
+
+const BASE = '/find-country-for-phd/';
+const countries = JSON.parse(fs.readFileSync('public/data/countries.json', 'utf8'));
+const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
+
+// React tools are usable once their island has hydrated.
+async function open(page, path) {
+  await page.goto(BASE + path);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
+const amount = (text) => Number(text.replace(/−/g, '-').replace(/[^\d-]/g, ''));
+
+test.describe('home table', () => {
+  const rows = (page) => page.locator('.country-row:visible');
+  const names = (page) => page.locator('.country-row:visible .country-link').allInnerTexts();
+
+  test('lists every country with a plain link to its page', async ({ page }) => {
+    await page.goto(BASE);
+    await expect(rows(page)).toHaveCount(countries.length);
+    for (const c of countries) {
+      await expect(page.locator(`.country-row[data-id="${c.id}"] .country-link`)).toHaveAttribute('href', `${BASE}countries/${c.id}/`);
+    }
+  });
+
+  test('links work without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(BASE);
+    await page.getByRole('link', { name: 'Austria', exact: true }).click();
+    await expect(page.locator('h1.country-title')).toHaveText('PhD in Austria');
+    await page.locator('.back-link').click();
+    await expect(page).toHaveURL(/\/find-country-for-phd\/$/);
+    await context.close();
+  });
+
+  test('filters by name, contract and shortfall, and can be cleared', async ({ page }) => {
+    await page.goto(BASE);
+    await page.getByLabel('Find a country').fill('germ');
+    expect(await names(page)).toEqual(['Germany']);
+    await expect(page.locator('#count')).toHaveText(`1 of ${countries.length} countries`);
+    await page.getByLabel('Find a country').fill('atlantis');
+    await expect(page.locator('#no-results')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await page.getByLabel('How you are paid').selectOption('Student');
+    await expect(rows(page)).toHaveCount(countries.filter((c) => c.status === 'Student').length);
+    await page.getByLabel('How you are paid').selectOption('');
+    await page.getByLabel('Only where pay covers living costs').check();
+    const count = await rows(page).count();
+    expect(count).toBeGreaterThan(0);
+    expect(count).toBeLessThan(countries.length);
+    for (const text of await page.locator('.country-row:visible .left .only-eu strong').allInnerTexts()) expect(amount(text)).toBeGreaterThanOrEqual(0);
+  });
+
+  test('sorts by the chosen figure', async ({ page }) => {
+    await page.goto(BASE);
+    const top = async (by) => (await page.getByLabel('Sort by').selectOption(by), (await names(page))[0]);
+    expect(await top('name')).toBe('Austria');
+    const highest = await top('pay');
+    expect(countries.find((c) => c.name === highest).netIncome).toBe(Math.max(...countries.map((c) => c.netIncome)));
+    const cheapest = await top('cost');
+    expect(countries.find((c) => c.name === cheapest).costOfLiving).toBe(Math.min(...countries.map((c) => c.costOfLiving)));
+  });
+
+  test('the passport setting changes the figures and is remembered', async ({ page }) => {
+    await page.goto(BASE);
+    const changed = countries.find((c) => c.fundedFeesEU !== c.fundedFeesNonEU);
+    const cell = page.locator(`.country-row[data-id="${changed.id}"] .left strong:visible`);
+    const before = await cell.innerText();
+    await page.getByLabel('Passport').selectOption('noneu');
+    await expect(cell).not.toHaveText(before);
+    await page.goto(`${BASE}countries/${changed.id}/`);
+    await expect(page.getByLabel('Passport')).toHaveValue('noneu');
+    await expect(page.locator('.figures .only-eu')).toBeHidden();
+    await expect(page.locator('.figures .only-noneu')).toBeVisible();
+  });
+
+  test('picked countries open side by side, up to four', async ({ page }) => {
+    await page.goto(BASE);
+    for (const name of ['Austria', 'Belgium', 'Denmark', 'Spain']) await page.getByLabel(`Compare ${name}`).check();
+    await expect(page.getByLabel('Compare Sweden')).toBeDisabled();
+    await page.locator('#compare-link').click();
+    await expect(page).toHaveURL(/\/compare\/\?c=/);
+    await expect(page.locator('thead th')).toHaveCount(4);
+  });
+});
+
+test.describe('country pages', () => {
+  test('list the portals and visa rules from the dataset', async ({ page }) => {
+    await page.goto(`${BASE}countries/germany/`);
+    const portals = page.locator('.portal-link-item');
+    await expect(portals).toHaveCount(2);
+    await expect(portals.first()).toHaveAttribute('href', 'https://www.research-in-germany.org');
+    await expect(page.locator('.overview-text')).not.toBeEmpty();
+    await expect(page.getByText('Up to 18 months to stay and look for work')).toBeVisible();
+  });
+
+  test('cite sources and explain the pay figure', async ({ page }) => {
+    await page.goto(`${BASE}countries/germany/`);
+    expect(await page.locator('.source-list li').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('.source-list a[href*="oeffentlichen-dienst.de"]')).toHaveCount(1);
+    await expect(page.locator('.source-list a[href*="lmu.de"]')).toHaveCount(1);
+    await expect(page.getByText(/65% of TV-L E13 step 1/)).toBeVisible();
+    await expect(page.getByText(/gross minus about \d+(\.\d)?% income tax/)).toBeVisible();
+    await expect(page.locator('.figures')).toContainText('€992–1,500');
+  });
+
+  test('show how pay changes by year and contract', async ({ page }) => {
+    await page.goto(`${BASE}countries/germany/`);
+    await expect(page.locator('.pay-table tbody tr')).toHaveCount(8);
+    await expect(page.locator('.pay-table')).toContainText('100% contract, year 1');
+    await expect(page.locator('.pay-table')).toContainText('EUR 4,759.37 / month');
+    await page.goto(`${BASE}countries/netherlands/`);
+    await expect(page.locator('.pay-table tbody tr')).toHaveCount(4);
+    await expect(page.locator('.pay-table')).toContainText('Year 4 (P3)');
+  });
+
+  test('say how pay is set and what a funded candidate pays in fees', async ({ page }) => {
+    await page.goto(`${BASE}countries/portugal/`);
+    await expect(page.getByText(/One national rate, the same in every year/)).toBeVisible();
+    await page.goto(`${BASE}countries/france/`);
+    await expect(page.getByText(/The first row is a legal minimum/)).toBeVisible();
+    await page.goto(`${BASE}countries/malta/`);
+    await expect(page.getByText(/There is no national rate/)).toBeVisible();
+    await expect(page.getByText(/scholarships do not cover fees/)).toBeVisible();
+  });
+
+  test('state a shortfall plainly', async ({ page }) => {
+    await page.goto(`${BASE}countries/hungary/`);
+    await expect(page.locator('.figures')).toContainText('Falls short by');
+    await expect(page.getByText(/doesn't cover the estimated living costs/)).toBeVisible();
+  });
+
+  test('UK page does not promise EU free movement', async ({ page }) => {
+    await page.goto(`${BASE}countries/united_kingdom/`);
+    await expect(page.getByText('Student visa required (no EU free movement)')).toBeVisible();
+    await expect(page.getByText('None (free movement)')).toHaveCount(0);
+  });
+
+  test('hand over to the budget and compare pages', async ({ page }) => {
+    await page.goto(`${BASE}countries/spain/`);
+    await page.getByRole('link', { name: 'Try it with your own numbers' }).click();
+    await expect(page.locator('#budget-country')).toHaveValue('spain');
+    await page.goBack();
+    await page.getByRole('link', { name: 'Compare with others' }).click();
+    await expect(page.locator('thead th')).toHaveText([/Spain/]);
+  });
+});
+
+test.describe('shortlist', () => {
+  const first = (page) => page.locator('.result h3').first();
+
+  test('priorities change the ranking straight away', async ({ page }) => {
+    await open(page, 'shortlist/');
+    const before = await first(page).innerText();
+    await page.getByRole('group', { name: 'Mild winters' }).getByLabel('A lot').check();
+    await page.getByRole('group', { name: 'Money left each month' }).getByLabel('Skip').check();
+    await expect(first(page)).not.toHaveText(before);
+    await first(page).getByRole('link').click();
+    await expect(page).toHaveURL(/\/countries\/[a-z_]+\/$/);
+  });
+
+  test('must-haves explain every country they rule out', async ({ page }) => {
+    await open(page, 'shortlist/');
+    await expect(page.getByText(/ruled out by/)).toHaveCount(0);
+    await page.getByLabel('An employment contract').check();
+    const out = countries.filter((c) => c.status !== 'Employed').length;
+    await page.getByText(`${out} ruled out by your must-haves`).click();
+    await expect(page.locator('.excluded li')).toHaveCount(out);
+    await expect(page.locator('.excluded li').first()).toContainText('stipend');
+  });
+
+  test('visa questions only appear for non-EU passports', async ({ page }) => {
+    await open(page, 'shortlist/');
+    await expect(page.getByText('Time to find a job afterwards')).toHaveCount(0);
+    await page.getByRole('radio', { name: 'Non-EU' }).check();
+    await expect(page.locator('#passport-select')).toHaveValue('noneu');
+    await expect(page.getByRole('group', { name: 'Time to find a job afterwards' })).toBeVisible();
+  });
+
+  test('answers survive a reload and a shared link', async ({ page, context }) => {
+    await open(page, 'shortlist/');
+    await page.getByLabel('Pay that covers living costs').check();
+    await page.getByRole('group', { name: 'Life satisfaction' }).getByLabel('A lot').check();
+    await expect(page).toHaveURL(/must=covers&happiness=3/);
+    const top = await first(page).innerText();
+    const other = await context.newPage();
+    await other.goto(page.url());
+    await expect(other.getByLabel('Pay that covers living costs')).toBeChecked();
+    await expect(first(other)).toHaveText(top);
+  });
+});
+
+test.describe('budget', () => {
+  test('starts from the same figure as the country page', async ({ page }) => {
+    for (const id of ['germany', 'hungary', 'netherlands']) {
+      const c = byId[id];
+      await open(page, `budget/?c=${id}`);
+      await expect(page.locator('#budget-country')).toHaveValue(id);
+      const expected = Math.abs(Math.round(c.netIncome - c.costOfLiving - c.fundedFeesEU / 12));
+      await expect.poll(async () => amount(await page.locator('#budget-left').innerText())).toBe(expected);
+    }
+  });
+
+  test('switches pay level, city and who pays the fees', async ({ page }) => {
+    await open(page, 'budget/');
+    await page.locator('#budget-country').selectOption('netherlands');
+    const pay = page.locator('#budget-pay');
+    await expect(pay).toHaveValue(String(byId.netherlands.netIncome));
+    await page.locator('#budget-step').selectOption({ index: 3 });
+    await expect(pay).toHaveValue(String(byId.netherlands.payScale[3].netMonthly));
+    await page.getByRole('button', { name: /Pricier city/ }).click();
+    await expect(page.locator('#budget-living')).toHaveValue(String(byId.netherlands.costOfLivingHigh));
+
+    await page.locator('#budget-country').selectOption('united_kingdom');
+    await expect(page.locator('#budget-fees')).toHaveValue('');
+    await page.getByRole('button', { name: /list price/ }).click();
+    await expect(page.locator('#budget-fees')).toHaveValue(String(byId.united_kingdom.tuitionFeesEU));
+  });
+});
+
+test.describe('navigation', () => {
+  test('tools are real pages, so Back works', async ({ page }) => {
+    await page.goto(`${BASE}countries/poland/`);
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    for (const [label, path] of [['Shortlist', 'shortlist'], ['Budget', 'budget'], ['Compare', 'compare']]) {
+      await nav.getByRole('link', { name: label }).click();
+      await expect(page).toHaveURL(new RegExp(`/${path}/`));
+      await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/\/budget\//);
+  });
+
+  test('old tab links still arrive at the right page', async ({ page }) => {
+    for (const [hash, path] of [['quiz', 'shortlist'], ['calculator', 'budget'], ['comparison', 'compare']]) {
+      await page.goto('about:blank');
+      await page.goto(`${BASE}#${hash}`);
+      await expect(page).toHaveURL(new RegExp(`/find-country-for-phd/${path}/`));
+    }
+  });
+
+  test('comparison state lives in the address', async ({ page }) => {
+    await open(page, 'compare/?c=denmark,nowhere,italy');
+    await expect(page.locator('thead th')).toHaveText([/Denmark/, /Italy/]);
+    await page.getByLabel('Add a country').selectOption('norway');
+    await expect(page).toHaveURL(/c=denmark,italy,norway/);
+    await page.getByRole('button', { name: 'Remove Denmark' }).click();
+    await expect(page).toHaveURL(/c=italy,norway/);
+  });
+
+  test('pages load without errors and without calling other sites', async ({ page }) => {
+    const problems = [];
+    page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push(msg.text()); });
+    page.on('pageerror', (err) => problems.push(String(err)));
+    page.on('request', (r) => { if (!/^(http:\/\/localhost|data:|blob:)/.test(r.url())) problems.push(`external request: ${r.url()}`); });
+    for (const path of ['', 'shortlist/', 'budget/', 'compare/', 'countries/spain/']) {
+      await page.goto(BASE + path, { waitUntil: 'networkidle' });
+    }
+    expect(problems).toEqual([]);
+  });
+});
