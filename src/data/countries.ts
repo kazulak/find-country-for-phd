@@ -19,6 +19,7 @@ export interface AutomatedSource {
   source: string;
   url: string;
   year?: number | string;
+  rates?: Record<string, number>; // units per 1 EUR
   period?: string;
 }
 
@@ -43,6 +44,7 @@ export interface Country {
   code: string; // ISO 3166-1 alpha-2; the flag is public/flags/<code>.svg
   region: string;
   capital: string;
+  currency: string; // what PhD pay is published in, ISO 4217
   durationYears: number;
   duration: string;
   status: 'Employed' | 'Student' | 'Fellowship';

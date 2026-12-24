@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Budget from '../../components/Budget';
+import PageSwitch from '../../components/PageSwitch.astro';
+import { BUDGET_PAGES } from '../../lib/switches';
+---
+
+<Layout
+  title="PhD budget: what is left each month | PhD Europe"
+  description="Start from sourced PhD pay, rent and living costs for a country or city, change any number, and see what is left at the end of the month."
+>
+  <div class="page-intro">
+    <PageSwitch label="Kind of budget" pages={BUDGET_PAGES} />
+    <h1>Work out your budget</h1>
+    <p>Starts from the figures for the country or city you pick. Replace them with the ones from your offer.</p>
+  </div>
+  <Budget client:load />
+</Layout>

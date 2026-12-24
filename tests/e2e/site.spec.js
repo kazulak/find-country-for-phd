@@ -356,6 +356,65 @@ test.describe('budget', () => {
     await page.getByRole('button', { name: /list price/ }).click();
     await expect(page.locator('#budget-fees')).toHaveValue(String(byId.united_kingdom.tuitionFeesEU));
   });
+
+  test('a city fills in its room price and pay', async ({ page }) => {
+    const london = cities.find((c) => c.id === 'london');
+    await page.goto(`${BASE}cities/london/`);
+    await page.getByRole('link', { name: 'Work out a budget' }).click();
+    await expect(page.locator('#budget-city')).toHaveValue('london');
+    await expect(page.locator('#budget-room')).toHaveValue(String(london.rent));
+    await expect(page.locator('#budget-pay')).toHaveValue(String(london.netIncome));
+    await expect(page.locator('#outcome-title')).toHaveText('Left for food and everything else');
+    await page.locator('#budget-other').fill('300');
+    await expect(page.locator('#outcome-title')).toHaveText('Left each month');
+    await expect.poll(async () => amount(await page.locator('#budget-left').innerText()))
+      .toBe(Math.abs(Math.round(london.netIncome - london.rent - 300 - Math.round(london.fundedFeesEU / 12))));
+    await page.locator('#budget-city').selectOption('');
+    await expect(page.locator('#budget-living')).toHaveValue(String(byId.united_kingdom.costOfLiving));
+    await expect(page).toHaveURL(/c=united_kingdom$/);
+  });
+});
+
+test.describe('offers', () => {
+  const cell = (page, row, column) => page.locator('.compare tbody tr', { hasText: row }).locator('td').nth(column);
+
+  test('starts from sourced figures and follows what is typed in', async ({ page }) => {
+    await open(page, 'budget/offers/');
+    const munich = cities.find((c) => c.id === 'munich');
+    await expect(page.locator('#offer-1-room')).toHaveValue(String(munich.rent));
+    await page.locator('#offer-1-pay').fill('2000');
+    await page.locator('#offer-1-room').fill('500');
+    await page.locator('#offer-1-fees').fill('0');
+    await page.locator('#offer-1-months').fill('36');
+    await page.locator('#offer-1-other').fill('400');
+    expect(amount(await cell(page, 'Left each month', 0).innerText())).toBe(1100);
+    expect(amount(await cell(page, 'Left over the whole contract', 0).innerText().then((t) => t.split('(')[0]))).toBe(39600);
+  });
+
+  test('takes local currency, and keeps offers in this browser until cleared', async ({ page }) => {
+    await open(page, 'budget/offers/');
+    await page.locator('#offer-2-place').selectOption('zurich');
+    await page.locator('#offer-2-currency').selectOption('CHF');
+    await page.locator('#offer-2-pay').fill('937');
+    await expect(cell(page, 'Pay after tax', 1)).toContainText('€1,000');
+    await page.getByRole('button', { name: 'Add an offer' }).click();
+    await expect(page.getByRole('button', { name: 'Add an offer' })).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('#offer-2-pay')).toHaveValue('937');
+    await expect(page.locator('.offer')).toHaveCount(3);
+    await page.getByRole('button', { name: /Remove offer 3/ }).click();
+    await page.getByRole('button', { name: 'Clear my offers' }).click();
+    await expect(page.locator('#offer-2-place')).toHaveValue('delft');
+  });
+
+  test('says so when a place has no room price, and survives broken saved data', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('offers', '[{"place":"nowhere"},{"place":"in:poland","pay":"<b>"},7]'));
+    await open(page, 'budget/offers/');
+    await expect(page.locator('h2', { hasText: 'Side by side' })).toBeVisible();
+    await expect(page.locator('#offer-1-place')).toHaveValue('munich');
+    await page.locator('#offer-1-place').selectOption('in:poland');
+    await expect(page.getByText('add the room price')).toBeVisible();
+  });
 });
 
 test.describe('navigation', () => {
@@ -393,7 +452,7 @@ test.describe('navigation', () => {
     page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push(msg.text()); });
     page.on('pageerror', (err) => problems.push(String(err)));
     page.on('request', (r) => { if (!/^(http:\/\/localhost|data:|blob:)/.test(r.url())) problems.push(`external request: ${r.url()}`); });
-    for (const path of ['', 'shortlist/', 'budget/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
+    for (const path of ['', 'shortlist/', 'budget/', 'budget/offers/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
     }
     expect(problems).toEqual([]);

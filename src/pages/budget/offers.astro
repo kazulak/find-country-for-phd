@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Offers from '../../components/Offers';
+import PageSwitch from '../../components/PageSwitch.astro';
+import { BUDGET_PAGES } from '../../lib/switches';
+---
+
+<Layout
+  title="Compare your PhD offers | PhD Europe"
+  description="Put up to three PhD offers side by side: pay after tax, rent, fees and what is left each month and over the whole contract."
+>
+  <div class="page-intro">
+    <PageSwitch label="Kind of budget" pages={BUDGET_PAGES} />
+    <h1>Compare your offers</h1>
+    <p>Up to three, with your own numbers. They are saved in this browser only and never sent anywhere.</p>
+  </div>
+  <Offers client:load />
+</Layout>

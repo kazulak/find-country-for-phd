@@ -1,0 +1,8 @@
+.offers form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.offer { display: grid; gap: 18px; align-content: start; min-width: 0; max-width: 420px; padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.offer legend { padding: 0 8px; margin-left: -8px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+.offer .amount { max-width: none; }
+.offer .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.offer .remove { justify-self: start; }
+.offers .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 48px; }
+@media (max-width: 899px) { .offers .compare thead td { width: 7rem; } .offers .compare th, .offers .compare td { padding-right: 6px; } }

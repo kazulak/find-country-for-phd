@@ -88,7 +88,7 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
     <p class="small muted">Each dot is a city's room price, from <a href={cityUrl(cheapest.id)}>{cheapest.name}</a> at {euro(cheapest.rent)} to <a href={cityUrl(dearest.id)}>{dearest.name}</a> at {euro(dearest.rent)}.</p>
     <p class="actions">
       <a class="btn btn-primary" href={`${base}compare/cities/?c=${[city.id, ...others].join(',')}`}>Compare {city.name} with other cities</a>
-      <a class="btn" href={`${base}budget/?c=${city.countryId}`}>Work out a budget</a>
+      <a class="btn" href={`${base}budget/?c=${city.countryId}&city=${city.id}`}>Work out a budget</a>
     </p>
   </section>
 

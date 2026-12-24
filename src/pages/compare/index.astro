@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Compare from '../../components/Compare';
-import CompareSwitch from '../../components/CompareSwitch.astro';
+import PageSwitch from '../../components/PageSwitch.astro';
+import { COMPARE_PAGES } from '../../lib/switches';
 ---
 
 <Layout
@@ -9,7 +10,7 @@ import CompareSwitch from '../../components/CompareSwitch.astro';
   description="Put up to four European countries side by side: PhD pay, living costs, fees, visas and more."
 >
   <div class="page-intro">
-    <CompareSwitch now="countries" />
+    <PageSwitch label="What to compare" pages={COMPARE_PAGES} />
     <h1>Compare countries</h1>
     <p>Up to four side by side. The address updates as you choose, so you can bookmark or share it.</p>
   </div>
