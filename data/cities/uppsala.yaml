@@ -1,0 +1,37 @@
+id: uppsala
+name: Uppsala
+country: sweden
+location:
+  lat: 59.85
+  lon: 17.639
+wikidata: Q25286
+eurostat_code: SE006C
+universities:
+  - name: Uppsala University
+    url: https://www.uu.se/en
+  - name: Swedish University of Agricultural Sciences
+    url: https://www.slu.se/en/
+rent:
+  kind: student_housing
+  low: 4500
+  high: 4500
+  currency: SEK
+  bills: unclear
+  description: Average corridor room in student housing, 2026
+  note: Usually charged ten months a year
+  source:
+    title: SFS Bostadsrapport 2026 (Swedish National Union of Students)
+    url: https://sfs.se/wp-content/uploads/2026/08/Bostadsrapport-2026.pdf
+    accessed: '2026-12-24'
+  low_eur: 410
+  high_eur: 410
+  eur_per_month: 410
+population:
+  value: 248019
+  year: 2025
+  source: Eurostat
+students: null
+survey: null
+climate:
+  january_c: -2
+  july_c: 18

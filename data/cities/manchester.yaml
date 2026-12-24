@@ -1,0 +1,42 @@
+id: manchester
+name: Manchester
+country: united_kingdom
+location:
+  lat: 53.479
+  lon: -2.245
+wikidata: Q18125
+eurostat_code: UK008C
+universities:
+  - name: University of Manchester
+    url: https://www.manchester.ac.uk/
+rent:
+  kind: listings
+  low: 685
+  high: 685
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-24'
+  low_eur: 800
+  high_eur: 800
+  eur_per_month: 800
+population:
+  value: 547627
+  year: 2018
+  source: Wikidata
+students:
+  value: 74165
+  per_100_residents: 14
+  year: 2018
+  area: city
+survey:
+  satisfied: 89
+  housing: 38
+  safe_at_night: 59
+  newcomers: 72
+climate:
+  january_c: 4
+  july_c: 17

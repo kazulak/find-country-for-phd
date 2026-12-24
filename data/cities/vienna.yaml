@@ -1,0 +1,43 @@
+id: vienna
+name: Vienna
+country: austria
+location:
+  lat: 48.21
+  lon: 16.37
+wikidata: Q1741
+eurostat_code: AT001C
+universities:
+  - name: University of Vienna
+    url: https://www.univie.ac.at/en/
+  - name: TU Wien
+    url: https://www.tuwien.at/en/
+  - name: Medical University of Vienna
+    url: https://www.meduniwien.ac.at/web/en/
+rent:
+  kind: listings
+  low: 599
+  high: 599
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 599
+  high_eur: 599
+  eur_per_month: 599
+population:
+  value: 2028289
+  year: 2025
+  source: Wikidata
+students: null
+survey:
+  satisfied: 88
+  housing: 22
+  safe_at_night: 77
+  newcomers: 66
+climate:
+  january_c: 1
+  july_c: 22

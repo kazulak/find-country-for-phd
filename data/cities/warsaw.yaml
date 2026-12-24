@@ -1,0 +1,47 @@
+id: warsaw
+name: Warsaw
+country: poland
+location:
+  lat: 52.23
+  lon: 21.01
+wikidata: Q270
+eurostat_code: PL001C
+universities:
+  - name: University of Warsaw
+    url: https://en.uw.edu.pl/
+  - name: Warsaw University of Technology
+    url: https://eng.pw.edu.pl/
+  - name: Medical University of Warsaw
+    url: https://www.wum.edu.pl/en
+rent:
+  kind: contracts
+  low: 1600
+  high: 1600
+  currency: PLN
+  bills: included
+  description: Median room with charges, from signed contracts, October 2026
+  note: Published as almost PLN 1,600
+  source:
+    title: Mzuri rent report, October 2026, via Infor
+    url: https://www.infor.pl/twoje-pieniadze/koszty-utrzymania/7705915,jaki-czynsz-za-wynajem-mieszkania-lub-pokoju-trzeba-zaplacic-w-najwiekszych-miastach-polski-pod-koniec-2026-roku.html
+    accessed: '2026-12-24'
+  low_eur: 380
+  high_eur: 380
+  eur_per_month: 380
+population:
+  value: 1862402
+  year: 2024
+  source: Wikidata
+students:
+  value: 185553
+  per_100_residents: 10
+  year: 2018
+  area: city
+survey:
+  satisfied: 90
+  housing: 19
+  safe_at_night: 77
+  newcomers: 69
+climate:
+  january_c: 0
+  july_c: 20

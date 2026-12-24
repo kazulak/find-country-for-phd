@@ -3,15 +3,17 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../lib/country-model.js';
+import { toFlatCity } from '../lib/city-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const countriesDir = path.join(__dirname, '../data/countries');
+const citiesDir = path.join(__dirname, '../data/cities');
 const publicDataDir = path.join(__dirname, '../public/data');
 const metaPath = path.join(__dirname, '../data/meta.yaml');
 
-// Compiles data/countries/*.yaml into public/data/countries.json. Astro imports
-// that file at build time and also copies it into dist/, so the dataset is
-// published as a plain JSON file next to the site.
+// Compiles data/countries/*.yaml and data/cities/*.yaml into public/data/*.json. Astro
+// imports those files at build time and also copies them into dist/, so the dataset is
+// published as plain JSON next to the site.
 function runBuild() {
   if (!fs.existsSync(countriesDir)) {
     console.error(`Countries directory not found at: ${countriesDir}`);
@@ -32,6 +34,19 @@ function runBuild() {
   const outPath = path.join(publicDataDir, 'countries.json');
   fs.writeFileSync(outPath, JSON.stringify(countries, null, 2) + '\n', 'utf8');
   console.log(`Compiled ${countries.length} countries to ${path.relative(process.cwd(), outPath)}`);
+
+  const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
+  const cities = fs.readdirSync(citiesDir).filter((f) => f.endsWith('.yaml')).map((file) => {
+    try {
+      const data = yaml.load(fs.readFileSync(path.join(citiesDir, file), 'utf8'));
+      return toFlatCity(data, byId[data.country]);
+    } catch (e) {
+      console.error(`Error loading ${file}:`, e.message);
+      process.exit(1);
+    }
+  });
+  fs.writeFileSync(path.join(publicDataDir, 'cities.json'), JSON.stringify(cities, null, 2) + '\n', 'utf8');
+  console.log(`Compiled ${cities.length} cities to public/data/cities.json`);
 
   // Provenance of the automated figures (written by `npm run data:refresh`).
   const meta = fs.existsSync(metaPath) ? yaml.load(fs.readFileSync(metaPath, 'utf8')) : { refreshed: null, automated_sources: {} };

@@ -1,0 +1,38 @@
+id: nijmegen
+name: Nijmegen
+country: netherlands
+location:
+  lat: 51.847
+  lon: 5.862
+wikidata: Q47887
+eurostat_code: NL033C
+universities:
+  - name: Radboud University
+    url: https://www.ru.nl/en
+rent:
+  kind: listings
+  low: 642
+  high: 642
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 642
+  high_eur: 642
+  eur_per_month: 642
+population:
+  value: 187049
+  year: 2024
+  source: Eurostat
+students:
+  value: 21730
+  per_100_residents: 12
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 19

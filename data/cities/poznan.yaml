@@ -1,0 +1,43 @@
+id: poznan
+name: Poznań
+country: poland
+location:
+  lat: 52.408
+  lon: 16.934
+wikidata: Q268
+eurostat_code: PL005C
+universities:
+  - name: Adam Mickiewicz University
+    url: https://amu.edu.pl/en
+  - name: Poznań University of Technology
+    url: https://www.put.poznan.pl/en
+  - name: Poznań University of Medical Sciences
+    url: https://ump.edu.pl/en
+rent:
+  kind: estimate
+  low: 1000
+  high: 1500
+  currency: PLN
+  bills: unclear
+  description: Per person, in a flat shared by four or five
+  note: The same sheet puts a single room in a private dormitory at PLN 2,800–3,500
+  source:
+    title: 'Adam Mickiewicz University: exchange fact sheet, summer 2027'
+    url: https://kokusai.shimane-u.ac.jp/_files/00444682/AMUSummer2027FactSheet.pdf
+    accessed: '2026-12-24'
+  low_eur: 240
+  high_eur: 350
+  eur_per_month: 300
+population:
+  value: 536151
+  year: 2024
+  source: Eurostat
+students:
+  value: 74714
+  per_100_residents: 14
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 1
+  july_c: 20

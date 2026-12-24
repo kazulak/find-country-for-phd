@@ -1,0 +1,33 @@
+id: delft
+name: Delft
+country: netherlands
+location:
+  lat: 52.012
+  lon: 4.359
+wikidata: Q690
+universities:
+  - name: TU Delft
+    url: https://www.tudelft.nl/en/
+rent:
+  kind: listings
+  low: 485
+  high: 485
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 485
+  high_eur: 485
+  eur_per_month: 485
+population:
+  value: 109435
+  year: 2023
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 5
+  july_c: 18

@@ -1,0 +1,45 @@
+id: zurich
+name: Zurich
+country: switzerland
+location:
+  lat: 47.374
+  lon: 8.541
+wikidata: Q72
+eurostat_code: CH002C
+universities:
+  - name: ETH Zurich
+    url: https://ethz.ch/en.html
+  - name: University of Zurich
+    url: https://www.uzh.ch/en.html
+rent:
+  kind: estimate
+  low: 700
+  high: 1100
+  currency: CHF
+  bills: unclear
+  description: Room in a shared flat
+  note: ETH Zurich puts a room at CHF 700–1,400
+  source:
+    title: 'College Council: student cities in Switzerland 2026'
+    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    accessed: '2026-12-24'
+  low_eur: 750
+  high_eur: 1170
+  eur_per_month: 960
+population:
+  value: 452421
+  year: 2025
+  source: Wikidata
+students:
+  value: 75924
+  per_100_residents: 11
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 97
+  housing: 11
+  safe_at_night: 84
+  newcomers: 76
+climate:
+  january_c: 2
+  july_c: 20

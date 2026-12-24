@@ -1,0 +1,40 @@
+id: oslo
+name: Oslo
+country: norway
+location:
+  lat: 59.91
+  lon: 10.75
+wikidata: Q585
+eurostat_code: NO001C
+universities:
+  - name: University of Oslo
+    url: https://www.uio.no/english/
+  - name: Oslo Metropolitan University
+    url: https://www.oslomet.no/en
+rent:
+  kind: contracts
+  low: 8534
+  high: 8534
+  currency: NOK
+  bills: unclear
+  description: Average agreed rent for a room in a shared flat, Q3 2026
+  source:
+    title: Husleiebarometeret Q3 2026, Menon Economics and Hybel.no
+    url: https://kommunikasjon.ntb.no/files/17849481/19093349/430329/no
+    accessed: '2026-12-24'
+  low_eur: 730
+  high_eur: 730
+  eur_per_month: 730
+population:
+  value: 717710
+  year: 2024
+  source: Wikidata
+students: null
+survey:
+  satisfied: 93
+  housing: 22
+  safe_at_night: 80
+  newcomers: 78
+climate:
+  january_c: -3
+  july_c: 18

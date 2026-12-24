@@ -1,0 +1,41 @@
+id: tartu
+name: Tartu
+country: estonia
+location:
+  lat: 58.38
+  lon: 26.723
+wikidata: Q13972
+eurostat_code: EE002C
+universities:
+  - name: University of Tartu
+    url: https://ut.ee/en
+  - name: Estonian University of Life Sciences
+    url: https://www.emu.ee/en/
+rent:
+  kind: estimate
+  low: 150
+  high: 350
+  currency: EUR
+  bills: unclear
+  description: National range for a dormitory place, not specific to Tartu
+  note: The University of Tartu puts a residence place at about €175 and a flat at €200 or more
+  source:
+    title: 'Study in Estonia: cost of living'
+    url: https://www.studyinestonia.ee/living/living-costs
+    accessed: '2026-12-24'
+  low_eur: 150
+  high_eur: 350
+  eur_per_month: 250
+population:
+  value: 100685
+  year: 2025
+  source: Eurostat
+students:
+  value: 17651
+  per_100_residents: 18
+  year: 2025
+  area: city
+survey: null
+climate:
+  january_c: -3
+  july_c: 18

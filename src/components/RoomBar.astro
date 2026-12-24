@@ -1,0 +1,26 @@
+---
+/**
+ * One city on the shared euro axis: grey = the room, blue = what is left of net pay, orange = what
+ * is missing. Decorative by itself: the same figures are always printed next to it.
+ */
+import type { City } from '../data/cities';
+import { leftAfterRoom } from '../../lib/score-engine.js';
+
+interface Props { city: City; max: number }
+const { city, max } = Astro.props;
+const pct = (n: number) => `${(Math.min(Math.max(n, 0), max) / max) * 100}%`;
+---
+
+<span class="room-bar" aria-hidden="true">
+  <span class="room" style={`width:${pct(city.rent)}`}></span>
+  {[true, false].map((isEu) => {
+    const left = leftAfterRoom(city, isEu);
+    return <span class={`rest ${left < 0 ? 'is-shortfall' : 'is-surplus'} ${isEu ? 'only-eu' : 'only-noneu'}`} style={`width:${pct(Math.abs(left))}`}></span>;
+  })}
+</span>
+
+<style>
+  .room-bar { display: flex; gap: 2px; height: 14px; }
+  .room { background: var(--range); }
+  .rest { background: currentColor; border-radius: 0 4px 4px 0; }
+</style>

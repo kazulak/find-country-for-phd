@@ -1,0 +1,221 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompareBar from '../../components/CompareBar.astro';
+import RoomBar from '../../components/RoomBar.astro';
+import { cities, RENT_KIND, SIZES } from '../../data/cities';
+import { base, cityUrl, euro, flagUrl } from '../../lib/format';
+import { leftAfterRoom } from '../../../lib/score-engine.js';
+
+const max = Math.ceil(Math.max(...cities.map((c) => c.netIncome)) / 1000) * 1000;
+const ticks = Array.from({ length: max / 1000 + 1 }, (_, i) => i * 1000);
+const rows = [...cities].sort((a, b) => leftAfterRoom(b, true) - leftAfterRoom(a, true));
+const countryNames = [...new Set(cities.map((c) => c.countryName))].sort();
+const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
+---
+
+<Layout
+  title={`PhD pay and room prices in ${cities.length} European cities | PhD Europe`}
+  description={`What a room in a shared flat costs in ${cities.length} university cities, from Munich and London to Delft and Poznań, and what is left of a PhD salary after paying for it.`}
+>
+  <div class="page-intro">
+    <h1>City by city</h1>
+    <p>PhD pay is mostly set by the country, but rent is set by the city. This is what is left of your net pay after a room in a shared flat, before food and everything else.</p>
+  </div>
+
+  <div class="filters">
+    <div class="field">
+      <label for="filter-search">Find a city</label>
+      <input id="filter-search" class="input" type="search" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="filter-country">Country</label>
+      <select id="filter-country" class="select">
+        <option value="">All countries</option>
+        {countryNames.map((name) => <option>{name}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-size">City size</label>
+      <select id="filter-size" class="select">
+        <option value="">Any</option>
+        {Object.entries(SIZES).map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort" class="select">
+        <option value="left">Most left after the room</option>
+        <option value="rent">Cheapest room</option>
+        <option value="share">Smallest share of pay on rent</option>
+        <option value="students">Most students per resident</option>
+        <option value="winter">Mildest January</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="legend">
+    <p id="count" role="status">{cities.length} cities</p>
+    <ul class="plain-list">
+      <li><i class="key-room"></i>Room in a shared flat</li>
+      <li><i class="is-surplus"></i>Left of your net pay</li>
+      <li class="only-noneu"><i class="is-shortfall"></i>Missing</li>
+    </ul>
+  </div>
+
+  <table id="city-table" role="table">
+    <caption class="sr-only">Room price and what is left of PhD pay, euros a month</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">City</th>
+        <th role="columnheader" scope="col" class="plot">
+          <span class="sr-only">Chart of the room and what is left</span>
+          <span class="axis" aria-hidden="true">{ticks.map((t) => <span style={`left:${(t / max) * 100}%`}>{euro(t)}</span>)}</span>
+        </th>
+        <th role="columnheader" scope="col" class="r">Room</th>
+        <th role="columnheader" scope="col" class="r">Net pay</th>
+        <th role="columnheader" scope="col" class="r">Left after room</th>
+        <th role="columnheader" scope="col">Compare</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map((c) => (
+        <tr
+          role="row"
+          class="city-row"
+          data-id={c.id}
+          data-name={c.name}
+          data-country={c.countryName}
+          data-size={c.size}
+          data-rent={c.rent}
+          data-share={c.rent / c.netIncome}
+          data-students={c.students?.per100 ?? -1}
+          data-winter={c.climate.winterC}
+          data-left-eu={leftAfterRoom(c, true)}
+          data-left-noneu={leftAfterRoom(c, false)}
+        >
+          <th role="rowheader" scope="row" class="who"><div>
+            <img class="flag" src={flagUrl(c.code)} alt="" width="27" height="18" loading="lazy" />
+            <span><a class="city-link" href={cityUrl(c.id)}>{c.name}</a><span class="sub">{c.countryName}</span></span>
+          </div></th>
+          <td role="cell" class="plot"><RoomBar city={c} max={max} /></td>
+          <td role="cell" class="r num rent" data-label="Room">
+            {euro(c.rent)}
+            <span class="sub">{c.rentHigh > c.rentLow ? `${euro(c.rentLow)}–${c.rentHigh.toLocaleString('en-GB')}` : RENT_KIND[c.rentKind].label.toLowerCase()}</span>
+          </td>
+          <td role="cell" class="r num pay" data-label="Net pay">{euro(c.netIncome)}</td>
+          <td role="cell" class="r num left" data-label="Left">
+            {[true, false].map((isEu) => (
+              <span class={isEu ? 'only-eu' : 'only-noneu'}>
+                <strong>{euro(leftAfterRoom(c, isEu))}</strong>
+                {fees(isEu ? c.fundedFeesEU : c.fundedFeesNonEU) && <span class="sub">{fees(isEu ? c.fundedFeesEU : c.fundedFeesNonEU)}</span>}
+              </span>
+            ))}
+          </td>
+          <td role="cell" class="pick"><label><input type="checkbox" value={c.id} /><span class="sr-only">Compare {c.name}</span></label></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div id="no-results" class="empty" hidden>
+    <p>No city fits all of these filters.</p>
+    <button id="clear-filters" type="button" class="btn">Clear filters</button>
+  </div>
+
+  <p class="footnote small muted">There is no single rent survey for all of Europe, so these come from different places: advertised rents, signed contracts, student housing, or a university's own estimate. A range means a rough guide. Each city page says which it is and links to the source. Treat gaps under about €100 as a tie.</p>
+
+  <CompareBar href={`${base}compare/cities/`} />
+</Layout>
+
+<style>
+  .filters { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 16px; margin-bottom: 24px; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-bottom: 8px; font-size: 0.95rem; color: var(--ink-2); }
+  .legend ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  :where(.legend li) { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 20px; height: 12px; border-radius: 3px; background: currentColor; }
+  .legend .key-room { background: var(--range); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); vertical-align: bottom; }
+  thead th:first-child, tbody th { padding-left: 0; }
+  .r { text-align: right; }
+  .plot { width: 40%; padding: 0 28px; }
+  .axis { position: relative; display: block; height: 1.4em; font-weight: 400; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .sub { display: block; font-size: 0.85rem; font-weight: 400; color: var(--ink-2); }
+  .who { font-weight: 400; }
+  .who div { display: flex; align-items: center; gap: 12px; }
+  .city-link { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration-color: var(--line-strong); }
+  .city-row:hover { background: var(--surface); }
+  .pick { text-align: center; }
+  .pick label { display: inline-grid; place-items: center; width: 40px; height: 40px; cursor: pointer; }
+  .pick input { margin: 0; }
+  .empty { padding: 48px 0; text-align: center; }
+  .empty .btn { margin-top: 12px; }
+  .footnote { margin-top: 16px; max-width: 52rem; }
+
+  @media (max-width: 900px) {
+    .filters { grid-template-columns: 1fr 1fr; gap: 12px; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    .city-row { display: grid; grid-template-columns: 1fr 1fr 1fr 44px; gap: 6px 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .city-row > * { padding: 0; border: 0; text-align: left; }
+    .who { grid-column: 1 / 4; }
+    .pick { grid-column: 4; grid-row: 1; }
+    .plot { grid-column: 1 / -1; width: auto; padding: 4px 0; }
+    td.left { grid-column: 3 / -1; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 0.85rem; color: var(--ink-2); }
+  }
+</style>
+
+<script>
+  import { comparePicker } from '../../lib/compare-picker';
+  import { getPassport, onPassportChange } from '../../lib/passport';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const body = document.querySelector('#city-table tbody')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.city-row')];
+  const search = $<HTMLInputElement>('filter-search');
+  const country = $<HTMLSelectElement>('filter-country');
+  const size = $<HTMLSelectElement>('filter-size');
+  const sort = $<HTMLSelectElement>('sort');
+
+  // "Poznan" should find Poznań
+  const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase();
+  const num = (row: HTMLElement, key: string) => Number(row.dataset[key]);
+  const left = (row: HTMLElement) => num(row, getPassport() === 'eu' ? 'leftEu' : 'leftNoneu');
+  const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
+  const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    left: (a, b) => left(b) - left(a),
+    rent: (a, b) => num(a, 'rent') - num(b, 'rent'),
+    share: (a, b) => num(a, 'share') - num(b, 'share'),
+    students: (a, b) => num(b, 'students') - num(a, 'students'),
+    winter: (a, b) => num(b, 'winter') - num(a, 'winter'),
+    name: byName,
+  };
+
+  function update() {
+    const query = plain(search.value.trim());
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = !(plain(row.dataset.name!).includes(query)
+        && (!country.value || row.dataset.country === country.value)
+        && (!size.value || row.dataset.size === size.value));
+      if (!row.hidden) shown++;
+    }
+    body.append(...rows.sort((a, b) => order[sort.value](a, b) || byName(a, b)));
+    $('count').textContent = shown === rows.length ? `${rows.length} cities` : `${shown} of ${rows.length} cities`;
+    $('no-results').hidden = shown > 0;
+    $('city-table').hidden = shown === 0;
+  }
+  for (const el of [search, country, size, sort]) el.addEventListener('input', update);
+  onPassportChange(update);
+  $('clear-filters').addEventListener('click', () => {
+    search.value = country.value = size.value = '';
+    update();
+    search.focus();
+  });
+  update(); // Browsers restore form fields on Back
+  comparePicker(rows);
+</script>

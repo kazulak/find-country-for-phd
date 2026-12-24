@@ -1,0 +1,41 @@
+id: athens
+name: Athens
+country: greece
+location:
+  lat: 37.98
+  lon: 23.73
+wikidata: Q1524
+eurostat_code: EL001C
+universities:
+  - name: National and Kapodistrian University of Athens
+    url: https://en.uoa.gr/
+  - name: National Technical University of Athens
+    url: https://www.ntua.gr/en/
+rent:
+  kind: listings
+  low: 400
+  high: 400
+  currency: EUR
+  bills: unclear
+  description: Median furnished room on HousingAnywhere, Q2 2026
+  note: A platform for people moving from abroad, so prices can sit above the local market
+  source:
+    title: HousingAnywhere Rent Index by City, Q2 2026
+    url: https://housinganywhere.com/rent-index-by-city-q2-2026
+    accessed: '2026-12-24'
+  low_eur: 400
+  high_eur: 400
+  eur_per_month: 400
+population:
+  value: 643452
+  year: 2021
+  source: Wikidata
+students: null
+survey:
+  satisfied: 65
+  housing: 47
+  safe_at_night: 40
+  newcomers: 53
+climate:
+  january_c: 9
+  july_c: 29

@@ -1,0 +1,39 @@
+id: dresden
+name: Dresden
+country: germany
+location:
+  lat: 51.049
+  lon: 13.738
+wikidata: Q1731
+eurostat_code: DE009C
+universities:
+  - name: TU Dresden
+    url: https://tu-dresden.de/?set_language=en
+rent:
+  kind: listings
+  low: 390
+  high: 390
+  currency: EUR
+  bills: unclear
+  description: Average room in a shared flat, 2026
+  note: The page does not say how it was calculated
+  source:
+    title: 'Profiling Institut: student cities in Germany 2026'
+    url: https://www.profiling-institut.de/ranking/beliebteste-studienstaedte/
+    accessed: '2026-12-24'
+  low_eur: 390
+  high_eur: 390
+  eur_per_month: 390
+population:
+  value: 562764
+  year: 2025
+  source: Wikidata
+students:
+  value: 35925
+  per_100_residents: 6
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 2
+  july_c: 20

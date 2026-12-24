@@ -1,0 +1,45 @@
+id: cluj
+name: Cluj-Napoca
+country: romania
+location:
+  lat: 46.769
+  lon: 23.591
+wikidata: Q100188
+eurostat_code: RO002C
+universities:
+  - name: Babeș-Bolyai University
+    url: https://www.ubbcluj.ro/en/
+  - name: Technical University of Cluj-Napoca
+    url: https://www.utcluj.ro/en/
+rent:
+  kind: estimate
+  low: 250
+  high: 250
+  currency: EUR
+  bills: unclear
+  description: Upper end for a room in a shared flat, nationwide
+  note: Published as under €250 for any city
+  source:
+    title: 'Study in Romania: living costs'
+    url: https://studyinromania.gov.ro/living-cost
+    accessed: '2026-12-24'
+  low_eur: 250
+  high_eur: 250
+  eur_per_month: 250
+population:
+  value: 286598
+  year: 2021
+  source: Wikidata
+students:
+  value: 69200
+  per_100_residents: 21
+  year: 2018
+  area: city
+survey:
+  satisfied: 94
+  housing: 30
+  safe_at_night: 78
+  newcomers: 62
+climate:
+  january_c: -1
+  july_c: 21

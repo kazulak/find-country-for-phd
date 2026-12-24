@@ -1,0 +1,40 @@
+id: kaunas
+name: Kaunas
+country: lithuania
+location:
+  lat: 54.9
+  lon: 23.933
+wikidata: Q4115712
+eurostat_code: LT002C
+universities:
+  - name: Kaunas University of Technology
+    url: https://en.ktu.edu/
+  - name: Vytautas Magnus University
+    url: https://www.vdu.lt/en/
+rent:
+  kind: estimate
+  low: 200
+  high: 310
+  currency: EUR
+  bills: unclear
+  description: Private shared room
+  source:
+    title: 'Kaunas University of Technology: study in Kaunas'
+    url: https://admissions.ktu.edu/news/study-in-kaunas/
+    accessed: '2026-12-24'
+  low_eur: 200
+  high_eur: 310
+  eur_per_month: 260
+population:
+  value: 304114
+  year: 2025
+  source: Eurostat
+students:
+  value: 35819
+  per_100_residents: 12
+  year: 2025
+  area: city
+survey: null
+climate:
+  january_c: -2
+  july_c: 19

@@ -1,0 +1,40 @@
+id: copenhagen
+name: Copenhagen
+country: denmark
+location:
+  lat: 55.68
+  lon: 12.57
+wikidata: Q1748
+eurostat_code: DK001C
+universities:
+  - name: University of Copenhagen
+    url: https://www.ku.dk/english/
+  - name: Technical University of Denmark
+    url: https://www.dtu.dk/english/
+rent:
+  kind: estimate
+  low: 4000
+  high: 6000
+  currency: DKK
+  bills: unclear
+  description: Room for one person in a shared flat
+  source:
+    title: City of Copenhagen rent guide, quoted by SettleBuddy
+    url: https://settlebuddy.io/blog/cost-of-moving-to-denmark
+    accessed: '2026-12-24'
+  low_eur: 540
+  high_eur: 800
+  eur_per_month: 670
+population:
+  value: 667099
+  year: 2025
+  source: Wikidata
+students: null
+survey:
+  satisfied: 95
+  housing: 14
+  safe_at_night: 87
+  newcomers: 70
+climate:
+  january_c: 2
+  july_c: 18

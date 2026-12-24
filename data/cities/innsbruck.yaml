@@ -1,0 +1,36 @@
+id: innsbruck
+name: Innsbruck
+country: austria
+location:
+  lat: 47.268
+  lon: 11.393
+wikidata: Q1735
+eurostat_code: AT005C
+universities:
+  - name: University of Innsbruck
+    url: https://www.uibk.ac.at/en/
+  - name: Medical University of Innsbruck
+    url: https://www.i-med.ac.at/mypoint/index.xml.en
+rent:
+  kind: estimate
+  low: 400
+  high: 580
+  currency: EUR
+  bills: unclear
+  description: Room in a shared flat
+  source:
+    title: 'Study-Abroad.org: student cities in Austria'
+    url: https://www.study-abroad.org/de/blog/beste-studentenstaedte-oesterreich/
+    accessed: '2026-12-24'
+  low_eur: 400
+  high_eur: 580
+  eur_per_month: 490
+population:
+  value: 132499
+  year: 2025
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 1
+  july_c: 20

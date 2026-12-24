@@ -1,0 +1,45 @@
+id: bucharest
+name: Bucharest
+country: romania
+location:
+  lat: 44.43
+  lon: 26.1
+wikidata: Q19660
+eurostat_code: RO001C
+universities:
+  - name: University of Bucharest
+    url: https://unibuc.ro/?lang=en
+  - name: Politehnica Bucharest
+    url: https://upb.ro/en/
+rent:
+  kind: estimate
+  low: 250
+  high: 250
+  currency: EUR
+  bills: unclear
+  description: Upper end for a room in a shared flat, nationwide
+  note: Published as under €250 for any city; the capital is likely at the top of that
+  source:
+    title: 'Study in Romania: living costs'
+    url: https://studyinromania.gov.ro/living-cost
+    accessed: '2026-12-24'
+  low_eur: 250
+  high_eur: 250
+  eur_per_month: 250
+population:
+  value: 1716961
+  year: 2021
+  source: Wikidata
+students:
+  value: 172528
+  per_100_residents: 8
+  year: 2018
+  area: city
+survey:
+  satisfied: 82
+  housing: 38
+  safe_at_night: 57
+  newcomers: 64
+climate:
+  january_c: 0
+  july_c: 25

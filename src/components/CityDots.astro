@@ -1,0 +1,70 @@
+---
+/**
+ * City dots over a map drawing. They are HTML links rather than SVG, so text and tap targets
+ * keep their size however far the map is zoomed: each one is placed from the view in --vx/--vy/--vw/--vh.
+ */
+import { cityUrl, euro } from '../lib/format';
+import type { Placed } from '../lib/map';
+
+interface Props {
+  cities: (Placed & { overview?: { wide: string; phone: string } | null; zoomed: { wide: string; phone: string } })[];
+  /** Show the dots of the whole-Europe view first (home page) or all of them (country page) */
+  start: 'overview' | 'zoomed';
+}
+const { cities, start } = Astro.props;
+---
+
+<ul class="plain-list dots" aria-label="Cities on the map">
+  {cities.map((c) => {
+    const sides = start === 'overview' ? c.overview : c.zoomed;
+    return (
+      <li
+        class="dot"
+        style={`--x:${c.x};--y:${c.y}`}
+        hidden={!sides}
+        data-country={c.countryId}
+        data-wide={sides?.wide}
+        data-phone={sides?.phone}
+        data-overview={c.overview ? `${c.overview.wide} ${c.overview.phone}` : undefined}
+        data-zoomed={`${c.zoomed.wide} ${c.zoomed.phone}`}
+      >
+        <a href={cityUrl(c.id)}><span class="label">{c.name}<span class="price num"> {euro(c.rent)}</span></span></a>
+      </li>
+    );
+  })}
+</ul>
+
+<style is:global>
+  .dots { position: absolute; inset: 0; pointer-events: none; }
+  .dot {
+    position: absolute; width: 0; height: 0;
+    left: calc((var(--x) - var(--vx)) / var(--vw) * 100%);
+    top: calc((var(--y) - var(--vy)) / var(--vh) * 100%);
+  }
+  .dot a { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; color: var(--ink); text-decoration: none; pointer-events: auto; }
+  .dot a::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+  .dot a:hover, .dot a:focus-visible { z-index: 3; }
+  .dot .label {
+    position: absolute; padding: 0 4px; border-radius: 3px; background: var(--bg);
+    font-size: 0.85rem; font-weight: 600; line-height: 20px; white-space: nowrap;
+  }
+  .dot .price { font-weight: 400; }
+  @media (min-width: 701px) {
+    .dot[data-wide='right'] .label { left: 20px; top: 2px; }
+    .dot[data-wide='left'] .label { right: 20px; top: 2px; }
+    .dot[data-wide='top'] .label { left: 50%; bottom: 20px; transform: translateX(-50%); }
+    .dot[data-wide='bottom'] .label { left: 50%; top: 20px; transform: translateX(-50%); }
+    .dot[data-wide='none'] .label { left: 20px; top: 2px; clip-path: inset(50%); }
+    .dot[data-wide='off'] { display: none; }
+  }
+  @media (max-width: 700px) {
+    .dot .label { font-size: 0.8rem; }
+    .dot[data-phone='right'] .label { left: 20px; top: 2px; }
+    .dot[data-phone='left'] .label { right: 20px; top: 2px; }
+    .dot[data-phone='top'] .label { left: 50%; bottom: 20px; transform: translateX(-50%); }
+    .dot[data-phone='bottom'] .label { left: 50%; top: 20px; transform: translateX(-50%); }
+    .dot[data-phone='none'] .label { left: 20px; top: 2px; clip-path: inset(50%); }
+    .dot[data-phone='off'] { display: none; }
+  }
+  .dot a:hover .label, .dot a:focus-visible .label { clip-path: none !important; text-decoration: underline; box-shadow: 0 0 0 1px var(--line-strong); }
+</style>

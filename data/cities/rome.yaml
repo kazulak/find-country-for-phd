@@ -1,0 +1,44 @@
+id: rome
+name: Rome
+country: italy
+location:
+  lat: 41.9
+  lon: 12.5
+wikidata: Q220
+eurostat_code: IT001C
+universities:
+  - name: Sapienza University of Rome
+    url: https://www.uniroma1.it/en
+  - name: University of Rome Tor Vergata
+    url: https://web.uniroma2.it/en
+rent:
+  kind: listings
+  low: 615
+  high: 615
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-24'
+  low_eur: 615
+  high_eur: 615
+  eur_per_month: 615
+population:
+  value: 2743851
+  year: 2026
+  source: Wikidata
+students:
+  value: 213635
+  per_100_residents: 8
+  year: 2021
+  area: city
+survey:
+  satisfied: 71
+  housing: 26
+  safe_at_night: 37
+  newcomers: 50
+climate:
+  january_c: 8
+  july_c: 27

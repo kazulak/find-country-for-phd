@@ -1,0 +1,44 @@
+id: glasgow
+name: Glasgow
+country: united_kingdom
+location:
+  lat: 55.861
+  lon: -4.25
+wikidata: Q4093
+eurostat_code: UK004C
+universities:
+  - name: University of Glasgow
+    url: https://www.gla.ac.uk/
+  - name: University of Strathclyde
+    url: https://www.strath.ac.uk/
+rent:
+  kind: listings
+  low: 692
+  high: 692
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-24'
+  low_eur: 810
+  high_eur: 810
+  eur_per_month: 810
+population:
+  value: 635640
+  year: 2020
+  source: Wikidata
+students:
+  value: 71985
+  per_100_residents: 12
+  year: 2018
+  area: city
+survey:
+  satisfied: 90
+  housing: 39
+  safe_at_night: 68
+  newcomers: 75
+climate:
+  january_c: 4
+  july_c: 15

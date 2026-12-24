@@ -1,0 +1,48 @@
+id: paris
+name: Paris
+country: france
+location:
+  lat: 48.86
+  lon: 2.35
+wikidata: Q90
+eurostat_code: FR001C
+universities:
+  - name: Sorbonne University
+    url: https://www.sorbonne-universite.fr/en
+  - name: PSL University
+    url: https://psl.eu/en
+  - name: Université Paris Cité
+    url: https://u-paris.fr/en/
+  - name: Université Paris-Saclay
+    url: https://www.universite-paris-saclay.fr/en
+rent:
+  kind: listings
+  low: 823
+  high: 823
+  currency: EUR
+  bills: unclear
+  description: Average room in a shared flat on Studapart, first half of 2026
+  source:
+    title: Studapart rent figures, first half of 2026
+    url: https://www.studapart.com/en/node/1683
+    accessed: '2026-12-24'
+  low_eur: 823
+  high_eur: 823
+  eur_per_month: 823
+population:
+  value: 2089752
+  year: 2025
+  source: Wikidata
+students:
+  value: 772728
+  per_100_residents: 7
+  year: 2022
+  area: greater city
+survey:
+  satisfied: 80
+  housing: 12
+  safe_at_night: 65
+  newcomers: 47
+climate:
+  january_c: 5
+  july_c: 21

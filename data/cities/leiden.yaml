@@ -1,0 +1,38 @@
+id: leiden
+name: Leiden
+country: netherlands
+location:
+  lat: 52.16
+  lon: 4.49
+wikidata: Q43631
+eurostat_code: NL029C
+universities:
+  - name: Leiden University
+    url: https://www.universiteitleiden.nl/en
+rent:
+  kind: listings
+  low: 640
+  high: 640
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 640
+  high_eur: 640
+  eur_per_month: 640
+population:
+  value: 124093
+  year: 2021
+  source: Wikidata
+students:
+  value: 22930
+  per_100_residents: 8
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 5
+  july_c: 18

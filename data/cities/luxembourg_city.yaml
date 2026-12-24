@@ -1,0 +1,39 @@
+id: luxembourg_city
+name: Luxembourg City
+country: luxembourg
+location:
+  lat: 49.611
+  lon: 6.13
+wikidata: Q1842
+eurostat_code: LU001C
+universities:
+  - name: University of Luxembourg (Esch-Belval)
+    url: https://www.uni.lu/en/
+rent:
+  kind: estimate
+  low: 800
+  high: 800
+  currency: EUR
+  bills: unclear
+  description: Where room prices start
+  note: A starting price, so expect to pay more
+  source:
+    title: 'EURAXESS Luxembourg: accommodation'
+    url: https://www.euraxess.lu/luxembourg/information-researchers/accommodation
+    accessed: '2026-12-24'
+  low_eur: 800
+  high_eur: 800
+  eur_per_month: 800
+population:
+  value: 137678
+  year: 2026
+  source: Wikidata
+students: null
+survey:
+  satisfied: 93
+  housing: 14
+  safe_at_night: 82
+  newcomers: 79
+climate:
+  january_c: 2
+  july_c: 19

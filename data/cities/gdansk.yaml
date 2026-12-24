@@ -1,0 +1,45 @@
+id: gdansk
+name: Gdańsk
+country: poland
+location:
+  lat: 54.348
+  lon: 18.654
+wikidata: Q1792
+eurostat_code: PL006C
+universities:
+  - name: University of Gdańsk
+    url: https://en.ug.edu.pl/
+  - name: Gdańsk University of Technology
+    url: https://pg.edu.pl/en
+rent:
+  kind: estimate
+  low: 1400
+  high: 2300
+  currency: PLN
+  bills: included
+  description: Room in a shared flat
+  note: An informal guide
+  source:
+    title: 'Move to Poland: renting in 2026'
+    url: https://movetopoland.wiki/how-to-rent-an-apartment-in-poland/
+    accessed: '2026-12-24'
+  low_eur: 330
+  high_eur: 540
+  eur_per_month: 440
+population:
+  value: 487834
+  year: 2024
+  source: Wikidata
+students:
+  value: 47080
+  per_100_residents: 10
+  year: 2018
+  area: city
+survey:
+  satisfied: 95
+  housing: 33
+  safe_at_night: 79
+  newcomers: 83
+climate:
+  january_c: 1
+  july_c: 19

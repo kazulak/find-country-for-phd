@@ -1,0 +1,39 @@
+id: padua
+name: Padua
+country: italy
+location:
+  lat: 45.408
+  lon: 11.873
+wikidata: Q617
+eurostat_code: IT027C
+universities:
+  - name: University of Padua
+    url: https://www.unipd.it/en/
+rent:
+  kind: listings
+  low: 500
+  high: 500
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  note: Published as just under €500
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-24'
+  low_eur: 500
+  high_eur: 500
+  eur_per_month: 500
+population:
+  value: 209006
+  year: 2026
+  source: Wikidata
+students:
+  value: 57681
+  per_100_residents: 28
+  year: 2021
+  area: city
+survey: null
+climate:
+  january_c: 3
+  july_c: 25

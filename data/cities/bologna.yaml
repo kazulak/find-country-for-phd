@@ -1,0 +1,42 @@
+id: bologna
+name: Bologna
+country: italy
+location:
+  lat: 44.494
+  lon: 11.343
+wikidata: Q1891
+eurostat_code: IT009C
+universities:
+  - name: University of Bologna
+    url: https://www.unibo.it/en
+rent:
+  kind: listings
+  low: 585
+  high: 585
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-24'
+  low_eur: 585
+  high_eur: 585
+  eur_per_month: 585
+population:
+  value: 391806
+  year: 2026
+  source: Wikidata
+students:
+  value: 69689
+  per_100_residents: 18
+  year: 2021
+  area: city
+survey:
+  satisfied: 86
+  housing: 22
+  safe_at_night: 52
+  newcomers: 77
+climate:
+  january_c: 4
+  july_c: 26

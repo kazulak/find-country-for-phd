@@ -1,0 +1,38 @@
+id: frankfurt
+name: Frankfurt
+country: germany
+location:
+  lat: 50.111
+  lon: 8.682
+wikidata: Q1794
+eurostat_code: DE005C
+universities:
+  - name: Goethe University Frankfurt
+    url: https://www.goethe-university-frankfurt.de/en
+rent:
+  kind: listings
+  low: 630
+  high: 630
+  currency: EUR
+  bills: included
+  description: Median room in a student flatshare, winter 2026/27
+  source:
+    title: 'WG-Gesucht and Moses Mendelssohn Institut: rooms in student flatshares, winter 2026/27'
+    url: https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten
+    accessed: '2026-12-24'
+  low_eur: 630
+  high_eur: 630
+  eur_per_month: 630
+population:
+  value: 760656
+  year: 2025
+  source: Wikidata
+students:
+  value: 69616
+  per_100_residents: 9
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 3
+  july_c: 21

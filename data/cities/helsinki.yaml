@@ -1,0 +1,44 @@
+id: helsinki
+name: Helsinki
+country: finland
+location:
+  lat: 60.17
+  lon: 24.94
+wikidata: Q1757
+eurostat_code: FI001C
+universities:
+  - name: University of Helsinki
+    url: https://www.helsinki.fi/en
+  - name: Aalto University (Espoo)
+    url: https://www.aalto.fi/en
+rent:
+  kind: estimate
+  low: 450
+  high: 800
+  currency: EUR
+  bills: unclear
+  description: Student housing, usual monthly rent
+  source:
+    title: 'University of Helsinki: cost of living'
+    url: https://www.helsinki.fi/en/admissions-and-education/international-students/student-life-helsinki/cost-living-and-financial-matters
+    accessed: '2026-12-24'
+  low_eur: 450
+  high_eur: 800
+  eur_per_month: 630
+population:
+  value: 694392
+  year: 2025
+  source: Wikidata
+students:
+  value: 62759
+  per_100_residents: 9
+  year: 2024
+  area: city
+survey:
+  satisfied: 90
+  housing: 16
+  safe_at_night: 79
+  newcomers: 78
+climate:
+  january_c: -3
+  july_c: 18

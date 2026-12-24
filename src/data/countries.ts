@@ -24,6 +24,7 @@ export interface AutomatedSource {
 
 export interface DataMeta {
   refreshed: string | null;
+  cities: Record<'population' | 'students' | 'survey' | 'climate', AutomatedSource> & { refreshed: string };
   automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'climate' | 'pay_deductions' | 'exchange_rates', AutomatedSource>>;
 }
 

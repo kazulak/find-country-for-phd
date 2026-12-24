@@ -3,6 +3,7 @@ import { base } from '../lib/format';
 
 const links = [
   { href: base, label: 'Countries', isCurrent: (p: string) => p === base || p.startsWith(`${base}countries/`) },
+  { href: `${base}cities/`, label: 'Cities', isCurrent: (p: string) => p.startsWith(`${base}cities/`) },
   { href: `${base}shortlist/`, label: 'Shortlist', isCurrent: (p: string) => p.startsWith(`${base}shortlist`) },
   { href: `${base}budget/`, label: 'Budget', isCurrent: (p: string) => p.startsWith(`${base}budget`) },
   { href: `${base}compare/`, label: 'Compare', isCurrent: (p: string) => p.startsWith(`${base}compare`) },
@@ -54,7 +55,7 @@ const path = Astro.url.pathname;
   @media (max-width: 820px) {
     nav { order: 3; width: 100%; }
     nav ul { justify-content: space-between; }
-    .nav-link { padding: 8px 4px; }
+    .nav-link { padding: 8px 2px; }
   }
   @media (max-width: 420px) {
     .passport span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

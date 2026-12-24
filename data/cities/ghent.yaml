@@ -1,0 +1,38 @@
+id: ghent
+name: Ghent
+country: belgium
+location:
+  lat: 51.054
+  lon: 3.725
+wikidata: Q1296
+eurostat_code: BE003C
+universities:
+  - name: Ghent University
+    url: https://www.ugent.be/en
+rent:
+  kind: estimate
+  low: 400
+  high: 650
+  currency: EUR
+  bills: unclear
+  description: Shared room or student housing
+  source:
+    title: 'Ghent University, Faculty of Economics: information sheet 2026–27'
+    url: https://www.ugent.be/eb/en/exchange/facultyeconandbusadmin_ghent-university_informationsheet_2026-2027.pdf
+    accessed: '2026-12-24'
+  low_eur: 400
+  high_eur: 650
+  eur_per_month: 530
+population:
+  value: 272657
+  year: 2025
+  source: Wikidata
+students:
+  value: 90414
+  per_100_residents: 33
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 19

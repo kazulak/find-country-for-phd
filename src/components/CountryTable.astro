@@ -2,6 +2,7 @@
 import { countries } from '../data/countries';
 import { base, countryUrl, euro, flagUrl, STATUS_LABEL } from '../lib/format';
 import { leftOver, needsPermit } from '../../lib/score-engine.js';
+import CompareBar from './CompareBar.astro';
 import PayGap from './PayGap.astro';
 
 const top = Math.max(...countries.flatMap((c) => [c.netIncome, c.costOfLivingHigh]));
@@ -13,7 +14,7 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
 ---
 
 <section aria-labelledby="countries-title">
-  <h2 id="countries-title">Pay against living costs</h2>
+  <h2 id="countries-title">All {countries.length} countries</h2>
 
   <div class="filters">
     <div class="field">
@@ -123,13 +124,7 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
   <p class="footnote small muted">First-year pay for a typical funded position, for one person without children; the smaller range shows other years or contracts. Living costs are student-style budgets: a flat of your own usually costs more. Left over uses the middle of the range and takes off the fees a funded candidate pays. Every country page lists its sources.</p>
 </section>
 
-<div id="compare-bar" class="compare-bar" hidden>
-  <div class="container">
-    <p id="compare-text" role="status"></p>
-    <button id="compare-clear" type="button" class="btn">Clear</button>
-    <a id="compare-link" class="btn btn-primary" href={`${base}compare/`}>Compare</a>
-  </div>
-</div>
+<CompareBar href={`${base}compare/`} />
 
 <style>
   .filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 16px; margin: 20px 0 24px; }
@@ -161,12 +156,6 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
   .empty .btn { margin-top: 12px; }
   .footnote { margin-top: 16px; max-width: 52rem; }
 
-  .compare-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--line-strong); }
-  .compare-bar .container { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
-  .compare-bar p { flex: 1; font-weight: 600; }
-
-  :global(html:has(.compare-bar:not([hidden]))) { padding-bottom: 72px; scroll-padding-bottom: 90px; }
-
   @media (max-width: 900px) {
     .filters { grid-template-columns: 1fr 1fr; }
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -187,6 +176,7 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
 </style>
 
 <script>
+  import { comparePicker } from '../lib/compare-picker';
   import { getPassport, onPassportChange } from '../lib/passport';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -233,24 +223,5 @@ const fees = (n: number) => (n > 0 ? `after ${euro(n)}/year fees` : null);
   });
   update(); // Browsers restore form fields on Back
 
-  // Pick up to four countries and open them side by side
-  const MAX = 4;
-  const boxes = rows.map((row) => row.querySelector<HTMLInputElement>('.pick input')!);
-  const link = $<HTMLAnchorElement>('compare-link');
-  const compareUrl = link.href;
-  function updateCompare() {
-    const picked = boxes.filter((b) => b.checked);
-    for (const box of boxes) box.disabled = !box.checked && picked.length >= MAX;
-    $('compare-bar').hidden = picked.length === 0;
-    const names = picked.map((b) => b.closest('tr')!.dataset.name).join(', ');
-    $('compare-text').textContent = picked.length === 1 ? `${names}: pick one more to compare` : names + (picked.length === MAX ? ' (the maximum)' : '');
-    link.hidden = picked.length < 2;
-    link.href = `${compareUrl}?c=${picked.map((b) => b.value).join(',')}`;
-  }
-  for (const box of boxes) box.addEventListener('change', updateCompare);
-  $('compare-clear').addEventListener('click', () => {
-    for (const box of boxes) box.checked = false;
-    updateCompare();
-  });
-  updateCompare();
+  comparePicker(rows);
 </script>

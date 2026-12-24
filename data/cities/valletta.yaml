@@ -1,0 +1,43 @@
+id: valletta
+name: Valletta
+country: malta
+location:
+  lat: 35.9
+  lon: 14.51
+population:
+  area: Greater Valletta
+  value: 466066
+  year: 2024
+  source: Eurostat
+wikidata: Q23800
+eurostat_code: MT001C
+universities:
+  - name: University of Malta (Msida)
+    url: https://www.um.edu.mt/
+rent:
+  kind: estimate
+  low: 550
+  high: 700
+  currency: EUR
+  bills: unclear
+  description: Shared accommodation
+  source:
+    title: 'University of Malta: living costs'
+    url: https://www.um.edu.mt/international/students/livingcosts/
+    accessed: '2026-12-24'
+  low_eur: 550
+  high_eur: 700
+  eur_per_month: 630
+students:
+  value: 21743
+  per_100_residents: 5
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 81
+  housing: 41
+  safe_at_night: 75
+  newcomers: 70
+climate:
+  january_c: 14
+  july_c: 27

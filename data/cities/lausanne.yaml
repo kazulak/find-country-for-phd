@@ -1,0 +1,41 @@
+id: lausanne
+name: Lausanne
+country: switzerland
+location:
+  lat: 46.533
+  lon: 6.633
+wikidata: Q807
+eurostat_code: CH005C
+universities:
+  - name: EPFL
+    url: https://www.epfl.ch/en/
+  - name: University of Lausanne
+    url: https://www.unil.ch/unil/en/home.html
+rent:
+  kind: estimate
+  low: 900
+  high: 900
+  currency: CHF
+  bills: unclear
+  description: Housing in EPFL’s student budget
+  note: One planning figure for all kinds of student housing
+  source:
+    title: 'EPFL: student budget'
+    url: https://www.epfl.ch/education/studies/en/financing-study/
+    accessed: '2026-12-24'
+  low_eur: 960
+  high_eur: 960
+  eur_per_month: 960
+population:
+  value: 145596
+  year: 2025
+  source: Wikidata
+students:
+  value: 40959
+  per_100_residents: 15
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 2
+  july_c: 20

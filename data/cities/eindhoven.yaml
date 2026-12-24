@@ -1,0 +1,38 @@
+id: eindhoven
+name: Eindhoven
+country: netherlands
+location:
+  lat: 51.434
+  lon: 5.484
+wikidata: Q9832
+eurostat_code: NL014C
+universities:
+  - name: Eindhoven University of Technology
+    url: https://www.tue.nl/en/
+rent:
+  kind: listings
+  low: 559
+  high: 559
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 559
+  high_eur: 559
+  eur_per_month: 559
+population:
+  value: 243730
+  year: 2023
+  source: Wikidata
+students:
+  value: 19550
+  per_100_residents: 7
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 4
+  july_c: 19

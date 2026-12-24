@@ -1,0 +1,42 @@
+id: ljubljana
+name: Ljubljana
+country: slovenia
+location:
+  lat: 46.06
+  lon: 14.51
+wikidata: Q437
+eurostat_code: SI001C
+universities:
+  - name: University of Ljubljana
+    url: https://www.uni-lj.si/en/
+rent:
+  kind: estimate
+  low: 200
+  high: 500
+  currency: EUR
+  bills: unclear
+  description: Private accommodation; the low end means sharing a bedroom
+  source:
+    title: 'University of Ljubljana: accommodation and living costs'
+    url: https://www.uni-lj.si/en/study/international-students/accommodation-transport-and-cost-of-living
+    accessed: '2026-12-24'
+  low_eur: 200
+  high_eur: 500
+  eur_per_month: 350
+population:
+  value: 297575
+  year: 2024
+  source: Eurostat
+students:
+  value: 46374
+  per_100_residents: 16
+  year: 2024
+  area: city
+survey:
+  satisfied: 90
+  housing: 24
+  safe_at_night: 85
+  newcomers: 48
+climate:
+  january_c: 0
+  july_c: 22

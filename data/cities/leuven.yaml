@@ -1,0 +1,38 @@
+id: leuven
+name: Leuven
+country: belgium
+location:
+  lat: 50.877
+  lon: 4.704
+wikidata: Q118958
+eurostat_code: BE008C
+universities:
+  - name: KU Leuven
+    url: https://www.kuleuven.be/english/
+rent:
+  kind: contracts
+  low: 490
+  high: 575
+  currency: EUR
+  bills: unclear
+  description: Standard student room with a shared bathroom, 2025/26 contracts
+  source:
+    title: KU Leuven student housing service, 2025/26, reported by VRT
+    url: https://www.vrt.be/vrtnws/nl/2026/03/17/kotenmarkt-leuven-koelt-af/
+    accessed: '2026-12-24'
+  low_eur: 490
+  high_eur: 575
+  eur_per_month: 530
+population:
+  value: 104239
+  year: 2025
+  source: Eurostat
+students:
+  value: 58601
+  per_100_residents: 57
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 19

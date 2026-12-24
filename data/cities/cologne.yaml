@@ -1,0 +1,38 @@
+id: cologne
+name: Cologne
+country: germany
+location:
+  lat: 50.942
+  lon: 6.958
+wikidata: Q365
+eurostat_code: DE004C
+universities:
+  - name: University of Cologne
+    url: https://portal.uni-koeln.de/en/
+rent:
+  kind: listings
+  low: 640
+  high: 640
+  currency: EUR
+  bills: included
+  description: Median room in a student flatshare, winter 2026/27
+  source:
+    title: 'WG-Gesucht and Moses Mendelssohn Institut: rooms in student flatshares, winter 2026/27'
+    url: https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten
+    accessed: '2026-12-24'
+  low_eur: 640
+  high_eur: 640
+  eur_per_month: 640
+population:
+  value: 1025523
+  year: 2025
+  source: Wikidata
+students:
+  value: 95627
+  per_100_residents: 9
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 20

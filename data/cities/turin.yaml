@@ -1,0 +1,44 @@
+id: turin
+name: Turin
+country: italy
+location:
+  lat: 45.079
+  lon: 7.676
+wikidata: Q495
+eurostat_code: IT004C
+universities:
+  - name: University of Turin
+    url: https://en.unito.it/
+  - name: Politecnico di Torino
+    url: https://www.polito.it/en
+rent:
+  kind: listings
+  low: 479
+  high: 479
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-24'
+  low_eur: 479
+  high_eur: 479
+  eur_per_month: 479
+population:
+  value: 856087
+  year: 2026
+  source: Wikidata
+students:
+  value: 111347
+  per_100_residents: 13
+  year: 2021
+  area: city
+survey:
+  satisfied: 82
+  housing: 40
+  safe_at_night: 48
+  newcomers: 61
+climate:
+  january_c: 2
+  july_c: 24

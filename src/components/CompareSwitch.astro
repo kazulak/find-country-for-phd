@@ -1,0 +1,22 @@
+---
+import { base } from '../lib/format';
+interface Props { now: 'countries' | 'cities' }
+const { now } = Astro.props;
+const pages = [
+  { id: 'countries', label: 'Countries', href: `${base}compare/` },
+  { id: 'cities', label: 'Cities', href: `${base}compare/cities/` },
+];
+---
+
+<nav aria-label="What to compare">
+  <ul class="plain-list">
+    {pages.map((p) => <li><a href={p.href} aria-current={p.id === now ? 'page' : undefined}>{p.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  ul { display: flex; gap: 6px; margin-bottom: 20px; }
+  a { display: block; padding: 8px 14px; font-weight: 600; font-size: 0.95rem; color: var(--ink-2); text-decoration: none; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  a:hover { background: var(--surface); }
+  a[aria-current] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+</style>

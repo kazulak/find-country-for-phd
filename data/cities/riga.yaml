@@ -1,0 +1,45 @@
+id: riga
+name: Riga
+country: latvia
+location:
+  lat: 56.95
+  lon: 24.11
+wikidata: Q1773
+eurostat_code: LV001C
+universities:
+  - name: University of Latvia
+    url: https://www.lu.lv/en/
+  - name: Riga Technical University
+    url: https://www.rtu.lv/en
+rent:
+  kind: estimate
+  low: 300
+  high: 600
+  currency: EUR
+  bills: included
+  description: Room in a shared flat
+  note: A commercial housing guide
+  source:
+    title: 'Socials Homes: student housing in Riga, 2026'
+    url: https://www.socials.homes/guides/student-housing-riga-top-5
+    accessed: '2026-12-24'
+  low_eur: 300
+  high_eur: 600
+  eur_per_month: 450
+population:
+  value: 588911
+  year: 2026
+  source: Wikidata
+students:
+  value: 66051
+  per_100_residents: 11
+  year: 2025
+  area: city
+survey:
+  satisfied: 80
+  housing: 23
+  safe_at_night: 70
+  newcomers: 54
+climate:
+  january_c: -2
+  july_c: 19

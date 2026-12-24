@@ -1,0 +1,45 @@
+id: krakow
+name: Kraków
+country: poland
+location:
+  lat: 50.061
+  lon: 19.937
+wikidata: Q31487
+eurostat_code: PL003C
+universities:
+  - name: Jagiellonian University
+    url: https://en.uj.edu.pl/en_GB/start
+  - name: AGH University of Krakow
+    url: https://www.agh.edu.pl/en/
+rent:
+  kind: estimate
+  low: 1100
+  high: 2200
+  currency: PLN
+  bills: included
+  description: Room in a shared flat
+  note: An informal guide
+  source:
+    title: 'Move to Poland: renting in 2026'
+    url: https://movetopoland.wiki/how-to-rent-an-apartment-in-poland/
+    accessed: '2026-12-24'
+  low_eur: 260
+  high_eur: 520
+  eur_per_month: 390
+population:
+  value: 809168
+  year: 2024
+  source: Eurostat
+students:
+  value: 96408
+  per_100_residents: 13
+  year: 2018
+  area: city
+survey:
+  satisfied: 87
+  housing: 26
+  safe_at_night: 77
+  newcomers: 74
+climate:
+  january_c: -0.0
+  july_c: 20

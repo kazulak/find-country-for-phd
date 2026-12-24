@@ -1,0 +1,43 @@
+id: stockholm
+name: Stockholm
+country: sweden
+location:
+  lat: 59.33
+  lon: 18.07
+wikidata: Q1754
+eurostat_code: SE001C
+universities:
+  - name: KTH Royal Institute of Technology
+    url: https://www.kth.se/en
+  - name: Stockholm University
+    url: https://www.su.se/english/
+  - name: Karolinska Institutet
+    url: https://ki.se/en
+rent:
+  kind: student_housing
+  low: 7300
+  high: 7300
+  currency: SEK
+  bills: unclear
+  description: Average student home let by the city housing agency, 2026
+  note: Queues run to years, and new student homes cost more
+  source:
+    title: SFS Bostadsrapport 2026 (Swedish National Union of Students)
+    url: https://sfs.se/wp-content/uploads/2026/08/Bostadsrapport-2026.pdf
+    accessed: '2026-12-24'
+  low_eur: 660
+  high_eur: 660
+  eur_per_month: 660
+population:
+  value: 984748
+  year: 2022
+  source: Wikidata
+students: null
+survey:
+  satisfied: 95
+  housing: 11
+  safe_at_night: 81
+  newcomers: 69
+climate:
+  january_c: -1
+  july_c: 18

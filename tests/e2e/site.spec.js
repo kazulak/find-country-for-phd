@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 
 const BASE = '/find-country-for-phd/';
 const countries = JSON.parse(fs.readFileSync('public/data/countries.json', 'utf8'));
+const cities = JSON.parse(fs.readFileSync('public/data/cities.json', 'utf8'));
 const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
 
 // React tools are usable once their island has hydrated.
@@ -11,6 +12,143 @@ async function open(page, path) {
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 }
 const amount = (text) => Number(text.replace(/−/g, '-').replace(/[^\d-]/g, ''));
+
+test.describe('map', () => {
+  const land = (page, name) => page.locator(`.land[aria-label="${name}"]`);
+  const dots = (page) => page.locator('.dot a:visible');
+  const view = (page) => page.locator('.map svg').getAttribute('viewBox');
+
+  test('picking a country zooms in and shows its figures and cities', async ({ page }) => {
+    await page.goto(BASE);
+    const whole = await view(page);
+    await expect(page.locator('.intro')).toBeVisible();
+    await land(page, 'Poland').locator('path').click();
+    await expect(page).toHaveURL(/#poland$/);
+    const panel = page.locator('#poland');
+    await expect(panel).toBeVisible();
+    await expect(page.locator('.intro')).toBeHidden();
+    const polish = cities.filter((c) => c.countryId === 'poland');
+    await expect(dots(page)).toHaveCount(polish.length);
+    for (const c of polish) await expect(panel.getByRole('link', { name: c.name, exact: true })).toHaveAttribute('href', `${BASE}cities/${c.id}/`);
+    await expect.poll(() => view(page)).not.toBe(whole);
+    await expect(panel.getByRole('link', { name: 'More about Poland' })).toHaveAttribute('href', `${BASE}countries/poland/`);
+
+    await panel.getByRole('link', { name: 'All of Europe' }).click();
+    await expect(page.locator('.intro')).toBeVisible();
+    await expect.poll(() => view(page)).toBe(whole);
+  });
+
+  test('a city dot leads to its page, and Back returns to the country', async ({ page }) => {
+    await page.goto(`${BASE}#netherlands`);
+    await expect(page.locator('#netherlands')).toBeVisible();
+    await dots(page).filter({ hasText: 'Delft' }).click();
+    await expect(page.locator('h1')).toHaveText('Delft');
+    await page.goBack();
+    await expect(page.locator('#netherlands')).toBeVisible();
+  });
+
+  test('works from the keyboard and moves focus to the figures', async ({ page }) => {
+    await page.goto(BASE);
+    await land(page, 'Malta').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#malta-title')).toBeFocused();
+    await expect(page.locator('#map-status')).toContainText('Malta');
+  });
+
+  test('the list picks a country too, and the legend follows the chosen figure', async ({ page }) => {
+    await page.goto(BASE);
+    await page.getByLabel('Go to a country on the map').selectOption('luxembourg');
+    await expect(page.locator('#luxembourg')).toBeVisible();
+    const fill = () => land(page, 'Luxembourg').locator('path').evaluate((el) => getComputedStyle(el).fill);
+    const money = await fill();
+    await page.getByRole('radio', { name: 'January weather' }).check();
+    expect(await fill()).not.toBe(money);
+    await expect(page.locator('.key:visible')).toContainText('January weather');
+  });
+
+  test('hovering names the country and its figure for the chosen passport', async ({ page }) => {
+    await page.goto(BASE);
+    const malta = byId.malta;
+    expect(malta.fundedFeesEU).not.toBe(malta.fundedFeesNonEU);
+    await land(page, 'Finland').locator('path').hover(); // no city dot in the middle of it
+    await expect(page.locator('.tip')).toHaveText(/Finland €\d+ left/);
+    const eu = await land(page, 'Malta').getAttribute('data-left-eu');
+    expect(await land(page, 'Malta').getAttribute('data-left-noneu')).not.toBe(eu);
+  });
+
+  test('the most and least left lists follow the passport', async ({ page }) => {
+    await page.goto(BASE);
+    const last = (isEu) => cities.map((c) => ({ name: c.name, left: Math.round(c.netIncome - c.rent - (isEu ? c.fundedFeesEU : c.fundedFeesNonEU) / 12) })).sort((a, b) => a.left - b.left)[0];
+    const shown = () => page.locator('.intro .rows:visible').nth(1).locator('li').first();
+    await expect(shown()).toContainText(last(true).name);
+    await page.getByLabel('Passport').selectOption('noneu');
+    await expect(shown()).toContainText(last(false).name);
+    expect(last(true).name).not.toBe(last(false).name);
+  });
+
+  test('without JavaScript the map still leads to every country', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(BASE);
+    await land(page, 'Spain').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#spain')).toBeVisible();
+    await page.locator('#spain').getByRole('link', { name: 'More about Spain' }).click();
+    await expect(page.locator('h1')).toHaveText('PhD in Spain');
+    await context.close();
+  });
+});
+
+test.describe('cities', () => {
+  const names = (page) => page.locator('.city-row:visible .city-link').allInnerTexts();
+
+  test('the list links to every city page', async ({ page }) => {
+    await page.goto(`${BASE}cities/`);
+    const links = await page.locator('.city-link').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    expect(links.sort()).toEqual(cities.map((c) => `${BASE}cities/${c.id}/`).sort());
+  });
+
+  test('search ignores accents; filters and sorting work', async ({ page }) => {
+    await page.goto(`${BASE}cities/`);
+    await page.getByLabel('Find a city').fill('poznan');
+    expect(await names(page)).toEqual(['Poznań']);
+    await page.getByLabel('Find a city').fill('wroclaw');
+    expect(await names(page)).toEqual(['Wrocław']);
+    await page.getByLabel('Find a city').fill('atlantis');
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await page.getByLabel('Country', { exact: true }).selectOption('Netherlands');
+    await page.getByLabel('Sort by').selectOption('rent');
+    const dutch = cities.filter((c) => c.countryName === 'Netherlands').sort((a, b) => a.rent - b.rent);
+    expect(await names(page)).toEqual(dutch.map((c) => c.name));
+  });
+
+  test('a city page shows the rent, what is left and where the figure is from', async ({ page }) => {
+    for (const id of ['munich', 'poznan', 'delft']) {
+      const c = cities.find((x) => x.id === id);
+      await page.goto(`${BASE}cities/${id}/`);
+      const figures = await page.locator('.figures dd.num:visible').allInnerTexts();
+      expect(figures.slice(0, 3).map(amount)).toEqual([c.rent, c.netIncome, Math.round(c.netIncome - c.rent - c.fundedFeesEU / 12)]);
+      await expect(page.locator('.rent-source a')).toHaveAttribute('href', c.rentSource.url);
+      if (!c.survey) await expect(page.getByText('No data. Eurostat')).toBeVisible();
+    }
+  });
+
+  test('picked cities open side by side', async ({ page }) => {
+    await page.goto(`${BASE}cities/`);
+    for (const id of ['munich', 'delft']) await page.locator(`.city-row[data-id="${id}"] .pick label`).click();
+    await page.locator('#compare-link').click();
+    await expect(page).toHaveURL(/compare\/cities\/\?c=/);
+    await expect(page.locator('.compare thead th a')).toHaveCount(2);
+    await page.getByLabel('Add a city').selectOption('poznan');
+    await expect(page).toHaveURL(/poznan/);
+    await expect(page.locator('.compare thead')).toContainText('Poznań');
+  });
+
+  test('country pages list their cities', async ({ page }) => {
+    await page.goto(`${BASE}countries/poland/`);
+    await expect(page.locator('.city-table tbody a')).toHaveCount(cities.filter((c) => c.countryId === 'poland').length);
+  });
+});
 
 test.describe('home table', () => {
   const rows = (page) => page.locator('.country-row:visible');
@@ -28,7 +166,7 @@ test.describe('home table', () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto(BASE);
-    await page.getByRole('link', { name: 'Austria', exact: true }).click();
+    await page.locator('#country-table').getByRole('link', { name: 'Austria', exact: true }).click();
     await expect(page.locator('h1.country-title')).toHaveText('PhD in Austria');
     await page.locator('.back-link').click();
     await expect(page).toHaveURL(/\/find-country-for-phd\/$/);
@@ -255,7 +393,7 @@ test.describe('navigation', () => {
     page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push(msg.text()); });
     page.on('pageerror', (err) => problems.push(String(err)));
     page.on('request', (r) => { if (!/^(http:\/\/localhost|data:|blob:)/.test(r.url())) problems.push(`external request: ${r.url()}`); });
-    for (const path of ['', 'shortlist/', 'budget/', 'compare/', 'countries/spain/']) {
+    for (const path of ['', 'shortlist/', 'budget/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
     }
     expect(problems).toEqual([]);

@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "City Profile Schema",
+  "type": "object",
+  "required": ["id", "name", "country", "location", "wikidata", "universities", "rent", "population", "students", "survey", "climate"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z_]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "country": { "type": "string", "pattern": "^[a-z_]+$" },
+    "location": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "additionalProperties": false,
+      "properties": {
+        "lat": { "type": "number", "minimum": 34, "maximum": 72 },
+        "lon": { "type": "number", "minimum": -11, "maximum": 35 }
+      }
+    },
+    "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+    "eurostat_code": { "type": "string", "pattern": "^[A-Z]{2}[0-9]{3}C$" },
+    "universities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "additionalProperties": false,
+        "properties": { "name": { "type": "string" }, "url": { "type": "string", "format": "uri", "pattern": "^https?://" } }
+      }
+    },
+    "pay_step": { "type": "string", "description": "Label of the country's pay step that applies here instead of the first one" },
+    "rent": {
+      "type": "object",
+      "description": "Monthly price of a room in a shared flat, as published",
+      "required": ["kind", "low", "high", "currency", "bills", "description", "source", "low_eur", "high_eur", "eur_per_month"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["listings", "contracts", "student_housing", "estimate"] },
+        "low": { "type": "number", "exclusiveMinimum": 0 },
+        "high": { "type": "number", "exclusiveMinimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "bills": { "enum": ["included", "excluded", "unclear"] },
+        "description": { "type": "string", "minLength": 5 },
+        "note": { "type": "string" },
+        "source": {
+          "type": "object",
+          "required": ["title", "url", "accessed"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+            "accessed": { "type": "string", "format": "date" }
+          }
+        },
+        "low_eur": { "type": "number", "exclusiveMinimum": 0 },
+        "high_eur": { "type": "number", "exclusiveMinimum": 0 },
+        "eur_per_month": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "population": {
+      "type": "object",
+      "required": ["value", "year", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "integer", "minimum": 1000 },
+        "year": { "type": "integer", "minimum": 2010 },
+        "source": { "enum": ["Wikidata", "Eurostat"] },
+        "area": { "type": "string", "description": "Set when the figure covers more than the city itself" }
+      }
+    },
+    "students": {
+      "type": ["object", "null"],
+      "required": ["value", "per_100_residents", "year", "area"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "integer" },
+        "per_100_residents": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "year": { "type": "integer" },
+        "area": { "enum": ["city", "greater city"] }
+      }
+    },
+    "survey": {
+      "type": ["object", "null"],
+      "description": "Eurostat survey of residents, % who agree",
+      "required": ["satisfied", "housing", "safe_at_night", "newcomers"],
+      "additionalProperties": false,
+      "properties": {
+        "satisfied": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "housing": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "safe_at_night": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "newcomers": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "climate": {
+      "type": "object",
+      "required": ["january_c", "july_c"],
+      "additionalProperties": false,
+      "properties": { "january_c": { "type": "integer" }, "july_c": { "type": "integer" } }
+    }
+  }
+}

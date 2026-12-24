@@ -1,0 +1,37 @@
+id: gothenburg
+name: Gothenburg
+country: sweden
+location:
+  lat: 57.708
+  lon: 11.967
+wikidata: Q25287
+eurostat_code: SE002C
+universities:
+  - name: University of Gothenburg
+    url: https://www.gu.se/en
+  - name: Chalmers University of Technology
+    url: https://www.chalmers.se/en/
+rent:
+  kind: student_housing
+  low: 4000
+  high: 4000
+  currency: SEK
+  bills: unclear
+  description: Where corridor rooms start, 2026
+  note: A starting price, charged ten months a year
+  source:
+    title: SFS Bostadsrapport 2026 (Swedish National Union of Students)
+    url: https://sfs.se/wp-content/uploads/2026/08/Bostadsrapport-2026.pdf
+    accessed: '2026-12-24'
+  low_eur: 360
+  high_eur: 360
+  eur_per_month: 360
+population:
+  value: 63901
+  year: 2023
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 1
+  july_c: 17

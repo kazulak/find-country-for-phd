@@ -1,5 +1,5 @@
 /**
- * Checks that every source and portal URL in data/countries/*.yaml still responds.
+ * Checks that every source and portal URL in data/countries/ and data/cities/ still responds.
  * Some official sites block scripted requests (HTTP 403); those are reported so
  * you can open them in a browser. Run it as part of the yearly refresh.
  *
@@ -34,8 +34,22 @@ for (const file of fs.readdirSync(countriesDir).filter(f => f.endsWith('.yaml'))
   }
 }
 
+const citiesDir = path.join(__dirname, '../data/cities');
+for (const file of fs.readdirSync(citiesDir).filter(f => f.endsWith('.yaml'))) {
+  const d = yaml.load(fs.readFileSync(path.join(citiesDir, file), 'utf8'));
+  for (const url of [d.rent.source.url, ...d.universities.map(u => u.url)]) {
+    if (!urls.has(url)) urls.set(url, []);
+    urls.get(url).push(d.id);
+  }
+}
+
 console.log(`Checking ${urls.size} unique URLs ...`);
-const results = await Promise.all([...urls.keys()].map(async url => [url, await check(url)]));
+// A few dozen at a time: opening every connection at once makes healthy sites time out
+const queue = [...urls.keys()];
+const results = [];
+await Promise.all(Array.from({ length: 32 }, async () => {
+  while (queue.length) { const url = queue.shift(); results.push([url, await check(url)]); }
+}));
 let broken = 0;
 for (const [url, status] of results.sort((a, b) => String(a[1]).localeCompare(String(b[1])))) {
   if (typeof status === 'number' && status >= 200 && status < 300) continue;

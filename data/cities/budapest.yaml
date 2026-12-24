@@ -1,0 +1,46 @@
+id: budapest
+name: Budapest
+country: hungary
+location:
+  lat: 47.5
+  lon: 19.04
+wikidata: Q1781
+eurostat_code: HU001C
+universities:
+  - name: Eötvös Loránd University
+    url: https://www.elte.hu/en/
+  - name: Budapest University of Technology
+    url: https://www.bme.hu/en
+  - name: Semmelweis University
+    url: https://semmelweis.hu/english/
+rent:
+  kind: listings
+  low: 110000
+  high: 110000
+  currency: HUF
+  bills: unclear
+  description: Median room on ingatlan.com, July 2026
+  source:
+    title: ingatlan.com, July 2026, reported by Pénzcentrum
+    url: https://www.penzcentrum.hu/otthon/20260721/elhulnek-a-leendo-egyetemistak-az-alberletarakon-eselyuk-sincs-olcso-lakast-berelni-1202570
+    accessed: '2026-12-24'
+  low_eur: 280
+  high_eur: 280
+  eur_per_month: 280
+population:
+  value: 1675777
+  year: 2026
+  source: Wikidata
+students:
+  value: 168726
+  per_100_residents: 10
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 83
+  housing: 20
+  safe_at_night: 58
+  newcomers: 49
+climate:
+  january_c: 1
+  july_c: 23

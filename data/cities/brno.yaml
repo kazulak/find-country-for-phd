@@ -1,0 +1,36 @@
+id: brno
+name: Brno
+country: czech_republic
+location:
+  lat: 49.195
+  lon: 16.608
+wikidata: Q14960
+eurostat_code: CZ002C
+universities:
+  - name: Masaryk University
+    url: https://www.muni.cz/en
+  - name: Brno University of Technology
+    url: https://www.vut.cz/en/
+rent:
+  kind: listings
+  low: 9450
+  high: 9450
+  currency: CZK
+  bills: unclear
+  description: Median room in a shared flat on Sreality, Q2 2026
+  source:
+    title: Sreality, Q2 2026, reported by Newstream
+    url: https://www.newstream.cz/reality/koleje-nestaci-studenti-zaplavuji-najemni-trh-brno-dohani-prahu
+    accessed: '2026-12-24'
+  low_eur: 380
+  high_eur: 380
+  eur_per_month: 380
+population:
+  value: 402739
+  year: 2025
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: -0.0
+  july_c: 21

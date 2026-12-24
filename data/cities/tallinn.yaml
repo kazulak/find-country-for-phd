@@ -1,0 +1,45 @@
+id: tallinn
+name: Tallinn
+country: estonia
+location:
+  lat: 59.44
+  lon: 24.75
+wikidata: Q1770
+eurostat_code: EE001C
+universities:
+  - name: Tallinn University of Technology
+    url: https://taltech.ee/en
+  - name: Tallinn University
+    url: https://www.tlu.ee/en
+rent:
+  kind: estimate
+  low: 250
+  high: 350
+  currency: EUR
+  bills: unclear
+  description: What 47% of exchange students paid for housing, autumn 2023
+  note: The answers are three years old; the same page puts a small private flat at €500–750
+  source:
+    title: 'Tallinn University of Technology: cost of living'
+    url: https://taltech.ee/en/cost-of-living-in-tallinn
+    accessed: '2026-12-24'
+  low_eur: 250
+  high_eur: 350
+  eur_per_month: 300
+population:
+  value: 456518
+  year: 2025
+  source: Eurostat
+students:
+  value: 25062
+  per_100_residents: 5
+  year: 2025
+  area: city
+survey:
+  satisfied: 91
+  housing: 28
+  safe_at_night: 78
+  newcomers: 61
+climate:
+  january_c: -3
+  july_c: 18

@@ -1,0 +1,44 @@
+id: amsterdam
+name: Amsterdam
+country: netherlands
+location:
+  lat: 52.37
+  lon: 4.9
+wikidata: Q727
+eurostat_code: NL001C
+universities:
+  - name: University of Amsterdam
+    url: https://www.uva.nl/en
+  - name: Vrije Universiteit Amsterdam
+    url: https://vu.nl/en
+rent:
+  kind: listings
+  low: 990
+  high: 990
+  currency: EUR
+  bills: unclear
+  description: Median room on Kamernet, Q1 2026
+  source:
+    title: Kamernet Rent Report Q1 2026
+    url: https://housinganywhere.com/kamernet-rent-report-q1-2026
+    accessed: '2026-12-24'
+  low_eur: 990
+  high_eur: 990
+  eur_per_month: 990
+population:
+  value: 921468
+  year: 2023
+  source: Wikidata
+students:
+  value: 73450
+  per_100_residents: 7
+  year: 2024
+  area: greater city
+survey:
+  satisfied: 91
+  housing: 16
+  safe_at_night: 77
+  newcomers: 75
+climate:
+  january_c: 4
+  july_c: 18
