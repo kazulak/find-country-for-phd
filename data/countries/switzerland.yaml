@@ -58,6 +58,10 @@ funding_availability:
     - European Research Council and other third-party grants
     - Swiss Government Excellence Scholarships
 happiness_index: 7.02
+english_speakers_percent: null
+english_speakers_note: 'The EU survey does not cover Switzerland. In EF''s online English test, which people choose to take, it ranks 27th of 117 countries'
+phd_from_abroad_percent: 59
+phd_from_abroad_year: 2024
 climate:
   average_temperature_summer_c: 19
   average_temperature_winter_c: 1
@@ -130,3 +134,8 @@ sources:
     title: 'SNSF: Doc.CH'
     url: https://www.snf.ch/en/YyNH009fxuDiGk7U/funding/careers/docch
     accessed: '2026-12-23'
+  - topic: language
+    title: 'EF English Proficiency Index 2026'
+    url: https://www.ef.co.uk/assetscdn/cefcom-epi-site/reports/2026/ef-epi-2026-english.pdf
+    accessed: '2026-12-24'
+    note: 'Test takers choose to take part, so it does not describe the whole population'

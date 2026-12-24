@@ -10,6 +10,10 @@ automated_sources:
     source: World Happiness Report (Cantril ladder, 0-10), via Our World in Data
     year: 2025
     url: https://ourworldindata.org/grapher/happiness-cantril-ladder
+  phd_from_abroad:
+    source: 'Eurostat, educ_uoe_mobs03: mobile students from abroad, % of all doctoral students (ISCED 8)'
+    year: latest per country
+    url: https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_mobs03/default/table
   climate:
     source: 'Open-Meteo historical weather API (ERA5 reanalysis): mean daily temperature in the capital, January and July'
     period: 2016–2025

@@ -39,6 +39,9 @@ funding_availability:
     - HFRI / ELIDEK (Hellenic Foundation for Research and Innovation)
     - IKY (State Scholarships Foundation)
 happiness_index: 5.7
+english_speakers_percent: 52
+phd_from_abroad_percent: 2
+phd_from_abroad_year: 2024
 climate:
   average_temperature_summer_c: 29
   average_temperature_winter_c: 9
@@ -121,3 +124,8 @@ sources:
     url: https://www.alfavita.gr/ekpaideysi/555700_iky-xekatharizei-topio-gia-tis-ypotrofies-ypopsifion-didaktoron-den-meionontai
     accessed: '2026-12-23'
     note: News report.
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

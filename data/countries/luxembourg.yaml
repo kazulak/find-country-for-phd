@@ -40,6 +40,9 @@ funding_availability:
     - University of Luxembourg contracts
     - FNR AFdoc (PhDs abroad or with companies, with a link to Luxembourg)
 happiness_index: 7.06
+english_speakers_percent: 71
+phd_from_abroad_percent: 89
+phd_from_abroad_year: 2025
 climate:
   average_temperature_summer_c: 19
   average_temperature_winter_c: 2
@@ -110,3 +113,8 @@ sources:
     title: 'FNR: AFdoc'
     url: https://www.fnr.lu/funding-instruments/afdoc/
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

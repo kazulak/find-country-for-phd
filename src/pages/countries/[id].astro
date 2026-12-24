@@ -24,7 +24,7 @@ const description = `Rough numbers for doing a PhD in ${withThe(country.name)}: 
 const auto = meta.automated_sources;
 const TOPIC_LABELS: Record<string, string> = {
   pay: 'Pay', deductions: 'Tax & contributions', visa: 'Visa', tuition: 'Tuition',
-  phd_system: 'Programme length', living_costs: 'Living costs', funding: 'Funding',
+  phd_system: 'Programme length', living_costs: 'Living costs', funding: 'Funding', language: 'English',
 };
 const deductionsText = country.deductionsPercent === 0
   ? null
@@ -200,6 +200,8 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
           <div><dt>Living costs</dt><dd>{costBasis}. These are student-style budgets for one person; a flat of your own usually costs more.</dd></div>
           <div><dt>Prices</dt><dd>{country.priceIndex}, where the EU average is 100</dd></div>
           <div><dt>Life satisfaction</dt><dd>{country.happinessIndex === null ? 'No data' : `${country.happinessIndex} out of 10`}</dd></div>
+          <div><dt>English</dt><dd>{country.englishPercent === null ? 'No comparable figure' : `${country.englishPercent}% of people say they can hold a conversation in it`}.{country.englishNote && <span class="hint">{country.englishNote}.</span>}</dd></div>
+          <div><dt>PhD students from abroad</dt><dd>{country.phdFromAbroad ? `${country.phdFromAbroad.percent}% (${country.phdFromAbroad.year})` : 'No data'}<span class="hint">A hint of how international the labs are. It does not tell you which language yours works in, so ask.</span></dd></div>
           <div><dt>Weather in {country.capital}</dt><dd>{`${country.climate.winterC}°C in January, ${country.climate.summerC}°C in July`.replace(/-/g, '−')}</dd></div>
         </dl>
       </section>
@@ -238,7 +240,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
         <h2>How these numbers work</h2>
         <p>Pay comes from the pay table, funder rules or advert under Sources, converted at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate.</p>
         <p>{country.deductionsManual ? 'Net pay was worked out for this salary, for a single person without children.' : country.isTaxable ? (usesOecd ? `Net pay uses the OECD Taxing Wages rate (${auto.pay_deductions?.year ?? 'latest year'}) for a single person at 67% of the average wage.` : 'Net pay uses the rate under Tax & contributions.') : 'Only documented contributions are taken off this stipend.'} Your payslip will differ.</p>
-        <p>Prices: Eurostat, {auto.price_level_index?.year ?? 'latest year'}. Life satisfaction: World Happiness Report, {auto.life_satisfaction?.year ?? 'latest year'}. Weather: ERA5, {auto.climate?.period ?? 'last 10 years'}.</p>
+        <p>Prices: Eurostat, {auto.price_level_index?.year ?? 'latest year'}. Life satisfaction: World Happiness Report, {auto.life_satisfaction?.year ?? 'latest year'}. English: EU survey, 2023, unless it says otherwise. Students from abroad: Eurostat. Weather: ERA5, {auto.climate?.period ?? 'last 10 years'}.</p>
         <p><a href="https://github.com/kazulak/find-country-for-phd/issues">Report a wrong number</a></p>
       </section>
     </aside>
@@ -290,6 +292,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
 
   .facts > div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .facts dt { color: var(--ink-2); }
+  .facts dd .hint { display: block; }
 
   aside h3 { margin: 20px 0 8px; }
   .links a { font-weight: 600; }

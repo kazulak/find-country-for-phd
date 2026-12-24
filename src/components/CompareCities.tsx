@@ -1,11 +1,14 @@
 import React from 'react';
 import { BILLS, cities, degrees, hours, people, RENT_KIND, SURVEY, type City } from '../data/cities';
+import { countries } from '../data/countries';
 import { cityUrl, euro } from '../lib/format';
 import { kmFrom, kmText, useHome } from '../lib/home';
 import { leftAfterRoom } from '../../lib/score-engine.js';
 import SideBySide, { type Group } from './SideBySide';
 
 const share = (c: City) => Math.round((c.rent / c.netIncome) * 100);
+
+const english = Object.fromEntries(countries.map((c) => [c.id, c.englishPercent]));
 
 const GROUPS: Group<City>[] = [
   {
@@ -24,6 +27,7 @@ const GROUPS: Group<City>[] = [
       { label: 'Country', show: (c) => c.countryName },
       { label: 'People', show: (c) => people(c.population) },
       { label: 'Students per 100 residents', show: (c) => c.students?.per100 ?? 'No data' },
+      { label: 'Can hold a conversation in English, whole country', show: (c) => (english[c.countryId] === null ? 'No data' : `${english[c.countryId]}%`), value: (c) => english[c.countryId], best: 'high' },
       { label: 'Universities', show: (c) => c.universities.map((u) => u.name).join(', ') },
     ],
   },

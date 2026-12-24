@@ -8,7 +8,7 @@ export interface Portal {
 }
 
 export interface Source {
-  topic: 'pay' | 'deductions' | 'visa' | 'tuition' | 'phd_system' | 'living_costs' | 'funding';
+  topic: 'pay' | 'deductions' | 'visa' | 'tuition' | 'phd_system' | 'living_costs' | 'funding' | 'language';
   title: string;
   url: string;
   accessed: string; // YYYY-MM-DD
@@ -26,7 +26,7 @@ export interface AutomatedSource {
 export interface DataMeta {
   refreshed: string | null;
   cities: Record<'population' | 'students' | 'survey' | 'climate', AutomatedSource> & { refreshed: string };
-  automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'climate' | 'pay_deductions' | 'exchange_rates', AutomatedSource>>;
+  automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'phd_from_abroad' | 'climate' | 'pay_deductions' | 'exchange_rates', AutomatedSource>>;
 }
 
 export interface PayStep {
@@ -73,6 +73,9 @@ export interface Country {
   postStudyVisaMonths: number;
   euFreeMovement: boolean; // false for the UK since Brexit
   happinessIndex: number | null; // 0 to 10 life-satisfaction score
+  englishPercent: number | null; // people who can hold a conversation in English, by their own account
+  englishNote: string | null; // where the figure is not from the EU survey, or is missing
+  phdFromAbroad: { percent: number; year: number } | null; // PhD students who came from another country
   climate: { summerC: number; winterC: number };
   portals: Portal[];
   sources: Source[];

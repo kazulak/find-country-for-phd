@@ -50,6 +50,9 @@ funding_availability:
     - Universities' own funds
     - Companies and public bodies (industrial and apprenticeship doctorates)
 happiness_index: 6.57
+english_speakers_percent: 34
+phd_from_abroad_percent: 15
+phd_from_abroad_year: 2024
 climate:
   average_temperature_summer_c: 27
   average_temperature_winter_c: 8
@@ -132,3 +135,8 @@ sources:
     title: 'Politecnico di Milano: public-sector apprenticeship doctorate call (InPA), 2026'
     url: https://www.polimi.it/fileadmin/user_upload/dottorato/bandi/bandi_aggiuntivi/ciclo42/3_dic26/INPA/Bando_dottorati_INPA_N1_datacenter__scheda_prot.pdf
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

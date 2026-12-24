@@ -40,6 +40,17 @@ describe('country model', () => {
     assert.equal(withoutScore.happinessIndex, null);
   });
 
+  test('English figures are sourced, and gaps are explained instead of guessed', () => {
+    for (const d of Object.values(raw)) {
+      assert.ok(d.sources.some((s) => s.topic === 'language'), d.id);
+      if (d.english_speakers_percent === null) assert.ok(d.english_speakers_note, d.id);
+      assert.equal(d.phd_from_abroad_percent === null, d.phd_from_abroad_year === null, d.id);
+    }
+    assert.equal(flat.netherlands.englishPercent, 95);
+    assert.equal(flat.norway.englishPercent, null);
+    assert.ok(flat.netherlands.pros.some((p) => p.includes('95%')) && flat.poland.cons.some((c) => c.includes('31%')));
+  });
+
   test('every profile cites sources for every researched topic', () => {
     for (const d of Object.values(raw)) {
       const topics = new Set(d.sources.map((s) => s.topic));

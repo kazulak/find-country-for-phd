@@ -52,6 +52,9 @@ funding_availability:
     - FWF (Austrian Science Fund), including doc.funds doctoral programmes
     - University assistant (prae doc) contracts
 happiness_index: 6.85
+english_speakers_percent: 59
+phd_from_abroad_percent: 44
+phd_from_abroad_year: 2025
 climate:
   average_temperature_summer_c: 22
   average_temperature_winter_c: 1
@@ -123,3 +126,8 @@ sources:
     title: 'FWF: personnel costs 2026'
     url: https://www.fwf.ac.at/en/funding/steps-to-your-fwf-project/further-information/personnel-costs
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'
