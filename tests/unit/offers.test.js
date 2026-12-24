@@ -1,5 +1,9 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'fs';
+import * as yaml from 'js-yaml';
+import { toFlatCountry } from '../../lib/country-model.js';
+import { toFieldPay } from '../../lib/field-pay.js';
 import { offerResult, typicalPay } from '../../lib/offers.js';
 
 const country = {
@@ -36,5 +40,26 @@ describe('offers', () => {
 
   test('a city with its own pay step uses it', () => {
     assert.equal(at({}, { city: { ...city, payStep: 'Capital', netIncome: 3300 } }).net, 3300);
+  });
+});
+
+describe('pay by field', () => {
+  const read = (file) => yaml.load(fs.readFileSync(new URL(`../../data/${file}`, import.meta.url), 'utf8'));
+  const pay = toFieldPay(read('fields.yaml'), { germany: toFlatCountry(read('countries/germany.yaml')) });
+  const field = (id) => pay.germany.fields.find((f) => f.id === id);
+
+  test('shares match the published table', () => {
+    // Bundestag paper 20/9939, percentages as printed
+    const printed = { humanities: [2.7, 5.6, 86.2], social: [4.2, 36.7, 50.0], biology: [1.4, 4.4, 93.0], medicine: [4.2, 2.6, 89.7], agriculture: [2.3, 4.1, 91.3], chemistry: [3.4, 14.2, 79.5], physics: [2.2, 78.5, 13.9], mathematics: [5.1, 93.0, 0.5], earth: [10.1, 66.1, 20.1], mechanical: [90.2, 4.1, 0.6], process: [76.4, 8.0, 10.1], materials: [69.9, 13.5, 10.8], computing: [84.7, 5.2, 2.0], construction: [71.2, 13.9, 2.7] };
+    assert.equal(pay.germany.fields.length, Object.keys(printed).length);
+    for (const [id, [full, p75, p65]] of Object.entries(printed)) {
+      const { share } = field(id);
+      for (const [mine, theirs] of [[share.full, full], [share.p75, p75], [share.p65, p65]]) assert.ok(Math.abs(mine - theirs) <= 0.6, `${id}: ${mine} vs ${theirs}`);
+    }
+  });
+
+  test('the most common contract sets the pay', () => {
+    assert.deepEqual(['biology', 'physics', 'computing'].map((id) => field(id).usual), ['p65', 'p75', 'full']);
+    assert.ok(field('computing').netMonthly > field('physics').netMonthly && field('physics').netMonthly > field('biology').netMonthly);
   });
 });

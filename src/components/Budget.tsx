@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { countries, type Country } from '../data/countries';
 import { cities, citiesIn, type City } from '../data/cities';
-import { cityUrl, countryUrl, euro, withThe } from '../lib/format';
+import { fieldPay } from '../data/fields';
+import { base, cityUrl, countryUrl, euro, withThe } from '../lib/format';
 import { usePassport, type Passport } from '../lib/passport';
 import Amount from './Amount';
 import './Budget.css';
@@ -15,6 +16,7 @@ export default function Budget() {
   const [country, setCountry] = useState<Country>(byName.find((c) => c.id === 'germany') ?? byName[0]);
   const [step, setStep] = useState(0);
   const [pay, setPay] = useState(country.netIncome);
+  const [field, setField] = useState(''); // only where pay depends on it
   const [city, setCity] = useState<City | null>(null); // null = living costs for the country as a whole
   const [room, setRoom] = useState(0);
   const [other, setOther] = useState(0); // food, transport and the rest, when a city is picked
@@ -28,10 +30,19 @@ export default function Budget() {
     setCountry(next);
     setCity(town);
     setRoom(town?.rent ?? 0);
+    setField('');
     setStep(level);
     setPay(next.payScale[level].netMonthly);
     setLiving(next.costOfLiving);
     setFees(null);
+  }
+
+  function pickField(id: string) {
+    const found = fieldPay.germany.fields.find((f) => f.id === id);
+    const germany = countries.find((c) => c.id === 'germany')!;
+    setField(found?.id ?? '');
+    setStep(found?.step ?? 0);
+    setPay(germany.payScale[found?.step ?? 0].netMonthly);
   }
 
   useEffect(() => {
@@ -39,6 +50,7 @@ export default function Budget() {
     const town = cities.find((c) => c.id === query.get('city')) ?? null;
     const wanted = countries.find((c) => c.id === (town?.countryId ?? query.get('c')));
     if (wanted) pick(wanted, town);
+    if (wanted?.id === 'germany' && query.get('field')) pickField(query.get('field')!);
   }, []);
   useEffect(() => { setFees(null); }, [passport]);
 
@@ -103,6 +115,16 @@ export default function Budget() {
 
         <fieldset>
           <legend>Coming in</legend>
+          {country.id === 'germany' && (
+            <div className="field">
+              <label htmlFor="budget-field">Your field</label>
+              <select id="budget-field" className="select" value={field} aria-describedby="budget-field-hint" onChange={(e) => pickField(e.target.value)}>
+                <option value="">Not chosen</option>
+                {fieldPay.germany.fields.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+              </select>
+              <p id="budget-field-hint" className="hint">Sets the most common contract size in DFG projects. <a href={`${base}fields/`}>Pay by field</a></p>
+            </div>
+          )}
           {country.payScale.length > 1 && (
             <div className="field">
               <label htmlFor="budget-step">Pay level</label>

@@ -1,0 +1,54 @@
+# Where PhD pay depends on the field. Shown on /fields/, and in the budget for Germany.
+# Only places with a published split belong here; see docs/DATA_SOURCES.md.
+germany:
+  year: 2022
+  source:
+    title: 'Bundestag paper 20/9939: PhD positions in DFG projects by contract size and field, 2022'
+    url: https://dserver.bundestag.de/btd/20/099/2009939.pdf
+    accessed: '2026-12-24'
+  guideline:
+    title: 'DFG form 55.02 (10/24): usual workloads by field'
+    url: https://www.dfg.de/resource/blob/168400/a33071830c8d5750792b239c3e9787d4/55-02-de-data.pdf
+    accessed: '2026-12-24'
+  # positions: all; full, p75, p65 (65-67%), p50 (up to 50%): number of positions; guideline: DFG's usual %
+  fields:
+    - { id: humanities, name: Humanities, positions: 1940, full: 53, p75: 108, p65: 1673, p50: 101, guideline: 'usually 65%, theology 75%' }
+    - { id: social, name: 'Social and behavioural sciences, economics, law', positions: 1948, full: 81, p75: 714, p65: 974, p50: 168, guideline: 'up to 75%, education and psychology 65%' }
+    - { id: biology, name: Biology, positions: 3048, full: 42, p75: 135, p65: 2834, p50: 33, guideline: usually 65% }
+    - { id: medicine, name: Medicine, positions: 5559, full: 231, p75: 142, p65: 4989, p50: 165, guideline: usually 65% }
+    - { id: agriculture, name: 'Agriculture, forestry, veterinary medicine', positions: 482, full: 11, p75: 20, p65: 440, p50: 8, guideline: usually 65% }
+    - { id: chemistry, name: Chemistry, positions: 2132, full: 73, p75: 302, p65: 1695, p50: 62, guideline: usually 67% }
+    - { id: physics, name: Physics, positions: 2361, full: 52, p75: 1854, p65: 328, p50: 115, guideline: up to 75% }
+    - { id: mathematics, name: Mathematics, positions: 860, full: 44, p75: 800, p65: 4, p50: 10, guideline: up to 75% }
+    - { id: earth, name: Earth sciences, positions: 1117, full: 113, p75: 738, p65: 225, p50: 36, guideline: up to 75% }
+    - { id: mechanical, name: 'Mechanical and production engineering', positions: 1302, full: 1174, p75: 53, p65: 8, p50: 61, guideline: up to 100% }
+    - { id: process, name: 'Thermal and process engineering', positions: 946, full: 723, p75: 76, p65: 96, p50: 47, guideline: up to 100% }
+    - { id: materials, name: 'Materials science and engineering', positions: 1079, full: 754, p75: 146, p65: 116, p50: 62, guideline: up to 100% }
+    - { id: computing, name: 'Computer science, systems and electrical engineering', positions: 2219, full: 1879, p75: 116, p65: 45, p50: 170, guideline: up to 100% }
+    - { id: construction, name: 'Civil engineering and architecture', positions: 562, full: 400, p75: 78, p65: 15, p50: 64, guideline: up to 100% }
+  # The country pay step that stands for each contract size
+  steps:
+    p50: 50% contract, year 1
+    p65: 65% contract, year 1
+    p75: 75% contract, year 1
+    full: 100% contract, year 1
+eth:
+  source:
+    title: 'ETH Zurich: salary rates for doctoral students from 1 January 2026'
+    url: https://ethz.ch/en/the-eth-zurich/working-teaching-and-research/welcome-center/employment-contract-and-salary/salary.html
+    accessed: '2026-12-24'
+  # CHF a year before tax, full-time, by year of the PhD (third year and later)
+  rates:
+    - { name: Standard, chf: [53500, 54700, 56100] }
+    - { name: Rate 2, chf: [56100, 58300, 60800] }
+    - { name: Rate 3, chf: [61400, 64800, 68100] }
+    - { name: Rate 4, chf: [67100, 71400, 75700] }
+    - { name: Rate 5, chf: [73100, 78300, 83500] }
+  departments:
+    - { name: Computer science, rule: Rate 4 or 5, url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.1600.10en.pdf' }
+    - { name: Physics, rule: 'Rate 2 or 3 in the first year, then 3 or 4 (one rate higher for parents)', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.0900.20en.pdf' }
+    - { name: Materials, rule: 'One rate per professor, rate 2 for most', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.1700.10en.pdf' }
+    - { name: Mechanical and process engineering, rule: 'One rate per professor, at least rate 2 recommended', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.0300.10en.pdf' }
+    - { name: Biosystems, rule: 'One rate per professor, at least rate 2 recommended', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.0600.10en.pdf' }
+    - { name: Biology, rule: 'The same rate for everyone; the rules do not say which', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.1001.10en.pdf' }
+    - { name: Chemistry, rule: 'One rate per institute; the rules do not say which', url: 'https://ethz.ch/content/dam/ethz/main/eth-zurich/organisation/rechtssammlung/344.0400.10en.pdf' }

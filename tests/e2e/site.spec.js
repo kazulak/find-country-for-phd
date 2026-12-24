@@ -455,7 +455,7 @@ test.describe('navigation', () => {
     page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push(msg.text()); });
     page.on('pageerror', (err) => problems.push(String(err)));
     page.on('request', (r) => { if (!/^(http:\/\/localhost|data:|blob:)/.test(r.url())) problems.push(`external request: ${r.url()}`); });
-    for (const path of ['', 'shortlist/', 'budget/', 'budget/offers/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
+    for (const path of ['', 'shortlist/', 'budget/', 'budget/offers/', 'fields/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
     }
     expect(problems).toEqual([]);
@@ -491,4 +491,19 @@ test.describe('distance from home', () => {
     await page.locator('#home-city').fill('');
     await expect(page.locator('.city-row[data-id="warsaw"] .km')).toHaveText('');
   });
+});
+
+test('pay by field leads from the table to a budget', async ({ page }) => {
+  await page.goto(`${BASE}countries/germany/`);
+  await page.getByRole('link', { name: 'see pay by field' }).click();
+  const row = page.locator('.contracts tbody tr', { hasText: 'Computer science' });
+  const full = byId.germany.payScale.findIndex((s) => s.label.startsWith('100% contract, year 1'));
+  expect(amount(await row.locator('strong').innerText())).toBe(byId.germany.payScale[full].netMonthly);
+  await row.getByRole('link', { name: /Budget/ }).click();
+  await expect(page.locator('#budget-field')).toHaveValue('computing');
+  await expect(page.locator('#budget-step')).toHaveValue(String(full));
+  await page.locator('#budget-field').selectOption('biology');
+  await expect(page.locator('#budget-pay')).toHaveValue(String(byId.germany.netIncome));
+  await page.locator('#budget-country').selectOption('spain');
+  await expect(page.locator('#budget-field')).toHaveCount(0);
 });

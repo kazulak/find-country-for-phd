@@ -4,6 +4,7 @@ import CountryMap from '../../components/CountryMap.astro';
 import PayGap from '../../components/PayGap.astro';
 import { countries, meta, type Source } from '../../data/countries';
 import { citiesIn, people, RENT_KIND } from '../../data/cities';
+import { HAS_FIELDS } from '../../data/fields';
 import { base, cityUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../../lib/format';
 import { leftAfterRoom, leftOver } from '../../../lib/score-engine.js';
 
@@ -155,7 +156,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
 
       <section>
         <h2>Pay during the PhD</h2>
-        <p>{payIntro}</p>
+        <p>{payIntro}{HAS_FIELDS.includes(country.id) && <> It also depends on your field: <a href={`${base}fields/`}>see pay by field</a>.</>}</p>
         <div class="scroller" role="region" aria-label="Pay table" tabindex="0">
           <table class="pay-table">
             <thead><tr>

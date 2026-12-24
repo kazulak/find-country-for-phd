@@ -14,6 +14,7 @@ const PAGES = {
   budget: 'budget/',
   'budget for a city': 'budget/?city=poznan',
   offers: 'budget/offers/',
+  fields: 'fields/',
   compare: 'compare/?c=denmark,germany,italy,poland',
   'country page': 'countries/germany/',
   'country page with a shortfall': 'countries/poland/',
