@@ -12,21 +12,29 @@ stipend:
     per: month
     payments_per_year: 13.96
     description: CAO NU PhD scale, year 1 (EUR 3,204 from 1 Jul 2026), plus 8% holiday allowance and 8.3% year-end bonus
+  pay_structure: steps
   steps:
     - label: Year 1 (P0)
       amount: 3204
     - label: Year 2 (P1)
       amount: 3706
       note: Automatic after 12 months
+      deductions_percent: 22.7
     - label: Year 3 (P2)
       amount: 3873
-      note: After a positive annual review
+      note: After a yearly review
+      deductions_percent: 23.9
     - label: Year 4 (P3)
       amount: 4051
       note: Equals salary scale 10, step 2
+      deductions_percent: 25
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: 'Employed candidates normally pay nothing: the faculty waives the fee or charges the funder'
 cost_of_living:
   estimated_monthly_expenses_eur: 1250
   low_eur_per_month: 1000
@@ -45,9 +53,8 @@ visa_and_work_rights:
 funding_availability:
   main_sources:
     - NWO (Dutch Research Council)
-    - Direct university funding (employee positions)
-    - ERC grants
-    - Industrial partnerships
+    - University employee positions
+    - External scholarships or an employer (non-employed candidates)
 happiness_index: 7.22
 climate:
   average_temperature_summer_c: 18
@@ -60,39 +67,62 @@ contact_portals:
 description:
   overview: PhD candidates are salaried employees under the Dutch university collective agreement (CAO NU). From July 2026 the scale starts at EUR 3,204 gross/month in year 1 and rises to about EUR 4,050 by year 4, plus an 8% holiday allowance and an 8.3% year-end bonus, with full pension accrual.
   pros:
-    - Highest standard employee salaries and holiday/end-year bonuses.
-    - Outstanding university support networks and high English proficiency.
+    - One national salary table with a raise every year, plus an 8% holiday allowance and an 8.3% year-end bonus.
+    - The post-PhD orientation year can be requested up to three years after graduating.
   cons:
     - Severe national housing shortage with high rent.
-    - High cost of daily living and services in academic hubs.
 sources:
   - topic: pay
-    title: 'FNV: new CAO Nederlandse Universiteiten 2026-2027 (+3.1% and +EUR 50 from 1 July 2026)'
-    url: https://www.fnv.nl/nieuwsbericht/sectornieuws/fnv-overheid/2026/07/nieuwe-cao-nederlandse-universiteiten-2026-2027
-    accessed: '2026-09-29'
+    title: 'Universiteiten van Nederland: salary scales from 1 July 2026 (column P)'
+    url: https://www.universiteitenvannederland.nl/files/publications/Salarisschalen%20per%201%20juli%202026%20def.pdf
+    accessed: '2026-12-23'
   - topic: pay
-    title: CAO Nederlandse Universiteiten 2025-2026 (salary scales, holiday and year-end bonus)
-    url: https://www.universiteitenvannederland.nl/files/publications/UNL-20879-10-CAO%20Nederlandse%20Universiteiten%20NL%202025-2026_0.pdf
-    accessed: '2026-09-29'
+    title: CAO Nederlandse Universiteiten 2026-2027 (final text)
+    url: https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Belastingdienst: box 1 rates 2026'
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+    accessed: '2026-12-23'
+    note: Net pay for years 2-4 is our calculation from the official 2026 tax bands and credits, before pension premiums. The 30% ruling is not included.
+  - topic: deductions
+    title: 'Belastingdienst: general tax credit 2026'
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Belastingdienst: employment tax credit 2026'
+    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'TU Delft: PhD fees and funding'
+    url: https://www.tudelft.nl/en/education/programmes/phd/phd-admission/fees-and-funding
+    accessed: '2026-12-23'
+    note: TU Delft lists EUR 11,000 per programme for candidates without a waiver.
   - topic: living_costs
     title: 'Study in NL: daily student expenses and cost of living'
     url: https://www.studyinnl.org/finances/daily-student-expenses-and-cost-of-living-in-the-netherlands
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'TU Delft: PhD fees and funding (fees usually waived for employed PhD candidates)'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'I amsterdam: orientation year permits for graduates and researchers'
+    url: https://www.iamsterdam.com/en/live-work-study/living/official-procedures/orientation-year-permits
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'IND: residence permit for orientation year'
+    url: https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: CAO Nederlandse Universiteiten 2026-2027 (final text, December 2026)
+    url: https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'TU Delft: PhD fees and funding'
     url: https://www.tudelft.nl/en/education/programmes/phd/phd-admission/fees-and-funding
-    accessed: '2026-10-03'
-    note: Scholarship (non-employed) candidates at TU Delft pay a one-off EUR 11,000.
-  - topic: pay
-    title: 'CAO Nederlandse Universiteiten 2025-2026, art. 3.9 and table 4.1 (P0-P3 from 1 July 2025: EUR 3,059 / 3,546 / 3,708 / 3,881)'
-    url: https://www.aob.nl/assets/Downloads/CAO-Nederlandse-Universiteiten-2025-2026.pdf
-    accessed: '2026-10-03'
-    note: 2026 values = 2025 values x 1.031 + EUR 50 (CAO 2026-2027, from 1 July 2026).
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'NWO: salary tables for grant applications (PhD personnel costs)'
+    url: https://www.nwo.nl/en/salary-tables
+    accessed: '2026-12-23'

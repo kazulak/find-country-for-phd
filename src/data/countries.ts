@@ -32,6 +32,7 @@ export interface PayStep {
   note: string | null;
   grossMonthly: number; // EUR, annual extras spread over 12 months
   netMonthly: number; // EUR, estimate
+  ownRate: boolean; // net uses a deduction rate worked out for this step
   published: string; // e.g. "EUR 3,204 / month"
 }
 
@@ -48,13 +49,18 @@ export interface Country {
   grossSalary: number; // EUR per month
   netIncome: number; // EUR per month, rough estimate
   isTaxable: boolean;
+  deductionsManual: boolean; // rate worked out for this exact salary instead of the OECD average-wage rate
   deductionsPercent: number; // income tax + employee social contributions, % of gross
   payBasis: string | null; // what the pay figure is, as published
+  payStructure: 'steps' | 'flat_rate' | 'minimum_only' | 'set_per_position';
   payScale: PayStep[]; // pay over the PhD / by contract; first entry = headline
   netIncomeMin: number; // EUR per month, lowest step
   netIncomeMax: number; // EUR per month, highest step
-  tuitionFeesEU: number; // EUR per year
-  tuitionFeesNonEU: number; // EUR per year
+  tuitionFeesEU: number; // EUR per year, list price
+  tuitionFeesNonEU: number; // EUR per year, list price
+  fundedFeesEU: number; // EUR per year, what a funded candidate normally pays
+  fundedFeesNonEU: number; // EUR per year, what a funded candidate normally pays
+  fundedFeesBasis: string; // who pays or waives the fee
   costOfLiving: number; // EUR per month, midpoint of the range
   costOfLivingLow: number; // EUR per month, cheaper university city
   costOfLivingHigh: number; // EUR per month, most expensive university city

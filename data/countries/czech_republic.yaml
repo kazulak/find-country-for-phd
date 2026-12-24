@@ -11,19 +11,24 @@ stipend:
     currency: CZK
     per: month
     description: Guaranteed minimum doctoral study income from 2026/27 (1.2x the minimum wage), paid as stipend and/or salary
+  pay_structure: minimum_only
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Czech-taught programmes are free for all; some programmes in English may set a fee
 cost_of_living:
-  estimated_monthly_expenses_eur: 700
-  low_eur_per_month: 550
+  estimated_monthly_expenses_eur: 680
+  low_eur_per_month: 500
   high_eur_per_month: 850
   index_relative_to_eu_average: 80
   local:
-    low: 550
+    low: 500
     high: 850
     currency: EUR
-    description: 'Low: Charles University first-year estimate (EUR 6,000-7,000/year). High: Masaryk University budget for Brno (EUR 750-850); Prague private rentals cost more'
+    description: 'Low: national study portal (EUR 500-800). High: Masaryk University, Brno. Prague and private flats cost more'
 phd_system:
   typical_duration_years: 4
   is_employee_status: false
@@ -31,8 +36,9 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - GACR (Czech Science Foundation)
-    - University specific grants
+    - Universities, with a doctoral-scholarship contribution from the Ministry of Education, Youth and Sports
+    - Czech Science Foundation (GACR)
+    - University grants (e.g. GAUK at Charles University)
 happiness_index: 6.82
 climate:
   average_temperature_summer_c: 21
@@ -41,33 +47,100 @@ contact_portals:
   - title: Study in Czechia
     url: https://www.studyin.cz
 description:
-  overview: A 2025 reform guarantees new doctoral students a minimum doctoral income of 1.2x the minimum wage (CZK 26,880/month from 2026/27), paid as a tax-free stipend, a salary from a project or university, or a mix. Many students combine both.
+  overview: 'A 2025 reform guarantees full-time doctoral students an income of at least 1.2x the minimum wage: CZK 26,880/month in 2026/27, paid as a tax-free stipend, a salary from a project or university, or a mix. The floor covers a first doctorate within its standard length (3-4 years) and is recalculated every academic year; with the 2027 minimum wage set at CZK 24,900 it should reach CZK 29,880 in 2027/28.'
   pros:
-    - Low tuition fees and very affordable dormitory housing.
-    - Prague is a highly attractive, central European city.
+    - No tuition for Czech-taught programmes, whatever your nationality.
+    - Since 2026 a completed full-time doctorate counts towards the Czech state pension.
   cons:
-    - Base state stipend is too low without university top-ups.
-    - Strict predoctoral milestones before completing studies.
+    - The guaranteed income ends with the standard length of the programme and does not cover part-time students.
+    - On the stipend alone you have no sick pay or unemployment insurance.
 sources:
   - topic: pay
-    title: 'Charles University: doctoral study reform (minimum doctoral income)'
+    title: 'Charles University: news on the doctoral study reform (2026/27)'
     url: https://phd.cuni.cz/PHD-355.html
-    accessed: '2026-09-29'
-    note: Part of the income may be a taxed salary; the untaxed-stipend case is shown.
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Act 111/1998 on Higher Education, § 91a(3) and (4)
+    url: https://www.zakonyprolidi.cz/cs/1998-111
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Masaryk University: doctoral study income'
+    url: https://www.muni.cz/en/admissions/phd-studies/doctoral-study-income
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Ministry of Labour and Social Affairs: minimum wage rises to CZK 24,900 in 2027'
+    url: https://mpsv.gov.cz/minimalni-mzda-v-roce-2027-vzroste-na-24-900-korun
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'VZP (public health insurer): who the state pays for'
+    url: https://www.vzp.cz/platci/informace/stat/za-koho-plati-pojistne-stat
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Pension Insurance Act 155/1995, § 5: doctoral study as an insured period'
+    url: https://www.zakonyprolidi.cz/cs/1995-155
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Seznam Zprávy: how study counts towards the pension (quoting the social security administration)'
+    url: https://www.seznamzpravy.cz/clanek/radce-duchod-studium-jak-to-funguje-co-dolozit-306110
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'UCT Prague: finances for PhD students (health insurance, EU nationals)'
+    url: https://phd.vscht.cz/phd-students/finances?jazyk=en&lang=en
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: Act 111/1998 on Higher Education, § 91a(3)(b)
+    url: https://www.zakonyprolidi.cz/cs/1998-111
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'University of South Bohemia, Faculty of Science: Dean''s measure 127 (gross salary equivalent)'
+    url: https://www.prf.jcu.cz/images/PRF/fakulta/dokumenty/opatreni-dekana/tykajici-se-studentu/d127_doktorsky_studijni_prijem_novela-prosinec-2025_cze.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Study in Czechia: learn Czech and study tuition-free'
+    url: https://studyin.gov.cz/plan-your-studies/learn-czech-study-tuition-free
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Masaryk University, Faculty of Informatics: financing of doctoral studies'
+    url: https://www.fi.muni.cz/admission/doctoral/finance.html.en
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Eurydice Czechia: fees for programmes in a foreign language'
+    url: https://eurydice.eacea.ec.europa.eu/cs/eurypedia/czechia/financovani-terciarniho-vzdelavani
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'Charles University (ÚJOP): how much money for the first year'
-    url: https://ujop.cuni.cz/UJOPEN-465.html
-    accessed: '2026-10-03'
+    title: 'Study in Czechia (national portal): living costs'
+    url: https://studyin.gov.cz/get-ready-for-czechia/living-costs
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Masaryk University: life in Brno'
     url: https://www.fss.muni.cz/en/faculty-of-social-studies/student-life/life-in-brno
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Masaryk University: financing of doctoral studies (no tuition, including the English programme)'
-    url: https://www.fi.muni.cz/admission/doctoral/finance.html.en
-    accessed: '2026-10-03'
-    note: Czech-language doctoral programmes are free for all; some English programmes still charge (e.g. about EUR 500 a year at Charles University IES).
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Study in Czechia (national portal): post-study residence options'
+    url: https://studyin.gov.cz/after-graduation/post-study-residence-options
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EU Immigration Portal: researcher in Czechia'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-czechia_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Act 111/1998 on Higher Education, § 47(2)
+    url: https://www.zakonyprolidi.cz/cs/1998-111
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Masaryk University: doctoral study income'
+    url: https://www.muni.cz/en/admissions/phd-studies/doctoral-study-income
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Eurydice Czechia: funding of tertiary education'
+    url: https://eurydice.eacea.ec.europa.eu/cs/eurypedia/czechia/financovani-terciarniho-vzdelavani
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'GACR: GACR in profile'
+    url: https://gacr.cz/en/gacr-in-profile/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Charles University: news on the doctoral study reform'
+    url: https://phd.cuni.cz/PHD-355.html
+    accessed: '2026-12-23'

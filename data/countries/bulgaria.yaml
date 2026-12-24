@@ -11,19 +11,24 @@ stipend:
     currency: EUR
     per: month
     description: Regular doctoral scholarship of BGN 1,562/month from 1 Oct 2025, converted at the fixed euro rate (Bulgaria adopted the euro on 1 Jan 2026)
+  pay_structure: flat_rate
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 6500
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: State-funded places. Fees are waived by law in the last two years; a first-year fee may apply
 cost_of_living:
-  estimated_monthly_expenses_eur: 600
+  estimated_monthly_expenses_eur: 680
   low_eur_per_month: 400
-  high_eur_per_month: 800
+  high_eur_per_month: 950
   index_relative_to_eu_average: 57
   local:
     low: 400
-    high: 800
+    high: 950
     currency: EUR
-    description: 'Derived from listed prices (no official total): low with a shared or dormitory room, high with an own furnished flat in Sofia (EUR 250-350) plus utilities, food and transport'
+    description: 'Low: an archived 2024 price list for students. High: own one-bedroom flat in Sofia at August 2026 prices (both derived from listed costs)'
 phd_system:
   typical_duration_years: 3
   is_employee_status: false
@@ -31,7 +36,9 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Ministry of Education and Science
+    - State budget (Ministry of Education and Science), via universities and the Bulgarian Academy of Sciences
+    - INSAIT (computer science and AI)
+    - Research projects (project-funded PhDs)
 happiness_index: 5.7
 climate:
   average_temperature_summer_c: 23
@@ -40,35 +47,66 @@ contact_portals:
   - title: Ministry of Education Bulgaria
     url: https://www.mon.bg
 description:
-  overview: State-funded full-time doctoral students receive a monthly scholarship, raised to BGN 1,562 (about EUR 799) from October 2025; Bulgaria adopted the euro in January 2026. Living costs, especially outside Sofia, are among the lowest in the EU.
+  overview: State-funded full-time doctoral students receive a monthly scholarship of about EUR 799 (BGN 1,562 when it was set in October 2025). It is tied to 150% of the minimum wage, so it may have risen since; check the current amount. The state pays their health insurance, but no pension contributions. INSAIT in Sofia is a well-paid exception for computer science and AI (EUR 36,000 gross a year).
   pros:
-    - Very low cost of daily living and services.
-    - Cheap student dormitory options.
+    - The state pays your health insurance on a full-time state-funded place.
+    - Prices are among the lowest in the EU.
   cons:
-    - Lowest base PhD salary in the EU.
-    - Heavy administrative requirements and high language barrier.
+    - The state scholarship is among the lowest in the EU and does not cover a flat of your own in Sofia (EUR 520-680 a month).
 sources:
   - topic: pay
-    title: 'Utro Ruse: government raises doctoral scholarship to BGN 1,562 (news report)'
+    title: 'Utro Ruse/BTA: head of the student councils at the parliamentary education committee (8 July 2026)'
+    url: https://utroruse.com/article/1301172/
+    accessed: '2026-12-23'
+    note: News report. Confirms the amount in July 2026; the decree itself was not found.
+  - topic: pay
+    title: 'Utro Ruse: government raises doctoral scholarship to BGN 1,562'
     url: https://utroruse.com/article/1151254/
-    accessed: '2026-09-29'
-    note: News report of the government decision; check the Council of Ministers decree when refreshing.
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Study in Bulgaria: fees and costs, itemised prices (archived copy, February 2024)'
-    url: https://web.archive.org/web/20240223125007/https://studyinbulgaria.bg/fees-and-costs.html
-    accessed: '2026-10-03'
-    note: Lists item prices, not a monthly total. The live site was unreachable over HTTPS in October 2026.
-  - topic: living_costs
-    title: 'Sofia University: living expenses (rents, utilities)'
-    url: https://erasmus.uni-sofia.bg/site/income/practical-information-2/living-expenses/
-    accessed: '2026-10-03'
-    note: Both ends of the range are derived from the listed rent, transport and other costs, not stated as a total.
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: Health Insurance Act, art. 40(3)(2) - list of people insured by the state budget (Lex.bg)
+    url: https://lex.bg/laws/ldoc/2134412800
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Social Insurance Code, art. 9a(1)(2) - buying pensionable service (Lex.bg)
+    url: https://lex.bg/laws/ldoc/1597824512
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: Higher Education Act, art. 95(7)(6) and (9) (Lex.bg)
+    url: https://lex.bg/laws/ldoc/2133647361
+    accessed: '2026-12-23'
   - topic: tuition
     title: 'Sofia University: tuition fees 2025/2026 for international students (doctoral, in residence)'
     url: https://www.uni-sofia.bg/index.php/eng/admission/international_students/tuition_fees_in_sofia_university_for_the_academic_2025_2026_year
     accessed: '2026-10-03'
     note: EU citizens on state-funded places pay no fee.
+  - topic: living_costs
+    title: 'Sofia University: living expenses (prices as of August 2026)'
+    url: https://erasmus.uni-sofia.bg/site/income/practical-information-2/living-expenses/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Study in Bulgaria: fees and costs, itemised prices (archived copy, February 2024)'
+    url: https://web.archive.org/web/20240223125007/https://studyinbulgaria.bg/fees-and-costs.html
+    accessed: '2026-10-03'
+    note: Lists item prices, not a monthly total. The live site was unreachable over HTTPS in October 2026.
+  - topic: visa
+    title: Foreigners in the Republic of Bulgaria Act (Lex.bg)
+    url: https://lex.bg/laws/ldoc/2134455296
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EU Immigration Portal: researcher in Bulgaria'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-bulgaria_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Act on the Development of the Academic Staff, art. 8(2)-(3) (Lex.bg)
+    url: https://lex.bg/laws/ldoc/2135680028
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Higher Education Act, art. 94 (Lex.bg)
+    url: https://lex.bg/laws/ldoc/2133647361
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'INSAIT (Sofia University): PhD programme FAQ'
+    url: https://insait.ai/phd-program-frequently-asked-questions/
+    accessed: '2026-12-23'

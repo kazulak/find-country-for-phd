@@ -11,9 +11,26 @@ stipend:
     currency: EUR
     per: month
     description: Statutory minimum for a contrat doctoral from 1 Jan 2026
+  pay_structure: minimum_only
+  steps:
+    - label: National minimum, research only
+      amount: 2300
+      note: Same in all three contract years; also the CIFRE minimum
+    - label: Inserm scale, research only
+      amount: 2338.32
+      note: 2026 scale
+    - label: Inserm scale, with extra duties
+      amount: 2687.84
+      note: Teaching, outreach or consulting for up to a sixth of working time
+    - label: Ministry of Culture minimum, with extra duties
+      amount: 2760
 tuition_fees:
-  eu_students_eur_per_year: 397
-  non_eu_students_eur_per_year: 397
+  eu_students_eur_per_year: 398
+  non_eu_students_eur_per_year: 398
+  funded:
+    eu_eur_per_year: 398
+    non_eu_eur_per_year: 398
+    basis: Everyone pays the national fee, funded or not, plus the EUR 105 campus contribution (CVEC)
 cost_of_living:
   estimated_monthly_expenses_eur: 900
   low_eur_per_month: 800
@@ -31,9 +48,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - Ministry of Higher Education and Research (contrat doctoral)
-    - CIFRE (Industrial agreements)
-    - CNRS and other public research institutes
+    - Ministry of Higher Education and Research (contrat doctoral, through doctoral schools)
+    - CIFRE industry PhDs (run by ANRT)
+    - French National Research Agency (ANR) project grants
+    - Public research institutes such as CNRS and Inserm
 happiness_index: 6.59
 climate:
   average_temperature_summer_c: 21
@@ -44,32 +62,79 @@ contact_portals:
   - title: Association Bernard Gregory (ABG)
     url: https://www.abg.asso.fr
 description:
-  overview: Funded PhD candidates are usually employed on a three-year contrat doctoral. The statutory minimum is EUR 2,300 gross/month from January 2026, with health, unemployment and pension cover. CIFRE industry PhDs and some institutes pay more.
+  overview: Funded PhD candidates are usually employed on a three-year contrat doctoral. The statutory minimum is EUR 2,300 gross/month from January 2026, the same in every contract year, with health, unemployment and pension cover. The CIFRE minimum for PhDs in industry is the same. Teaching or other extra duties add to the pay, and some employers pay above the minimum.
   pros:
-    - Standardized employee contract with full worker rights.
-    - Low tuition fees at public universities.
+    - Doctoral fees are EUR 398 a year for every nationality.
   cons:
-    - Complex administration bureaucracy (often in French only).
-    - High rents in Paris and large university cities.
+    - About one in five first-year candidates has no dedicated funding.
+    - A 20 m² studio near Paris costs around EUR 800 a month.
 sources:
   - topic: pay
-    title: 'Légifrance: arrêté du 29 août 2016 fixant la rémunération du doctorant contractuel (consolidated)'
-    url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000033076467/2026-02-14
-    accessed: '2026-09-29'
+    title: 'etudiant.gouv.fr (ministry): pay of the contrat doctoral, 2023 to 2026'
+    url: https://www.etudiant.gouv.fr/fr/financement-doctoral-523
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Assemblée nationale: ministry answer to question 1549 (trajectory to January 2026)'
+    url: https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE1549.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Assemblée nationale: ministry answer to question 1021 (increases apply to all, not only new contracts)'
+    url: https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE1021.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Inserm: contract staff pay scale 2026'
+    url: https://pro.inserm.fr/wp-content/uploads/2020/08/Baremes-CDD-01-06-2026_sur-ressources-propres_10.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Ministry of Culture: doctoral contracts'
+    url: https://www.culture.gouv.fr/switchToLanguage/416448/fre-FR
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Campus France India: how much does it cost to live in France (about EUR 1,000 in Paris, EUR 800 elsewhere)'
-    url: https://www.inde.campusfrance.org/faq/how-much-does-it-cost-to-live-in-france
-    accessed: '2026-10-03'
   - topic: tuition
-    title: 'Campus France: how to enrol in a doctorate (EUR 397 registration fee 2025/2026, same for non-EU)'
+    title: 'Service-Public.gouv.fr: cost of higher education enrolment'
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2865
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Université Paris Cité: doctoral fees 2026/27'
+    url: https://u-paris.fr/doctorat/droits-dinscription/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Université Grenoble Alpes: cost of living (CVEC 2026/27)'
+    url: https://international.univ-grenoble-alpes.fr/getting-organized/budget/cost-of-living/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Campus France: how to enrol in a doctorate (funded candidates pay too)'
     url: https://www.campusfrance.org/en/how-to-enrol-Doctorate-France
-    accessed: '2026-10-03'
-    note: Plus the CVEC student life contribution (EUR 105).
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Campus France India: cost of living FAQ'
+    url: https://www.inde.campusfrance.org/faq/how-much-does-it-cost-to-live-in-france
+    accessed: '2026-12-23'
+    note: Undated page; EUR 1,000 is too low for someone renting alone in Paris.
+  - topic: living_costs
+    title: 'Université Paris-Saclay: cost of living'
+    url: https://www.universite-paris-saclay.fr/en/campus-life/international-welcome-desk/cost-living
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Service-Public.gouv.fr: residence permit for job search or business creation'
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=fr
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'etudiant.gouv.fr (ministry): the contrat doctoral'
+    url: https://www.etudiant.gouv.fr/fr/financement-doctoral-523
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Ministry of Higher Education (SIES), note 2026-21: doctorates in 2025'
+    url: https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-10/NF%20SIES%202026-21_2.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Ministry of Higher Education (SIES), note 2026-21
+    url: https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-10/NF%20SIES%202026-21_2.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'etudiant.gouv.fr (ministry): CIFRE'
+    url: https://www.etudiant.gouv.fr/fr/financement-doctoral-523
+    accessed: '2026-12-23'

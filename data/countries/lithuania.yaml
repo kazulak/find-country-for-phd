@@ -10,15 +10,20 @@ stipend:
     amount: 1406
     currency: EUR
     per: month
-    description: 'Year 1: 19 x basic social benefit (EUR 74 in 2026); later years about EUR 1,628'
+    description: 'State doctoral scholarship, year 1: 19 x basic social benefit (BSI, EUR 74 in 2026); 22 x BSI from year 2'
+  pay_structure: steps
   steps:
     - label: Year 1 (19 x BSI)
       amount: 1406
     - label: Years 2-4 (22 x BSI)
       amount: 1628
 tuition_fees:
-  eu_students_eur_per_year: 0
-  non_eu_students_eur_per_year: 0
+  eu_students_eur_per_year: 8400
+  non_eu_students_eur_per_year: 8400
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: State-funded places cost nothing and are open to non-EU applicants; self-funded places start at the list price and carry no scholarship
 cost_of_living:
   estimated_monthly_expenses_eur: 730
   low_eur_per_month: 450
@@ -28,7 +33,7 @@ cost_of_living:
     low: 450
     high: 1000
     currency: EUR
-    description: 'Kaunas University of Technology: average student budget in Kaunas, including rent'
+    description: 'Kaunas University of Technology: monthly student expenses in Kaunas, including rent. No total for Vilnius was found'
 phd_system:
   typical_duration_years: 4
   is_employee_status: false
@@ -36,7 +41,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - Research Council of Lithuania
+    - State-funded doctoral places (scholarship paid by the university)
+    - Research Council of Lithuania (top-ups for results and academic trips)
 happiness_index: 6.7
 climate:
   average_temperature_summer_c: 19
@@ -45,28 +51,80 @@ contact_portals:
   - title: Study in Lithuania
     url: https://www.studyin.lt
 description:
-  overview: 'State-funded doctoral students receive a tax-free scholarship linked to the basic social benefit: 19 x BSI (EUR 1,406/month) in year 1 and about EUR 1,628 in later years (2026), plus a yearly allowance from the doctoral fund.'
+  overview: 'State-funded doctoral students receive a tax-free scholarship linked to the basic social benefit (BSI, EUR 74 in 2026): EUR 1,406 a month in year 1 (19 x BSI) and EUR 1,628 from year 2 (22 x BSI). It is not a job, so it builds no pension or sick-pay rights.'
   pros:
-    - Scholarship is completely tax-free.
-    - Low cost of living and modern digital infrastructure.
+    - The scholarship rises by 16% after year 1.
+    - State-funded places have no tuition fee and are open to non-EU applicants.
   cons:
-    - No standard pension accrual or employee contract rights.
-    - Language barrier in municipal and off-campus offices.
+    - Non-EU students on a temporary permit must buy their own health insurance.
+    - Without a state-funded place there is no scholarship, and fees start at EUR 8,400 a year.
 sources:
   - topic: pay
-    title: 'Vilnius Academy of Arts: scholarships (doctoral scholarship in BSI multiples)'
+    title: 'Vilnius University: doctoral studies (Lithuanian page)'
+    url: https://www.vu.lt/stojantiesiems/doktorantura
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Mykolas Romeris University: scholarship regulations, 30 June 2026'
+    url: https://www.mruni.eu/wp-content/uploads/2026/07/Stipendiju-nuostatai-2026-06-30.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Vilnius Academy of Arts: scholarships'
     url: https://www.vda.lt/lt/finansiniai-klausimai/stipendijos
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Law on State Social Insurance I-1336 (version of 1 July 2026): sums exempt from contributions'
+    url: https://e-seimas.lrs.lt/rs/actualedition/TAIS.1327/dAAPmloClW/
+    accessed: '2026-12-23'
+    note: Our reading of the law; it does not name doctoral students separately.
+  - topic: pay
+    title: Law on Health Insurance I-1343, art. 6(4)(7) (version of 1 September 2026)
+    url: https://e-seimas.lrs.lt/rs/actualedition/TAIS.28356/MuaZiqVJJD/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Vilnius Academy of Arts: health insurance'
+    url: https://www.vda.lt/en/health-insurance
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Vilnius University: health matters'
+    url: https://www.vu.lt/en/health-matters
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: Law on Personal Income Tax IX-1007 (version of 11 June 2026)
+    url: https://e-seimas.lrs.lt/rs/actualedition/TAIS.171369/QTlvfEvkKY/
+    accessed: '2026-12-23'
   - topic: tuition
-    title: 'Study in Lithuania: tuition fees (PhD from EUR 8,400 a year when self-funded)'
+    title: 'Study in Lithuania: tuition fees'
     url: https://studyin.lt/how-to-apply/tuition-fees/
-    accessed: '2026-10-03'
-    note: State-funded PhD places, also open to non-EU applicants, carry no fee; those are the funded positions this site compares.
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Vilnius University: doctoral studies'
+    url: https://www.vu.lt/en/admissions/doctoral-studies
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'KTU: why Kaunas for international students (EUR 450-1,000 a month including rent)'
+    title: 'Kaunas University of Technology: why Kaunas for international students in 2026'
     url: https://admissions.ktu.edu/news/study-in-kaunas/
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'European Commission, Study in Europe: Lithuania'
+    url: https://education.ec.europa.eu/study-in-europe/country-profiles/lithuania
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'European Commission, EU Immigration Portal: student in Lithuania'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-lithuania_en
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Vytautas Magnus University: work possibilities for international students'
+    url: https://www.vdu.lt/en/international-students-work-possibilities-in-lithuania/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Vilnius University: doctoral studies'
+    url: https://www.vu.lt/en/admissions/doctoral-studies
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Law on Science and Studies XI-242 (version of 24 October 2026)
+    url: https://e-seimas.lrs.lt/rs/actualedition/TAIS.343430/IwQsSEUzgP/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Vilnius University: doctoral studies (Lithuanian page)'
+    url: https://www.vu.lt/stojantiesiems/doktorantura
+    accessed: '2026-12-23'

@@ -2,33 +2,38 @@ id: slovakia
 name: Slovakia
 capital: Bratislava
 stipend:
-  amount_eur_per_year: 13200
+  amount_eur_per_year: 14100
   is_taxable: false
   is_social_security_covered: false
   deductions_percent: 0
   local:
-    amount: 1097.5
+    amount: 1174.5
     currency: EUR
     per: month
-    description: Full-time doctoral scholarship before the dissertation exam (EUR 1,278 afterwards), tax-free
+    description: Minimum full-time doctoral scholarship before the dissertation exam since 1 January 2026 (EUR 1,367.50 afterwards), tax-free
+  pay_structure: steps
   steps:
     - label: Before the dissertation exam
-      amount: 1097.5
+      amount: 1174.5
     - label: After the dissertation exam
-      amount: 1278
+      amount: 1367.5
 tuition_fees:
-  eu_students_eur_per_year: 0
+  eu_students_eur_per_year: 1000
   non_eu_students_eur_per_year: 1000
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Full-time study in Slovak is free for every nationality; the list price is for programmes taught only in English
 cost_of_living:
-  estimated_monthly_expenses_eur: 750
-  low_eur_per_month: 600
-  high_eur_per_month: 900
+  estimated_monthly_expenses_eur: 610
+  low_eur_per_month: 500
+  high_eur_per_month: 720
   index_relative_to_eu_average: 81
   local:
-    low: 600
-    high: 900
+    low: 500
+    high: 720
     currency: EUR
-    description: EURAXESS Slovakia estimate for a single researcher, depending on lifestyle and city (Bratislava is the most expensive)
+    description: 'Low: lower end of the European Commission country page. High: top of the University of Economics in Bratislava budget. Student-style budgets; a flat of your own costs more'
 phd_system:
   typical_duration_years: 3.5
   is_employee_status: false
@@ -36,8 +41,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Slovak Ministry of Education
-    - National scholarship scheme
+    - State doctoral scholarship (paid by the university or the Slovak Academy of Sciences)
+    - Slovak Academy of Sciences (including Doktogrant)
+    - Slovak Research and Development Agency (APVV)
+    - National Scholarship Programme (mobility stays only)
 happiness_index: 6.26
 climate:
   average_temperature_summer_c: 23
@@ -46,28 +53,89 @@ contact_portals:
   - title: Slovak Scholarship Portal
     url: https://www.scholarships.sk
 description:
-  overview: 'Full-time doctoral students receive a tax-free scholarship tied to university pay scales: EUR 1,097.50/month before the dissertation exam and EUR 1,278 afterwards (2026).'
+  overview: 'Full-time doctoral students receive a tax-free scholarship tied to university pay scales: at least EUR 1,174.50 a month before the dissertation exam and EUR 1,367.50 afterwards (since January 2026). They are students, not employees. The state pays health insurance for most of them; non-EU students buy their own. One faculty says the scholarship requires permanent residence in an EU country, so non-EU applicants should ask first.'
   pros:
-    - Significant stipend increase after the dissertation exam.
-    - Tax-free stipend status with health insurance included.
+    - The scholarship rises by 16% after the dissertation exam.
+    - The state pays public health insurance for most full-time doctoral students from the EU.
   cons:
-    - No standard employee social benefits or pension accrual.
-    - Slow academic administrative processes.
+    - PhD years do not count towards the pension and give no sick pay, maternity or unemployment cover unless you pay voluntary insurance.
 sources:
   - topic: pay
-    title: 'Slovak Ministry of Education: doctoral scholarships increase'
-    url: https://www.minedu.sk/doktorandi-si-prilepsia-o-desiatky-eur-mesacne/
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'EURAXESS Slovakia: daily life'
-    url: https://www.euraxess.sk/slovakia/information-assistance/daily-life
-    accessed: '2026-10-03'
+    title: 'Act 191/2025 amending Act 553/2003 on pay in the public interest: annex 5, university teachers'' scale from 1 January 2026'
+    url: https://static.slov-lex.sk/pdf/SK/ZZ/2025/191/ZZ_2025_191_20260101.pdf
+    accessed: '2026-12-23'
+    note: The pay table is an image in the PDF (page 10).
+  - topic: pay
+    title: 'Institute for Sociology, Slovak Academy of Sciences: doctoral study'
+    url: https://sociologia.sav.sk/static.php?id=2393
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: doctoral study'
+    url: https://fmph.uniba.sk/studium/doktorandske-studium/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Act 131/2002 on Higher Education, § 54(18)
+    url: https://static.slov-lex.sk/static/SK/ZZ/2002/131/20250201.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Act 580/2004 on Health Insurance, § 11(7)(t): the state pays for doctoral students (version of 12 June 2026)'
+    url: https://static.slov-lex.sk/pdf/SK/ZZ/2004/580/ZZ_2004_580_20260612.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Najprávo.sk: notice of the Social Insurance Agency to doctoral students'
+    url: https://www.najpravo.sk/clanky/socialna-poistovna-upozornuje-doktorandov-na-vysokych-skolach.html
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: deductions
+    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: doctoral study'
+    url: https://fmph.uniba.sk/studium/doktorandske-studium/
+    accessed: '2026-12-23'
   - topic: tuition
-    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: fee schedule (English doctoral programme EUR 1,000 a year)'
+    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: doctoral study'
+    url: https://fmph.uniba.sk/studium/doktorandske-studium/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: fee schedule 2026/2027'
     url: https://fmph.uniba.sk/en/admissions/fee-schedule/
-    accessed: '2026-10-03'
-    note: Full-time study in Slovak is free for all nationalities.
+    accessed: '2026-12-23'
+    note: 'One faculty: EUR 1,000 a year for programmes taught only in English.'
+  - topic: living_costs
+    title: 'European Commission, Study in Europe: Slovakia'
+    url: https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'University of Economics in Bratislava: living costs'
+    url: https://admission.euba.sk/practical-info/living-costs
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'EURAXESS Slovakia: daily life (price list only)'
+    url: https://www.euraxess.sk/slovakia/information-assistance/daily-life
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EURAXESS Point, Slovak Academy of Sciences: renewal after graduation for job seeking'
+    url: https://euraxesspoint.sav.sk/?p=3262
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Act 131/2002 on Higher Education, § 54(2) (version 1 Feb 2025 - 31 Aug 2026)
+    url: https://static.slov-lex.sk/static/SK/ZZ/2002/131/20250201.html
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Comenius University, Faculty of Mathematics, Physics and Informatics: doctoral study'
+    url: https://fmph.uniba.sk/studium/doktorandske-studium/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Act 131/2002 on Higher Education, § 54(18)
+    url: https://static.slov-lex.sk/static/SK/ZZ/2002/131/20250201.html
+    accessed: '2026-12-23'
+  - topic: funding
+    title: National Scholarship Programme of the Slovak Republic
+    url: https://www.scholarships.sk/en/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Slovak Research and Development Agency (APVV): main page'
+    url: https://www.apvv.sk/?lang=en
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Slovak Academy of Sciences: Doktogrant'
+    url: https://www.sav.sk/index.php?lang=en&doc=educ-doktogrant
+    accessed: '2026-12-23'

@@ -11,6 +11,7 @@ stipend:
     currency: DKK
     per: month
     description: AC agreement pay scale 4 (DKK 30,264.08) + PhD supplement (DKK 1,580.92) from 1 Aug 2026; employer pension is paid on top
+  pay_structure: steps
   steps:
     - label: Pay scale 4 (first two years of seniority)
       amount: 31845
@@ -23,7 +24,11 @@ stipend:
       note: Placement depends on relevant work experience after the Master's degree
 tuition_fees:
   eu_students_eur_per_year: 0
-  non_eu_students_eur_per_year: 0
+  non_eu_students_eur_per_year: 6700
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: The fee is part of the grant or paid by the department, never by an employed PhD fellow
 cost_of_living:
   estimated_monthly_expenses_eur: 1550
   low_eur_per_month: 1270
@@ -41,8 +46,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 36
 funding_availability:
   main_sources:
+    - University-funded PhD positions
     - Independent Research Fund Denmark
-    - State-funded PhD positions
+    - Novo Nordisk Foundation
+    - Innovation Fund Denmark (Industrial PhD)
 happiness_index: 7.54
 climate:
   average_temperature_summer_c: 18
@@ -51,35 +58,77 @@ contact_portals:
   - title: Study in Denmark
     url: https://studyindenmark.dk
 description:
-  overview: PhD fellows are salaried employees under the AC collective agreement. In 2026 the first-year pay is about DKK 31,800/month (base pay plus a PhD supplement), plus a 17.1% employer pension contribution on top. Taxes are high, but so is the starting point.
+  overview: PhD fellows are salaried employees under the AC collective agreement. In 2026 pay starts at about DKK 31,800/month (base pay plus a PhD supplement) and rises with seniority since the Master's degree. The employer adds a pension contribution of 18.07% of base pay on top. Taxes are high, but so is the starting point.
   pros:
-    - High net starting salaries and excellent pension schemes.
-    - Very flat hierarchy and high work autonomy.
+    - The October 2026 cut in post-study stays (from three years to one) does not apply to PhD graduates.
+    - An employer pension contribution of 18.07% on top of base pay.
   cons:
     - High personal income taxes.
-    - Very high cost of living and housing shortages in Copenhagen.
+    - Rent in Copenhagen is among the main costs; an employed single PhD budgets about EUR 1,950 a month at Aarhus University's estimate.
 sources:
   - topic: pay
     title: 'Aarhus University Graduate School Arts: PhD pay calculations as of 1 August 2026'
     url: https://phd.arts.au.dk/fileadmin/phd.arts.au.dk/ARTS/Rules_and_forms/Loenoversigt_UK.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Aalborg University: salary tables for academic staff, August 2026'
+    url: https://www.aaudxp-cms.aau.dk/media/r5zetkrl/l%C3%B8noversigter-august-2026_akademiske-d5457708.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Djøf: pay overview (PDF)'
+    url: https://www.djoef.dk/loenoversigt
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'New to Denmark: 3-year job-seeking permit after a completed PhD'
-    url: https://nyidanmark.dk/pl-PL/You-want-to-apply/Study/Study---job-seeking/Study---3-years-job-seeking
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'Study in Denmark: PhD and research'
+    url: https://studyindenmark.dk/study-options/what-can-i-study/phd-and-research
+    accessed: '2026-12-23'
+    note: List price of DKK 50,000 a year for non-EU candidates; funded candidates do not pay it.
+  - topic: tuition
+    title: 'University of Copenhagen: PhD tuition fee from 1 January 2027'
+    url: https://www.ku.dk/phd/en/phd-tuition-fee
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Denmark: bank and budget'
     url: https://studyindenmark.dk/live-in-denmark/bank-budget
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'Aarhus University: cost of living for students, PhDs and researchers'
+    title: 'Aarhus University: cost of living'
     url: https://international.au.dk/life/lifeindenmark/costofliving
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Study in Denmark: PhD programmes (PhD fellows are employed; no tuition)'
-    url: https://studyindenmark.dk/study-options/what-can-i-study/phd-and-research
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Study in Denmark: new residence permit rules for non-EU/EEA students from 1 October 2026'
+    url: https://studyindenmark.dk/news/new-residence-permit-rules-for-non-eu-eea-students-from-1-october-2026
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'New to Denmark (SIRI): 3 years job seeking'
+    url: https://nyidanmark.dk/en-GB/You-want-to-apply/Study/Study---job-seeking/Study---3-years-job-seeking
+    accessed: '2026-09-29'
+    note: The site did not answer in December 2026; the Study in Denmark page above gives the current rule.
+  - topic: phd_system
+    title: BEK nr 1124 of 19/09/2025, PhD Order (copy hosted by University of Southern Denmark)
+    url: https://www.sdu.dk/-/media/files/forskning/phd/phd_hum/bekendtgoerelse/2025-phd-bekendtgoerelse-dk.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Danish Agency for Higher Education and Science: Information on PhD programme'
+    url: https://ufsn.dk/english/education/the-higher-education-system/universities/information-on-phd-programme/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'DTU Inside: PhD salary (ways of funding a PhD)'
+    url: https://www.inside.dtu.dk/en/research/funding-for-your-research/funding-calendar-and-categories/funding-categories/phd-salary
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Innovation Fund Denmark: Industrial Researcher'
+    url: https://danmarksinnovationsfond.dk/en/programmes/industrial-researcher/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Independent Research Fund Denmark: Annual Report 2025'
+    url: https://dff.dk/en/about-the-fund/news-and-press/all-news/news-uk/2026/maj/annual-report-2025-high-demand-for-independent-research/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Novo Nordisk Foundation: focus on young researchers (older news item, about 2019 data)'
+    url: https://novonordiskfonden.dk/en/news/novo-nordisk-foundation-increases-its-focus-on-young-talented-researchers/
+    accessed: '2026-12-23'

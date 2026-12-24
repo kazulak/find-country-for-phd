@@ -1,33 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { countries, type Country } from '../data/countries';
 
 export default function ComparisonHub() {
   const [select1, setSelect1] = useState('germany');
   const [select2, setSelect2] = useState('netherlands');
   const [select3, setSelect3] = useState('none');
-
-  // Custom event listener to add country to comparison list
-  useEffect(() => {
-    const handleAddCompare = (e: Event) => {
-      const customEvent = e as CustomEvent<{ id: string }>;
-      if (customEvent.detail && customEvent.detail.id) {
-        const countryId = customEvent.detail.id;
-
-        if (select3 === 'none' && select1 !== countryId && select2 !== countryId) {
-          setSelect3(countryId);
-        } else if (select1 !== countryId && select2 !== countryId) {
-          // Shift values
-          setSelect1(select2);
-          setSelect2(countryId);
-        }
-      }
-    };
-
-    window.addEventListener('add-compare-country', handleAddCompare);
-    return () => {
-      window.removeEventListener('add-compare-country', handleAddCompare);
-    };
-  }, [select1, select2, select3]);
 
   // Find country objects
   const c1 = useMemo(() => countries.find((c) => c.id === select1), [select1]);
@@ -51,6 +28,9 @@ export default function ComparisonHub() {
     c && c.netIncomeMax > c.netIncomeMin ? (
       <span className="pay-range-note"><br />€{c.netIncomeMin.toLocaleString()}–{c.netIncomeMax.toLocaleString()} by year/contract</span>
     ) : null;
+
+  const fundedFees = (c?: Country | null) =>
+    c ? `€${c.fundedFeesEU.toLocaleString()} · €${c.fundedFeesNonEU.toLocaleString()}` : '';
 
   const renderBadge = (status?: string) => {
     if (!status) return '';
@@ -215,7 +195,7 @@ export default function ComparisonHub() {
               </td>
             </tr>
             <tr>
-              <td className="param-name">Yearly Tuition (EU)</td>
+              <td className="param-name">Tuition List Price / Year (EU)</td>
               <td className={`param-val ${c1?.tuitionFeesEU === 0 ? 'highlight-cell-green' : ''}`}>
                 {c1?.tuitionFeesEU === 0 ? 'Free' : `€${c1?.tuitionFeesEU.toLocaleString()}`}
               </td>
@@ -227,7 +207,7 @@ export default function ComparisonHub() {
               </td>
             </tr>
             <tr>
-              <td className="param-name">Yearly Tuition (Non-EU)</td>
+              <td className="param-name">Tuition List Price / Year (Non-EU)</td>
               <td className={`param-val ${c1?.tuitionFeesNonEU === 0 ? 'highlight-cell-green' : ''}`}>
                 {c1?.tuitionFeesNonEU === 0 ? 'Free' : `€${c1?.tuitionFeesNonEU.toLocaleString()}`}
               </td>
@@ -237,6 +217,13 @@ export default function ComparisonHub() {
               <td className={`param-val ${c3 && c3.tuitionFeesNonEU === 0 ? 'highlight-cell-green' : ''}`}>
                 {c3 ? (c3.tuitionFeesNonEU === 0 ? 'Free' : `€${c3.tuitionFeesNonEU.toLocaleString()}`) : <span className="empty-cell-text">—</span>}
               </td>
+            </tr>
+
+            <tr>
+              <td className="param-name">Fees if Funded / Year (EU · Non-EU)</td>
+              <td className="param-val">{fundedFees(c1)}</td>
+              <td className="param-val">{fundedFees(c2)}</td>
+              <td className="param-val">{c3 ? fundedFees(c3) : <span className="empty-cell-text">—</span>}</td>
             </tr>
 
             {/* Practical Life Section */}

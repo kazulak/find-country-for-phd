@@ -11,19 +11,24 @@ stipend:
     currency: EUR
     per: year
     description: Research Ireland PhD stipend from 1 Jan 2025, tax-free
+  pay_structure: flat_rate
 tuition_fees:
-  eu_students_eur_per_year: 7410
-  non_eu_students_eur_per_year: 12440
+  eu_students_eur_per_year: 7630
+  non_eu_students_eur_per_year: 12810
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Research Ireland pays up to EUR 5,750 a year and universities usually cover the rest; ask, especially about non-EU fees
 cost_of_living:
-  estimated_monthly_expenses_eur: 1370
+  estimated_monthly_expenses_eur: 1470
   low_eur_per_month: 1000
-  high_eur_per_month: 1735
+  high_eur_per_month: 1936
   index_relative_to_eu_average: 141
   local:
     low: 1000
-    high: 1735
+    high: 1936
     currency: EUR
-    description: 'Low: Education in Ireland budget outside Dublin (Limerick). High: lowest UCD estimate for Dublin (median EUR 2,445)'
+    description: 'Low: Limerick (Education in Ireland). High: Dublin student residence budget from TU Dublin 2026/27, without the student charge'
 phd_system:
   typical_duration_years: 4
   is_employee_status: false
@@ -31,8 +36,9 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 24
 funding_availability:
   main_sources:
-    - Irish Research Council (IRC)
-    - Science Foundation Ireland (SFI)
+    - Research Ireland (Taighde Éireann), including the EMPOWER PhD scholarships
+    - Health Research Board (HRB)
+    - University scholarships
 happiness_index: 6.93
 climate:
   average_temperature_summer_c: 16
@@ -41,32 +47,67 @@ contact_portals:
   - title: Study in Ireland
     url: https://www.educationinireland.com
 description:
-  overview: Most funded PhDs are tax-free stipends rather than jobs. The Research Ireland stipend rose to EUR 25,000/year from January 2025, with fees usually paid separately. Dublin rents are among the highest in the EU, so location matters a lot.
+  overview: Most funded PhDs are tax-free stipends rather than jobs. The Research Ireland stipend has been a flat EUR 25,000 a year since January 2025. It also pays up to EUR 5,750 of fees; ask whether the university covers the rest. Living in Dublin costs far more than in smaller cities such as Limerick, so location matters a lot.
   pros:
-    - Stipend is completely tax-free.
-    - Excellent tech and biotech post-PhD industry connections.
+    - Exempt from both income tax and social insurance (PRSI).
   cons:
-    - Dublin rental costs can exceed the entire stipend.
-    - No pension contributions or standard employee contract protections.
+    - A student residence in Dublin costs about EUR 1,450 a month, roughly 70% of the stipend.
+    - No employment contract.
 sources:
   - topic: pay
-    title: 'Research Ireland: financial policies (stipend EUR 25,000 from 1 Jan 2025)'
+    title: 'Research Ireland: financial policies'
     url: https://www.researchireland.ie/funding-policies/financial/
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'Irish Immigration: Third Level Graduate Programme (24 months for level 9-10)'
-    url: https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/third-level-graduate-programme/
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Trinity College Dublin: EMPOWER scholarships 2027, section 4 (flat rate for each year)'
+    url: https://www.tcd.ie/graduatestudies/awards/empower/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Revenue: Tax and Duty Manual 07-01-26, scholarship income'
+    url: https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-07/07-01-26.pdf
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Revenue: Tax and Duty Manual 07-01-26, scholarship income'
+    url: https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-07/07-01-26.pdf
+    accessed: '2026-12-23'
+    note: 2027/28 fees; one faculty of one university.
+  - topic: tuition
+    title: 'Trinity Business School: doctoral programme fees 2027/28'
+    url: https://www.tcd.ie/business/programmes/the-doctoral-programme/fees/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Trinity College Dublin: EMPOWER scholarships 2027, FAQ on non-EU fees'
+    url: https://www.tcd.ie/graduatestudies/awards/empower/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'DCU: EMPOWER scholarships (full fees covered, EU or non-EU)'
+    url: https://www.dcu.ie/empower-signup
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'TU Dublin: Cost of Living Guide 2026/27'
+    url: https://www.tudublin.ie/media/website/for-students/documents/TU-Dublin-Cost-of-Living-Guide-2026.pdf
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Education in Ireland: living costs in Limerick'
     url: https://www.educationinireland.com/en/life-in-ireland/living-costs-in-limerick
-    accessed: '2026-10-03'
-  - topic: living_costs
-    title: 'UCD Global: living costs in Dublin'
-    url: https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/livingcosts/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Trinity College Dublin: doctoral programme fees 2026/27 (EU EUR 7,410; non-EU EUR 12,440 at the Business School)'
-    url: https://www.tcd.ie/business/programmes/the-doctoral-programme/fees/
-    accessed: '2026-10-03'
-    note: Varies by school and university (UCD EU fees EUR 3,570-16,560). Research Ireland and most funded positions pay the fees.
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Trinity College Dublin: staying in Ireland (Third Level Graduate Scheme)'
+    url: https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/staying-in-ireland
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Trinity College Dublin: EMPOWER Government of Ireland PhD Scholarships 2027, section 5'
+    url: https://www.tcd.ie/graduatestudies/awards/empower/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Research Ireland: Minister welcomes establishment of Taighde Éireann - Research Ireland'
+    url: https://www.researchireland.ie/news/minister-odonovan-welcomes-establishment-taighde-eireann/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'HRB: PhD stipends to EUR 25,000'
+    url: https://www.hrb.ie/news-stories/hrb-to-increase-phd-stipends-to-e25000/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Trinity College Dublin: EMPOWER Government of Ireland PhD Scholarships 2027'
+    url: https://www.tcd.ie/graduatestudies/awards/empower/
+    accessed: '2026-12-23'

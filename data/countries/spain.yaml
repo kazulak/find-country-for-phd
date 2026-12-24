@@ -11,9 +11,31 @@ stipend:
     currency: EUR
     per: year
     description: 'FPU 2026 predoctoral contract: minimum gross salary per contract year'
+  pay_structure: steps
+  steps:
+    - label: National FPU contract (every year)
+      amount: 25457
+      note: Same minimum in all four years; State Research Agency contracts use the same floor
+    - label: Legal minimum, years 1-2
+      amount: 19007.22
+      note: Typical of university-funded contracts
+    - label: Legal minimum, year 3
+      amount: 20364.88
+    - label: Legal minimum, year 4
+      amount: 25456.1
+    - label: Comunidad de Madrid contract, years 1-3
+      amount: 30000
+      note: 2026 call
+    - label: Comunidad de Madrid contract, year 4
+      amount: 35000
+      note: Only once you have the doctorate
 tuition_fees:
   eu_students_eur_per_year: 390
   non_eu_students_eur_per_year: 390
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: FPU and State Research Agency grants cover doctoral enrolment; on a university-funded contract expect the list price
 cost_of_living:
   estimated_monthly_expenses_eur: 900
   low_eur_per_month: 600
@@ -25,15 +47,16 @@ cost_of_living:
     currency: EUR
     description: Universidad Carlos III de Madrid estimate for Madrid, depending on area and housing
 phd_system:
-  typical_duration_years: 3
+  typical_duration_years: 4
   is_employee_status: true
 visa_and_work_rights:
-  post_study_work_visa_duration_months: 12
+  post_study_work_visa_duration_months: 24
 funding_availability:
   main_sources:
-    - FPU (University Teacher Training) fellowships
-    - FPI (Research Personnel Training) fellowships
-    - Regional government predoctoral grants
+    - Ministry of Science, Innovation and Universities (FPU predoctoral contracts)
+    - State Research Agency, AEI (project-linked predoctoral contracts, formerly FPI)
+    - Regional governments, e.g. Comunidad de Madrid (PIPF)
+    - Universities' own predoctoral contracts
 happiness_index: 6.54
 climate:
   average_temperature_summer_c: 28
@@ -42,32 +65,79 @@ contact_portals:
   - title: Ministry of Science, Innovation and Universities
     url: https://www.ciencia.gob.es
 description:
-  overview: Predoctoral researchers are employees under the EPIF statute. National FPU contracts pay at least EUR 25,457 gross per year in 2026; regional and project-funded (FPI) contracts are similar. Contracts include social security and full employment rights.
+  overview: 'Predoctoral researchers are employees under the EPIF statute, on contracts of up to four years with social security. National FPU contracts pay at least EUR 25,457 gross in every contract year, and State Research Agency contracts (formerly FPI) use the same floor. The legal minimum is lower: about EUR 19,007 in years 1-2, EUR 20,365 in year 3 and EUR 25,456 in year 4. Some regions pay more; Madrid offers EUR 30,000.'
   pros:
-    - Predoctoral contract provides solid legal employee rights.
-    - Vibrant academic communities and outstanding quality of life.
+    - Low doctoral fees, usually covered by the national grants.
   cons:
-    - Stipend is very low relative to Madrid and Barcelona rental costs.
-    - Varying research budgets between institutions.
+    - University-funded contracts can start at the legal minimum, about EUR 19,000 gross a year.
+    - National contracts are awarded in yearly competitions, so timing matters.
 sources:
   - topic: pay
-    title: 'UGT: FPU 2026 call (EUR 25,457 gross per year)'
-    url: https://ugt-sp.es/ayudas-fpu-2026/
-    accessed: '2026-09-29'
+    title: 'BOE: Real Decreto 103/2019 (consolidated), article 7, pay'
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2019-3700
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Universidade de Vigo: 2026 salary table for predoctoral contracts (statutory minimum per year)'
+    url: https://www.uvigo.gal/sites/uvigo.gal/files/contents/paragraph-file/2026-02/15.%20Contratos%20Predoctorais%20%282026%29.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UAM: FPU 2026 call (minimum pay per contract year)'
+    url: https://www.uam.es/uam/investigacion/ofertas-empleo/fpu2026
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UAM: rules for AEI (FPI) predoctoral contracts, 2024 project call'
+    url: https://www.uam.es/uam/media/doc/1607016064486/bases-convocatoria-fpi-2024-2-ronda.report.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UAM: own FPI-UAM contracts 2026 (example of a university scheme on the legal minimum)'
+    url: https://www.uam.es/uam/media/doc/1607042045627/contratos-fpi-uam-2026-signed.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UAM: Comunidad de Madrid PIPF 2026'
+    url: https://www.uam.es/uam/en/investigacion/ofertas-empleo/pipf2026
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'BOE: Ley 14/2011 (Science Law), article 21, predoctoral contract'
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2011-9617
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'UC3M: doctoral fees'
+    url: https://www.uc3m.es/doctorado/tasas
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'UGT: FPU 2026 call'
+    url: https://ugt-sp.es/ayudas-fpu-2026/
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'UC3M: cost of living in Madrid'
     url: https://www.uc3m.es/living-madrid/need-know/social-cost-life
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'UC3M: doctoral enrolment costs (annual academic tutoring EUR 390 full-time)'
-    url: https://www.uc3m.es/doctorado/tasas
-    accessed: '2026-10-03'
-    note: Plus small administrative fees; the same at UAM and UCM.
+    accessed: '2026-12-23'
+    note: The page looks dated, so expect higher costs.
+  - topic: visa
+    title: 'BOE: Ley 14/2013 (consolidated), additional provision 17'
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'BOE: Real Decreto 99/2011 (consolidated), article 3.2, doctoral studies'
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2011-2541
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'BOE: Real Decreto 103/2019 (consolidated), article 6, contract length'
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2019-3700
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'MICIU: 1,156 predoctoral contracts from the State Research Agency (July 2026)'
+    url: https://www.ciencia.gob.es/Noticias/2026/julio/MICIU-destina-700-millones-3.422-proyectos-investigaci-n-1.156-contratos-predoctorales.html
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'UAM: FPU 2026 call'
+    url: https://www.uam.es/uam/investigacion/ofertas-empleo/fpu2026
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'UAM: Comunidad de Madrid predoctoral researcher grants (PIPF) 2026'
+    url: https://www.uam.es/uam/en/investigacion/ofertas-empleo/pipf2026
+    accessed: '2026-12-23'

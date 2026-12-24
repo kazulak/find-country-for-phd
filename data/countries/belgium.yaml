@@ -2,38 +2,56 @@ id: belgium
 name: Belgium
 capital: Brussels
 stipend:
-  amount_eur_per_year: 31200
+  amount_eur_per_year: 32400
   is_taxable: false
   is_social_security_covered: true
   deductions_percent: 0
   local:
-    amount: 2600
+    amount: 2700
     currency: EUR
     per: month
-    description: FWO PhD fellowship fundamental research, 0 years seniority; FWO quotes this as the net (tax-free) amount
+    description: FWO PhD fellowship fundamental research, 0 years seniority, from 1 September 2026; FWO quotes this as the net (tax-free) amount
+  pay_structure: steps
+  steps:
+    - label: Year 1 (no seniority)
+      amount: 2700
+      note: FWO, published
+    - label: Year 2
+      amount: 2755
+      note: 'Estimate: FWO start amount with the University of Antwerp seniority step (+2%)'
+    - label: Year 3
+      amount: 2810
+      note: Estimate (+4%)
+    - label: Year 4
+      amount: 2865
+      note: Estimate (+6%)
 tuition_fees:
-  eu_students_eur_per_year: 290
-  non_eu_students_eur_per_year: 580
+  eu_students_eur_per_year: 296
+  non_eu_students_eur_per_year: 591
+  funded:
+    eu_eur_per_year: 296
+    non_eu_eur_per_year: 591
+    basis: Funded candidates pay the fee too, at first enrolment and at the defence; some funders or labs reimburse it
 cost_of_living:
-  estimated_monthly_expenses_eur: 1180
-  low_eur_per_month: 1000
-  high_eur_per_month: 1350
+  estimated_monthly_expenses_eur: 1300
+  low_eur_per_month: 1100
+  high_eur_per_month: 1500
   index_relative_to_eu_average: 119
   local:
-    low: 1000
-    high: 1350
+    low: 1100
+    high: 1500
     currency: EUR
-    description: KU Leuven estimate for living in Belgium; bigger cities (Brussels, Ghent, Antwerp, Leuven) sit at the top
+    description: KU Leuven monthly budget for one person
 phd_system:
   typical_duration_years: 4
   is_employee_status: false
 visa_and_work_rights:
-  post_study_work_visa_duration_months: 9
+  post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - FWO (Flanders)
-    - FNRS (Wallonia)
-    - University research assistantships
+    - FWO (Research Foundation - Flanders)
+    - F.R.S.-FNRS (French-speaking Belgium), including FRIA and FRESH grants
+    - University doctoral scholarships and assistantships
 happiness_index: 6.93
 climate:
   average_temperature_summer_c: 19
@@ -42,29 +60,69 @@ contact_portals:
   - title: Study in Belgium
     url: https://www.studyinbelgium.be
 description:
-  overview: Many PhD candidates hold doctoral fellowships rather than employment contracts. A Flemish FWO PhD fellowship pays at least EUR 2,600/month net (tax-free, indexed), with social security coverage. University-funded and French-community scholarships follow similar scales.
+  overview: Many PhD candidates hold doctoral fellowships rather than employment contracts. A Flemish FWO PhD fellowship pays at least EUR 2,700/month net from September 2026 (tax-free and indexed), and the amount rises a little with each year of seniority. University scholarships are tied to the same assistant pay scale. In French-speaking Belgium the F.R.S.-FNRS grant is EUR 34,598 gross a year, rising to EUR 36,241 after two years.
   pros:
-    - High tax-free net stipend with basic health insurance.
-    - Excellent research groups and central European location.
+    - Health and sickness cover for every fellow, plus pension and unemployment rights for EU/EEA fellows.
   cons:
-    - No standard pension contributions during the fellowship.
-    - Complex regional university administrations (Flanders vs. Wallonia).
+    - Fellows from outside the EU/EEA, without a social security treaty with Belgium, usually build up no pension or unemployment rights.
+    - Two separate funding systems (FWO in Flanders, F.R.S.-FNRS in French-speaking Belgium) with different rules and deadlines.
 sources:
   - topic: pay
-    title: 'KU Leuven: FWO PhD fellowship fundamental research 2026'
-    url: https://research.kuleuven.be/gedocumenteerd/en/41701
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-    note: Belgium had not transposed Article 25 for researchers (2022); the 9-month minimum applies directly. Graduates with student status get a 12-month search year.
+    title: 'FWO: PhD fellowship fundamental research (call 2027)'
+    url: https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-fundamental-research/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'FWO: regulations PhD fellowship fundamental research'
+    url: https://www.fwo.be/en/support-programmes/regulations/phd-fellowship-fundamental-research/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'University of Antwerp: scholarship amounts from 1 October 2025 (gross per month, by seniority)'
+    url: https://medialibrary.uantwerpen.be/files/1170/f98432e2-48c1-40d2-a9ab-97777204849e.pdf
+    accessed: '2026-12-23'
+    note: Used for the relative step between years; FWO publishes only the first-year amount.
+  - topic: pay
+    title: 'F.R.S.-FNRS: grants and salaries amounts (1 March 2026)'
+    url: https://www.frs-fnrs.be/en/quick-links/regulations-documents-and-hr-information
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Ghent University: A-Z for doctoral scholarship holders'
+    url: https://www.ugent.be/nl/onderzoek/doctoreren/doctoraatsbursalena-z.htm
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Belgian social security (NSSO/RSZ): grant holders'
+    url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/persons/specific/grantholders.html
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Ghent University: tuition fee for the doctorate 2026-2027'
+    url: https://www.ugent.be/student/en/administration/tuition/tuitiondoctorate20262027
+    accessed: '2026-12-23'
+    note: First enrolment plus defence fee, spread over four years.
   - topic: living_costs
     title: 'KU Leuven: cost of living in Belgium'
     url: https://www.kuleuven.be/english/life-at-ku-leuven/money-matters/cost-of-living-in-belgium
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Ghent University: tuition fee for the doctorate 2025-2026 (EUR 578.50 EEA / EUR 1,157 non-EEA at first enrolment and at the defence)'
-    url: https://www.ugent.be/student/en/administration/tuition/tuitiondoctorate20252026
-    accessed: '2026-10-03'
-    note: Spread over a four-year PhD; no fee for the years in between. KU Leuven charges the same EEA amount.
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Belgian Immigration Office: search year after higher studies'
+    url: https://dofi.ibz.be/en/themes/third-country-nationals/study/search-year-after-higher-studies
+    accessed: '2026-12-23'
+    note: Written for students. Whether someone on a researcher permit gets 12 or 9 months was not confirmed.
+  - topic: phd_system
+    title: 'FWO: PhD fellowship fundamental research (call 2027)'
+    url: https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-fundamental-research/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'F.R.S.-FNRS: doctoral researcher instruments'
+    url: https://www.frs-fnrs.be/en/financements/chercheur-doctorant
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'F.R.S.-FNRS: doctoral researcher instruments'
+    url: https://www.frs-fnrs.be/en/financements/chercheur-doctorant
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FWO: PhD fellowship fundamental research'
+    url: https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-fundamental-research/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Ghent University: PhD scholarship'
+    url: https://www.ugent.be/en/work/talent/considering/infophd/scholarship.html
+    accessed: '2026-12-23'

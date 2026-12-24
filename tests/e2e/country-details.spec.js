@@ -90,12 +90,31 @@ test.describe('PhD Country Match Platform E2E Tests', () => {
   test('country page shows how pay changes by year and contract', async ({ page }) => {
     await page.goto(`${BASE}countries/germany/`);
     const rows = page.locator('.pay-table tbody tr');
-    await expect(rows).toHaveCount(6);
+    await expect(rows).toHaveCount(8);
     await expect(page.locator('.pay-table')).toContainText('100% contract, year 1');
     await expect(page.locator('.pay-table')).toContainText('EUR 4,759.37 / month');
     await page.goto(`${BASE}countries/netherlands/`);
     await expect(page.locator('.pay-table tbody tr')).toHaveCount(4);
     await expect(page.locator('.pay-table')).toContainText('Year 4 (P3)');
+  });
+
+  test('country page says how pay is set and what a funded candidate pays in fees', async ({ page }) => {
+    await page.goto(`${BASE}countries/portugal/`);
+    await expect(page.getByText(/One national rate, the same in every year/)).toBeVisible();
+    await page.goto(`${BASE}countries/france/`);
+    await expect(page.getByText(/The first row is a legal minimum/)).toBeVisible();
+    await page.goto(`${BASE}countries/malta/`);
+    await expect(page.getByText(/There is no national rate/)).toBeVisible();
+    await expect(page.getByText(/scholarships do not cover fees/)).toBeVisible();
+  });
+
+  test('budget calculator switches between funded and list-price fees', async ({ page }) => {
+    await page.goto(`${BASE}#calculator`);
+    await page.locator('#calc-country-select').selectOption('united_kingdom');
+    const fee = page.locator('#input-tuition');
+    await expect(fee).toHaveValue('0');
+    await page.getByLabel(/Who Pays the Fees/).selectOption({ index: 1 });
+    expect(Number(await fee.inputValue())).toBeGreaterThan(1000);
   });
 
   test('country pages fit a phone screen', async ({ page }) => {

@@ -35,7 +35,8 @@
         "amount_eur_per_year",
         "is_taxable",
         "is_social_security_covered",
-        "deductions_percent"
+        "deductions_percent",
+        "pay_structure"
       ],
       "additionalProperties": false,
       "properties": {
@@ -62,6 +63,10 @@
           "type": "number",
           "minimum": 0,
           "maximum": 60
+        },
+        "deductions_manual": {
+          "description": "true when deductions_percent was worked out for this exact salary (payroll calculator or official rates, cited under topic deductions), so `npm run data:refresh` must not replace it with the OECD average-wage rate.",
+          "type": "boolean"
         },
         "local": {
           "description": "The pay figure as published at the source, in its own currency. `npm run data:refresh` converts it to amount_eur_per_year.",
@@ -121,9 +126,25 @@
               },
               "note": {
                 "type": "string"
+              },
+              "deductions_percent": {
+                "description": "Deductions for this step when a payroll calculation or official figure exists (tax is progressive, so higher steps lose more). Defaults to stipend.deductions_percent.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
               }
             }
           }
+        },
+        "pay_structure": {
+          "description": "How the headline pay is set. steps: rises by year, stage or seniority, or differs by contract. flat_rate: one national amount for every year. minimum_only: a legal minimum that employers can exceed. set_per_position: no national rate; the headline is a typical advertised figure.",
+          "type": "string",
+          "enum": [
+            "steps",
+            "flat_rate",
+            "minimum_only",
+            "set_per_position"
+          ]
         }
       }
     },
@@ -131,21 +152,49 @@
       "type": "object",
       "required": [
         "eu_students_eur_per_year",
-        "non_eu_students_eur_per_year"
+        "non_eu_students_eur_per_year",
+        "funded"
       ],
       "additionalProperties": false,
       "properties": {
         "eu_students_eur_per_year": {
+          "description": "List price for EU candidates: what the university charges before any waiver.",
           "type": [
             "number",
             "null"
           ]
         },
         "non_eu_students_eur_per_year": {
+          "description": "List price for non-EU candidates.",
           "type": [
             "number",
             "null"
           ]
+        },
+        "funded": {
+          "description": "What a candidate in the funded position described under `stipend` normally pays per year, after waivers and fees paid by the funder.",
+          "type": "object",
+          "required": [
+            "eu_eur_per_year",
+            "non_eu_eur_per_year",
+            "basis"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "eu_eur_per_year": {
+              "type": "number",
+              "minimum": 0
+            },
+            "non_eu_eur_per_year": {
+              "type": "number",
+              "minimum": 0
+            },
+            "basis": {
+              "description": "One line on who pays or waives the fee, including any caveat.",
+              "type": "string",
+              "minLength": 10
+            }
+          }
         }
       }
     },

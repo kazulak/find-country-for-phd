@@ -4,16 +4,21 @@ capital: Bucharest
 stipend:
   amount_eur_per_year: 8800
   is_taxable: false
-  is_social_security_covered: false
+  is_social_security_covered: true
   deductions_percent: 0
   local:
     amount: 3700
     currency: RON
     per: month
-    description: State doctoral scholarship (ministerial order for 2025-2026, unchanged in 2026)
+    description: State doctoral scholarship, unchanged for 2026-2027
+  pay_structure: flat_rate
 tuition_fees:
   eu_students_eur_per_year: 0
-  non_eu_students_eur_per_year: 3400
+  non_eu_students_eur_per_year: 3800
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: State-budget places carry the scholarship and no fee; non-EU candidates should check whether they can get one
 cost_of_living:
   estimated_monthly_expenses_eur: 850
   low_eur_per_month: 600
@@ -25,14 +30,14 @@ cost_of_living:
     currency: EUR
     description: 'Low: Study in Romania estimate (about EUR 600). High: its listed costs with an own apartment in Bucharest or Cluj (rent EUR 400-650 plus food, utilities, insurance)'
 phd_system:
-  typical_duration_years: 3
+  typical_duration_years: 4
   is_employee_status: false
 visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - UEFISCDI Romania
-    - State financed tuition-free spots
+    - Ministry of Education and Research (state-funded places with a scholarship)
+    - UEFISCDI (research project grants)
 happiness_index: 6.63
 climate:
   average_temperature_summer_c: 25
@@ -41,30 +46,60 @@ contact_portals:
   - title: Study in Romania
     url: https://studyinromania.gov.ro
 description:
-  overview: State-funded full-time doctoral students receive a monthly scholarship of RON 3,700 (2025-2026, unchanged in 2026), regardless of year of study. Research grants can add to it.
+  overview: State-funded full-time doctoral students receive RON 3,700 a month (unchanged for 2026-2027), whatever the year of study. The programme normally lasts four years. They are students, not employees; by law the doctorate counts as a pension contribution period, but no contributions are paid in.
   pros:
-    - Low cost of daily living and housing.
-    - Fast-growing IT and tech hubs in Cluj and Bucharest.
+    - By law the doctorate counts as work experience.
+    - Prices are among the lowest in the EU.
   cons:
-    - Base state stipend is very low.
-    - Heavy reliance on project-based top-ups which vary between labs.
+    - The scholarship does not increase as you progress.
 sources:
   - topic: pay
-    title: 'Ministry of Education: order on scholarship amounts 2025-2026'
-    url: https://www.edu.ro/sites/default/files/PO_cuantum_burse_IIS_2025_2026.pdf
-    accessed: '2026-09-29'
-  - topic: visa
-    title: Directive (EU) 2016/801, Article 25 (at least 9 months to look for work after research/studies)
-    url: https://eur-lex.europa.eu/eli/dir/2016/801/oj/eng
-    accessed: '2026-09-29'
-    note: Romania was not covered by the EMN table; the directive minimum of 9 months is shown.
+    title: 'Folositor.ro: doctoral scholarship 2026-2027 (secondary guide citing Order 5732/2026)'
+    url: https://folositor.ro/ghid/cat-castiga-un-doctorand
+    accessed: '2026-12-23'
+    note: 'Secondary guide: the 2026-2027 order itself could not be opened, so double-check it.'
+  - topic: pay
+    title: Order 6633/2025 on scholarship amounts, art. 1 (extract, University of Bacau)
+    url: https://www.ub.ro/storage/1762496033OMEC_6633_cuantum_burse_25-26_extras_UBc_22093.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Higher Education Act 199/2023, art. 67(2), consolidated October 2025
+    url: https://www.ub.ro/storage/1760693969L_199_actualizare_Legis_251016.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Digi24: who has health insurance without paying in 2026'
+    url: https://www.digi24.ro/stiri/actualitate/social/cine-este-asigurat-la-sanatate-fara-sa-plateasca-cass-in-2026-lista-completa-a-persoanelor-scutite-de-contributie-3832167
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: deductions
+    title: Higher Education Act 199/2023, art. 67(2)
+    url: https://www.ub.ro/storage/1760693969L_199_actualizare_Legis_251016.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'POLITEHNICA Bucharest: doctoral tuition fees for non-EU students (2026)'
+    url: https://international.upb.ro/assets/docs/2026/doctoral/neu/tuition-fees.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'University of Bucharest ISDS: fees'
+    url: https://isds.unibuc.ro/fees/
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Romania: cost of living'
     url: https://studyinromania.gov.ro/living-cost
-    accessed: '2026-10-03'
-    note: Upper end derived from the listed component costs.
-  - topic: tuition
-    title: 'University of Bucharest: tuition fees for non-EU citizens (doctorate EUR 3,400 a year)'
-    url: https://unibuc.ro/wp-content/uploads/2022/03/TAXE-DE-SCOLARIZARE-SI-SERVICII-PENTRU-STUDENTI-NON-EU-2022-2022.pdf
-    accessed: '2026-10-03'
-    note: EU citizens on state budget places pay no fee. Document from 2022; the ISDS programme lists EUR 3,900 for 2025-2026.
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EU Immigration Portal: student in Romania'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-romania_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Higher Education Act 199/2023, art. 62(3), consolidated October 2025 (copy hosted by Vasile Alecsandri University of Bacau)
+    url: https://www.ub.ro/storage/1760693969L_199_actualizare_Legis_251016.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Order 3020/2024: framework regulation on doctoral studies (extract, University of Bacau)'
+    url: https://www.ub.ro/storage/1705929651OME_3020_-_Regulament-cadru_doctorat_extras.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Order 6633/2025 on scholarship amounts (extract, University of Bacau)
+    url: https://www.ub.ro/storage/1762496033OMEC_6633_cuantum_burse_25-26_extras_UBc_22093.pdf
+    accessed: '2026-12-23'

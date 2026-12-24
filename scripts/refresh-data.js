@@ -266,8 +266,9 @@ async function main() {
     }
 
     // Taxed salaries use the OECD rate; untaxed stipends and non-OECD countries keep their
-    // hand-researched deductions_percent (documented in the profile's `sources`).
-    const oecdRate = p.data.stipend.is_taxable && taxes ? taxes.values[ISO3[iso]] : undefined;
+    // hand-researched deductions_percent (documented in the profile's `sources`), and so do
+    // profiles marked deductions_manual, whose rate was worked out for the exact salary.
+    const oecdRate = p.data.stipend.is_taxable && !p.data.stipend.deductions_manual && taxes ? taxes.values[ISO3[iso]] : undefined;
     if (oecdRate !== undefined) {
       updates.push(['deductions_percent', p.data.stipend.deductions_percent, oecdRate]);
     }

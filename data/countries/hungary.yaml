@@ -10,18 +10,23 @@ stipend:
     amount: 140680
     currency: HUF
     per: month
-    description: State doctoral scholarship in years 1-2 (HUF 180,680 in years 3-4); many universities add about HUF 100,000 (Doktori Ösztöndíj+)
+    description: State doctoral scholarship in years 1-2 (HUF 180,680 in years 3-4). Universities may add their own money
+  pay_structure: steps
   steps:
     - label: Years 1-2 (state scholarship)
       amount: 140680
-    - label: Years 3-4 (state scholarship)
+    - label: Years 3-4, after the complex exam (state scholarship)
       amount: 180680
-    - label: Years 1-2 with a typical university top-up (+HUF 100,000)
-      amount: 240680
-      note: Doktori Ösztöndíj+ at many universities
+    - label: 'Example: University of Szeged, years 1-2 with its top-up'
+      amount: 200680
+      note: HUF 60,000 a month for every state-funded student (2025)
 tuition_fees:
-  eu_students_eur_per_year: 0
+  eu_students_eur_per_year: 9000
   non_eu_students_eur_per_year: 9000
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: State-funded places and Stipendium Hungaricum carry no fee; self-funded students pay the list price
 cost_of_living:
   estimated_monthly_expenses_eur: 570
   low_eur_per_month: 380
@@ -31,7 +36,7 @@ cost_of_living:
     low: 150000
     high: 300000
     currency: HUF
-    description: 'Low: University of Szeged budget (HUF 120,000-150,000). High: Study in Hungary recommendation for Budapest'
+    description: 'Low: University of Szeged budget (HUF 120,000-150,000). High: our estimate for Budapest in shared housing; ELTE puts renting alone at HUF 220,000-250,000 before food'
 phd_system:
   typical_duration_years: 4
   is_employee_status: false
@@ -39,54 +44,97 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Hungarian Doctoral Council
-    - Stipendium Hungaricum (international)
+    - Hungarian state doctoral scholarship (paid through the universities)
+    - University top-ups (e.g. Doktori Ösztöndíj+ at Szeged)
+    - Cooperative Doctoral Programme (state scholarship plus a job)
+    - University Research Scholarship Programme (EKÖP)
+    - Stipendium Hungaricum (international students)
 happiness_index: 5.94
 climate:
   average_temperature_summer_c: 23
   average_temperature_winter_c: 1
 contact_portals:
-  - title: Study in Hungary
-    url: https://studyinhungary.hu
+  - title: DOSZ, National Association of Doctoral Students
+    url: https://dosz.hu
 description:
-  overview: 'Hungary offers a national predoctoral scholarship: before the complex exam (years 1 & 2) the tax-free stipend is 140,000 HUF/month (~€350/mo net), which increases to 180,000 HUF/month (~€460/mo net) for years 3 & 4.'
+  overview: 'Hungary pays state-funded doctoral students a national scholarship: HUF 140,680 a month before the complex exam (years 1-2) and HUF 180,680 afterwards (years 3-4). The amounts are fixed in law. In December 2026 the government only committed to examine an increase by 31 May 2027. A cooperative doctorate, combined with a job, pays HUF 250,000 a month on top of the salary.'
   pros:
-    - Universal tax-free stipend for all state-funded slots.
-    - Extremely cheap university dormitory options.
+    - Every state-funded place in the traditional programme comes with a scholarship for up to four years.
   cons:
-    - Stipend is very low and requires additional teaching or part-time work to survive.
-    - Strict academic requirements for passing the complex exam at 2 years.
+    - You must pass a complex exam after two years to stay in the programme and move to the higher scholarship.
   warnings:
-    - The state scholarship (about EUR 350 a month in years 1-2) is far below typical living costs. Most doctoral students rely on university top-ups, teaching or project work.
+    - The state scholarship (about EUR 350 a month in years 1-2) is far below typical living costs. Many doctoral students take a job or rely on university top-ups.
 sources:
   - topic: pay
-    title: 'Szeged365: University of Szeged raises doctoral scholarships (state base HUF 140,000 / 180,000 plus top-ups)'
-    url: https://szeged365.hu/2025/03/04/megemeli-a-doktori-osztondijak-merteket-a-szegedi-tudomanyegyetem/
-    accessed: '2026-09-29'
+    title: Act CCIV of 2011, § 114/D(1)(b) (text in force from 1 October 2026)
+    url: https://net.jogtar.hu/jogszabaly?docid=a1100204.tv
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'DOSZ (National Association of Doctoral Students): FAQ'
-    url: https://dosz.hu/gyik
-    accessed: '2026-09-29'
-    note: A July 2026 government proposal would raise the scholarship; check whether it was adopted.
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    title: 'Government Decree 51/2007 (III. 26.), § 14: doctoral scholarship'
+    url: https://net.jogtar.hu/jogszabaly?docid=a0700051.kor
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'Eduline: government plans to raise the doctoral scholarship to the guaranteed minimum wage (July 2026)'
+    title: 'Eduline: higher-education action plan published in Magyar Közlöny (16 December 2026)'
+    url: https://eduline.hu/felsooktatas/20261216_felsooktatas-cselekvesi-terv-atmeneti-ev
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'Eduline: open letter of PhD students, exact scholarship amounts (3 July 2026)'
     url: https://eduline.hu/felsooktatas/20260703_doktorandusz-osztondij-emeles-garantalt-berminimum-kormany
-    accessed: '2026-09-29'
-    note: Proposal, not yet in force when researched.
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'Szeged365: University of Szeged raises its doctoral scholarships (March 2025)'
+    url: https://szeged365.hu/2025/03/04/megemeli-a-doktori-osztondijak-merteket-a-szegedi-tudomanyegyetem/
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'Social Security Act CXXII of 2019, § 22(1)(i): who is entitled to health care'
+    url: https://net.jogtar.hu/jogszabaly?docid=a1900122.tv
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Eduline: Hungarian doctoral pay in a European comparison (14 October 2026)'
+    url: https://eduline.hu/felsooktatas/20261014_doktoranduszok-alacsony-fizetese-europa-osszehasonlitas
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'DOSZ: FAQ, traditional doctoral training'
+    url: https://dosz.hu/gyik
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'BME doctoral programmes: tuition for fee-paying students'
+    url: https://phd.vik.bme.hu/en/fees-scholarships/
+    accessed: '2026-12-23'
+    note: Price for self-funded students at one faculty, charged to Europeans without a state-funded place too.
   - topic: living_costs
     title: 'University of Szeged: student life in Szeged'
     url: https://eco.u-szeged.hu/english/student-life-in-szeged/student-life-in-szeged
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'Study in Hungary: your costs of living (Budapest)'
-    url: https://studyinhungary.hu/living-in-hungary/menu/your-costs-of-living.html
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'BME doctoral programmes: tuition for self-financed students (EUR 4,500 per semester)'
+    title: 'Eötvös Loránd University (ELTE): living costs in Budapest'
+    url: https://www.elte.hu/en/about-budapest/costs
+    accessed: '2026-12-23'
+  - topic: visa
+    title: Act XC of 2023 on the entry and residence of third-country nationals, § 55(2)-(3)
+    url: https://net.jogtar.hu/jogszabaly?docid=a2300090.tv
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Act CCIV of 2011 on National Higher Education, § 16(1) (text in force from 1 October 2026)
+    url: https://net.jogtar.hu/jogszabaly?docid=a1100204.tv
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Act CCIV of 2011, § 72(5): role of the National Doctoral Council'
+    url: https://net.jogtar.hu/jogszabaly?docid=a1100204.tv
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'DOSZ (National Association of Doctoral Students): FAQ, the three funding types since 2025'
+    url: https://dosz.hu/gyik
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'National Research, Development and Innovation Office: University Research Scholarship Programme (EKÖP)'
+    url: https://nkfih.gov.hu/palyazoknak/szakmai-beszamolo/ekop
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'BME doctoral programmes: fees and scholarships (Stipendium Hungaricum)'
     url: https://phd.vik.bme.hu/en/fees-scholarships/
-    accessed: '2026-10-03'
-    note: State-funded places (and Stipendium Hungaricum holders) pay no fee.
+    accessed: '2026-12-23'

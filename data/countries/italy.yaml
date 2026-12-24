@@ -11,9 +11,24 @@ stipend:
     currency: EUR
     per: year
     description: MUR minimum doctoral scholarship (DM 247/2022), gross of the holder's INPS share
+  pay_structure: minimum_only
+  steps:
+    - label: National minimum scholarship
+      amount: 16243
+      note: Same every year
+    - label: Università di Milano, from the 2026/27 intake
+      amount: 18400
+      note: Example of a university paying more
+    - label: National minimum while abroad
+      amount: 24364.5
+      note: +50% for up to 12 months
 tuition_fees:
   eu_students_eur_per_year: 156
   non_eu_students_eur_per_year: 156
+  funded:
+    eu_eur_per_year: 156
+    non_eu_eur_per_year: 156
+    basis: Scholarship holders pay only regional tax, stamp duty and sometimes insurance, about EUR 156-217 a year
 cost_of_living:
   estimated_monthly_expenses_eur: 900
   low_eur_per_month: 700
@@ -31,9 +46,9 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - MUR (Ministry of University and Research)
-    - PNRR (National Recovery and Resilience Plan) scholarships
-    - University funding
+    - Ministry of University and Research (MUR), through the universities
+    - Universities' own funds
+    - Companies and public bodies (industrial and apprenticeship doctorates)
 happiness_index: 6.57
 climate:
   average_temperature_summer_c: 27
@@ -42,33 +57,78 @@ contact_portals:
   - title: Universitaly
     url: https://www.universitaly.it
 description:
-  overview: Italy relies on national doctoral scholarships (borsa di dottorato) of €16,243 gross/year. After INPS Gestione Separata contributions (approx. 33% shared/individual), candidates receive around €1,180 to €1,200/month net. This scholarship is tax-free but lacks pension accrual.
+  overview: Most PhD candidates in Italy hold a scholarship (borsa di dottorato). The national minimum has been EUR 16,243 a year since 2022; some universities pay more, for example EUR 18,400 in Milan from the 2026/27 intake. The university pays two thirds of the INPS pension contributions and you pay one third (11.68%), which leaves about EUR 1,195 a month. The minimum scholarship earns only about 10 months of pension credit a year.
   pros:
-    - Doctoral scholarship is completely tax-free.
-    - Reasonable cost of living in southern and central regions.
+    - The scholarship goes up by 50% for research abroad, for up to 12 months.
   cons:
-    - Net stipend is very low for northern cities like Milan/Turin.
-    - Highly document-heavy public administration bureaucracy.
+    - The minimum scholarship (about EUR 1,195 net) barely covers living costs in Milan.
+    - Foreign PhD candidates must pay for public health registration or private insurance themselves.
 sources:
   - topic: pay
-    title: 'Università di Milano-Bicocca: doctoral vademecum 2025/2026'
-    url: https://www.unimib.it/sites/default/files/2025-11/vademecum%202025-2026.pdf
-    accessed: '2026-09-29'
+    title: 'CNSU (national student council at MUR): motion on doctoral scholarships, 3 March 2026'
+    url: https://www.cnsu.mur.gov.it/sites/cnsu/files/2026-06/Mozione%20revisione%20importi%20BDS_KH5RHFCV.A6597FA.REGISTRO%20UFFICIALE%28U%29.0003006.03-03-2026.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Orizzonte Scuola: Università di Milano raises doctoral scholarships from the 42nd cycle (29 May 2026)'
+    url: https://www.orizzontescuola.it/dottorati-alla-statale-di-milano-170-euro-lordi-in-piu-al-mese-e-budget-per-la-ricerca-a-1-840-euro-per-37-corsi/
+    accessed: '2026-12-23'
+    note: News report; the university page blocks automated access.
+  - topic: pay
+    title: 'Normattiva: DM 226/2021, article 9 (+50% abroad)'
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.universita.e.ricerca:decreto:2021-12-14;226~art9
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Università di Padova: PhD at Risk scholarships, 42nd cycle'
+    url: https://www.unipd.it/dottorati-42risk
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Normattiva: DM 226/2021, article 12.4 (INPS contributions, two thirds / one third)'
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.universita.e.ricerca:decreto:2021-12-14;226~art12
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'PMI.it: INPS Gestione Separata 2026, minimum income for a full year of credit'
+    url: https://www.pmi.it/economia/lavoro/462422/gestione-separata-inps-aliquote-minimali-massimali.html
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: pay
+    title: 'Politecnico di Milano: PhD handbook, 18 November 2026 (health service)'
+    url: https://www.polimi.it/fileadmin/user_upload/dottorato/PhD_Handbook/PhD.HB-V.1.0-18.11.2026.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Normattiva: D.Lgs. 117/2026, new income tax code, article 222 (scholarship exemptions; open article 222 from the index)'
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117
+    accessed: '2026-12-23'
   - topic: deductions
-    title: 'Assolombarda: Gestione Separata INPS 2026 (35.03% for doctoral students, INPS circular 8/2026); the holder pays one third'
-    url: https://www.assolombarda.it/servizi/lavoro-e-previdenza/informazioni/gestione-separata-inps-valori-annui-2026
-    accessed: '2026-09-29'
-    note: 1/3 of 35.03% = 11.68%. Update from the yearly INPS circular.
-  - topic: visa
-    title: Directive (EU) 2016/801, Article 25 (at least 9 months to look for work after research/studies)
-    url: https://eur-lex.europa.eu/eli/dir/2016/801/oj/eng
-    accessed: '2026-09-29'
-    note: Italy grants 12 months to look for work after a degree or doctorate (Testo Unico Immigrazione); not re-verified in 2026.
+    title: 'PMI.it: INPS Gestione Separata 2026, new rates (circular 8/2026)'
+    url: https://www.pmi.it/economia/lavoro/462422/gestione-separata-inps-aliquote-minimali-massimali.html
+    accessed: '2026-12-23'
+    note: News report.
+  - topic: tuition
+    title: 'Politecnico di Milano: doctoral call December 2026, article 9'
+    url: https://www.polimi.it/fileadmin/user_upload/dottorato/bandi/bandi_aggiuntivi/ciclo42/3_dic26/bandi/5828_5761_BANDO_STEN_OXYGEN_REDOX_AND_INTERFACIAL_CHEMISTRY_IN_HIGH_VOLTAGE_CATH.pdf
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Politecnico di Milano: cost of living'
     url: https://www.polimi.it/en/information-for/international-prospective-students/life/living-in-italy/useful-information/cost-of-living
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Università di Milano: fees regulation (regional tax EUR 140 + stamp duty EUR 16; scholarship holders pay no further contribution)'
-    url: https://www.unimi.it/sites/default/files/regolamenti/Regolamento%20tasse%20e%20contributi%202026_2027_signed.pdf
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Normattiva: Testo Unico Immigrazione (D.Lgs. 286/1998), article 39-bis.1'
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286~art39bis.1
+    accessed: '2026-12-23'
+    note: The permit is for 9 to 12 months, subject to income and health cover.
+  - topic: visa
+    title: 'European Commission, EU Immigration Portal: researchers in Italy'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-italy_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Normattiva: DM 226/2021 (doctoral programme rules), article 9'
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.universita.e.ricerca:decreto:2021-12-14;226~art9
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'CNSU (national student council at MUR): motion on doctoral scholarships, 3 March 2026'
+    url: https://www.cnsu.mur.gov.it/sites/cnsu/files/2026-06/Mozione%20revisione%20importi%20BDS_KH5RHFCV.A6597FA.REGISTRO%20UFFICIALE%28U%29.0003006.03-03-2026.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Politecnico di Milano: public-sector apprenticeship doctorate call (InPA), 2026'
+    url: https://www.polimi.it/fileadmin/user_upload/dottorato/bandi/bandi_aggiuntivi/ciclo42/3_dic26/INPA/Bando_dottorati_INPA_N1_datacenter__scheda_prot.pdf
+    accessed: '2026-12-23'

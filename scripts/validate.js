@@ -8,6 +8,7 @@ import addFormats from 'ajv-formats';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(__dirname, '../schemas/country.schema.json');
 const countriesDir = path.join(__dirname, '../data/countries');
+const metaPath = path.join(__dirname, '../data/meta.yaml');
 
 function validate() {
   console.log('Starting validation of country data...');
@@ -35,6 +36,9 @@ function validate() {
     console.error('No country YAML files found to validate.');
     process.exit(1);
   }
+
+  // ECB rates saved by the last `npm run data:refresh`, so conversions can be checked offline.
+  const rates = { EUR: 1, ...yaml.load(fs.readFileSync(metaPath, 'utf8')).automated_sources.exchange_rates.rates };
 
   let hasErrors = false;
 
@@ -66,16 +70,25 @@ function validate() {
           if (!topics.has(required)) fail(`[ERROR] File "${file}": no source with topic "${required}".`);
         }
 
-        // EUR amounts need no exchange rate, so their conversion can be checked offline.
+        // Pay in EUR must equal the published amount at the saved exchange rate.
         const local = data.stipend.local;
-        if (local?.currency === 'EUR') {
-          const expected = Math.round((local.amount * (local.per === 'month' ? (local.payments_per_year ?? 12) : 1)) / 100) * 100;
+        if (local) {
+          const perYear = local.amount * (local.per === 'month' ? (local.payments_per_year ?? 12) : 1);
+          const expected = Math.round(perYear / rates[local.currency] / 100) * 100;
           if (expected !== data.stipend.amount_eur_per_year) {
             fail(`[ERROR] File "${file}": amount_eur_per_year (${data.stipend.amount_eur_per_year}) does not match stipend.local (${expected}). Run \`npm run data:refresh\`.`);
           }
         }
 
         const steps = data.stipend.steps;
+        const structure = data.stipend.pay_structure;
+        if ((structure === 'steps') && !steps) fail(`[ERROR] File "${file}": pay_structure is "steps" but stipend.steps is missing.`);
+        if ((structure === 'flat_rate') && steps) fail(`[ERROR] File "${file}": pay_structure is "flat_rate" but stipend.steps lists different amounts.`);
+        if (steps?.[0].deductions_percent !== undefined) fail(`[ERROR] File "${file}": the first step uses stipend.deductions_percent; remove its own rate.`);
+        const fees = data.tuition_fees;
+        if (fees.funded.eu_eur_per_year > fees.eu_students_eur_per_year || fees.funded.non_eu_eur_per_year > fees.non_eu_students_eur_per_year) {
+          fail(`[ERROR] File "${file}": a funded candidate cannot pay more than the list fee.`);
+        }
         if (steps && local && steps[0].amount !== local.amount) {
           fail(`[ERROR] File "${file}": the first stipend step (${steps[0].amount}) must equal stipend.local.amount (${local.amount}).`);
         }
@@ -84,12 +97,16 @@ function validate() {
         if (cost.local.low > cost.local.high) {
           fail(`[ERROR] File "${file}": cost_of_living.local.low is above high.`);
         }
-        if (cost.local.currency === 'EUR') {
-          if (cost.local.low !== cost.low_eur_per_month || cost.local.high !== cost.high_eur_per_month) {
-            fail(`[ERROR] File "${file}": cost_of_living EUR range does not match cost_of_living.local. Run \`npm run data:refresh\`.`);
-          }
+        const costEur = (v) => (cost.local.currency === 'EUR' ? v : Math.round(v / rates[cost.local.currency] / 10) * 10);
+        const [low, high] = [costEur(cost.local.low), costEur(cost.local.high)];
+        if (low !== cost.low_eur_per_month || high !== cost.high_eur_per_month
+          || Math.round((low + high) / 2 / 10) * 10 !== cost.estimated_monthly_expenses_eur) {
+          fail(`[ERROR] File "${file}": cost_of_living EUR figures do not match cost_of_living.local. Run \`npm run data:refresh\`.`);
         }
-        for (const required of ['living_costs', 'tuition']) {
+        if (data.stipend.deductions_manual && !topics.has('deductions')) {
+          fail(`[ERROR] File "${file}": deductions_manual needs a source with topic "deductions".`);
+        }
+        for (const required of ['living_costs', 'tuition', 'phd_system', 'funding']) {
           if (!topics.has(required)) fail(`[ERROR] File "${file}": no source with topic "${required}".`);
         }
 

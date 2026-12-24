@@ -8,7 +8,7 @@
   
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-muted: #8d95a3; /* AA (4.5:1) on every dark surface */
   
   --primary: #8b5cf6;
   --primary-glow: rgba(139, 92, 246, 0.15);
@@ -18,7 +18,7 @@
   --secondary-glow: rgba(6, 182, 212, 0.15);
   --secondary-hover: #22d3ee;
   
-  --accent: #f43f5e;
+  --accent: #fb7185;
   --accent-glow: rgba(244, 63, 94, 0.15);
   
   --success: #10b981;
@@ -27,7 +27,7 @@
   --warning: #f59e0b;
   --warning-glow: rgba(245, 158, 11, 0.15);
   
-  --danger: #ef4444;
+  --danger: #f87171;
   --danger-glow: rgba(239, 68, 68, 0.15);
   
   --border-color: rgba(255, 255, 255, 0.08);
@@ -60,15 +60,21 @@
   
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #465367; /* AA (4.5:1) on every light surface */
   
   --primary: #6d28d9;
   --primary-glow: rgba(109, 40, 217, 0.08);
-  --primary-hover: #7c3aed;
+  --primary-hover: #5b21b6;
   
   --secondary: #0891b2;
   --secondary-glow: rgba(8, 145, 178, 0.08);
-  --secondary-hover: #06b6d4;
+  --secondary-hover: #0e7490;
+  
+  /* Darker status colours: the dark-theme ones fail AA as text on light surfaces */
+  --accent: #be123c;
+  --success: #065f46;
+  --warning: #92400e;
+  --danger: #b91c1c;
   
   --border-color: rgba(0, 0, 0, 0.08);
   --border-focus: rgba(109, 40, 217, 0.3);

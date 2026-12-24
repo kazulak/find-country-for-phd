@@ -10,20 +10,35 @@ stipend:
     amount: 2700
     currency: EUR
     per: month
-    description: Typical starting salary in University of Helsinki and Tampere ads (job requirement level 2 + personal component); Aalto pays more
+    description: 'Typical advertised starting salary (University of Helsinki, November 2026: EUR 2,700-2,900), requirement level 2 plus a personal component'
+  pay_structure: steps
+  steps:
+    - label: Start (requirement level 2)
+      amount: 2700
+      note: Typical advertised start; the agreement minimum is EUR 2,471.57
+    - label: About 50% of the thesis done (level 3)
+      amount: 2966
+      note: 'Estimate: level 3 base with the same personal component; minimum EUR 2,714.90'
+    - label: About 75% of the thesis done (level 4)
+      amount: 3366
+      note: 'Estimate: level 4 base with the same personal component; minimum EUR 3,081.67'
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: No doctoral tuition fee for any nationality
 cost_of_living:
-  estimated_monthly_expenses_eur: 1080
-  low_eur_per_month: 900
-  high_eur_per_month: 1250
+  estimated_monthly_expenses_eur: 1150
+  low_eur_per_month: 1000
+  high_eur_per_month: 1300
   index_relative_to_eu_average: 127
   local:
-    low: 900
-    high: 1250
+    low: 1000
+    high: 1300
     currency: EUR
-    description: University of Helsinki estimate for a single student, depending on spending habits
+    description: 'University of Helsinki: EUR 1,000-1,300 a month or more. Both ends are for Helsinki; other cities are usually cheaper'
 phd_system:
   typical_duration_years: 4
   is_employee_status: true
@@ -31,8 +46,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 24
 funding_availability:
   main_sources:
-    - Academy of Finland
-    - University graduate school funding
+    - University-funded doctoral positions
+    - Research Council of Finland
+    - Kone Foundation
+    - Finnish Cultural Foundation
 happiness_index: 7.76
 climate:
   average_temperature_summer_c: 18
@@ -41,31 +58,72 @@ contact_portals:
   - title: Study in Finland
     url: https://www.studyinfinland.fi
 description:
-  overview: Doctoral researchers are employed by the university under the national university salary system (job requirement levels 2-4 plus a personal performance component). Starting salaries in 2026 ads are around EUR 2,500-2,800 gross/month at most universities, and higher at Aalto. Employment includes occupational health care and pension accrual.
+  overview: 'Doctoral researchers employed by a university are paid under the national university salary system. Ads in 2026 start at about EUR 2,700-2,900 gross/month in Helsinki. Pay normally rises as the thesis progresses: requirement level 3 at about half way and level 4 at about 75%. Some candidates live on foundation grants instead, which are not employment.'
   pros:
-    - Salaried contract with full pension and social security.
-    - Excellent work-life balance and pristine nature.
+    - Pay rises with thesis progress.
+    - No doctoral tuition fees for any nationality.
   cons:
     - Cold, dark winters.
-    - High tax rates on salaries.
+    - Foundation grants are not employment, so check which one you are offered.
 sources:
   - topic: pay
-    title: Aalto University doctoral researcher ad (base EUR 3,075/month; other universities start around EUR 2,500-2,800)
-    url: https://www.aalto.fi/en/open-positions/doctoral-researcher-engage-project
-    accessed: '2026-09-29'
+    title: 'Sivista: salary scales of the universities, 1 July 2025 / 1 June 2026 / 1 June 2027 (Appendix 5 of the collective agreement)'
+    url: https://sivista.fi/wp-content/uploads/2026/04/Salary-Scales-of-the-Universities_010725_010626_010627.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: University of Helsinki job ad (Duunitori), published 20.11.2026
+    url: https://duunitori.fi/tyopaikat/tyo/doctoral-researcher-tree-ecophysiology-shsel-20747912
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: pay
+    title: 'Finnish Union of University Researchers and Teachers: early career researcher'
+    url: https://tieteentekijat.fi/en/early-career-researcher/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'University of Oulu: positions weighted towards research (requirement levels)'
+    url: https://lists.oulu.fi/archives/list/crc@lists.oulu.fi/message/OQMX4CAOULR2H4PM5AE4JF6APPLXNGGU/attachment/4/25Positionsweightedtowardsresearch.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Eurydice: Finland, third cycle (PhD) programmes'
+    url: https://eurydice.eacea.ec.europa.eu/eurypedia/finland/third-cycle-phd-programmes
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'Migri: seeking work after graduation or completion of research (up to 2 years)'
-    url: https://migri.fi/en/seeking-work-after-graduation-or-completion-of-research
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'Study in Finland: doctoral admissions'
+    url: https://www.studyinfinland.fi/admissions/doctoral-admissions
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'University of Helsinki: cost of living and financial matters'
     url: https://www.helsinki.fi/en/admissions-and-education/international-students/student-life-helsinki/cost-living-and-financial-matters
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Study in Finland: doctoral admissions (no tuition fees at doctoral level, any nationality)'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Migri: residence permit for a researcher to look for work or to start a business'
+    url: https://migri.fi/en/residence-permit-for-a-researcher-to-look-for-work-or-to-start-a-business
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Study in Finland: doctoral admissions'
     url: https://www.studyinfinland.fi/admissions/doctoral-admissions
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Eurydice: Finland, third cycle (PhD) programmes'
+    url: https://eurydice.eacea.ec.europa.eu/eurypedia/finland/third-cycle-phd-programmes
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Unifi: recommendations on doctoral education (2024)'
+    url: https://unifi.fi/wp-content/uploads/2024/08/Tutkijakoulutuksen-suositukset_19082024.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Research Council of Finland: Academy of Finland becomes Research Council of Finland'
+    url: https://www.aka.fi/en/about-the-rcf/whats-new/press-releases/2023/academy-of-finland-becomes-research-council-of-finland/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Aalto University: funding your doctoral studies'
+    url: https://www.aalto.fi/en/doctoral-education/funding-your-doctoral-studies
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Kone Foundation: funding in the 2025 grant call'
+    url: https://koneensaatio.fi/en/funding-in-the-2025-grant-call/
+    accessed: '2026-12-23'

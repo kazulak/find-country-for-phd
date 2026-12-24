@@ -2,28 +2,34 @@ id: latvia
 name: Latvia
 capital: Riga
 stipend:
-  amount_eur_per_year: 12000
+  amount_eur_per_year: 9700
   is_taxable: true
-  is_social_security_covered: false
-  deductions_percent: 22.4
+  is_social_security_covered: true
+  deductions_percent: 16
+  deductions_manual: true
   local:
-    amount: 1000
+    amount: 809.13
     currency: EUR
     per: month
-    description: Minimum state salary for doctoral candidates admitted from 2024/25 under the new doctoral model (universities may pay more)
+    description: 'Derived: the state pays EUR 1,000 a month per place including employer contributions (23.59%), which is about EUR 809 gross for part-time work of up to 20 h/week'
+  pay_structure: minimum_only
 tuition_fees:
-  eu_students_eur_per_year: 0
-  non_eu_students_eur_per_year: 0
+  eu_students_eur_per_year: 3300
+  non_eu_students_eur_per_year: 6400
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: State-funded places carry no fee; fee-paying places cost the list price
 cost_of_living:
-  estimated_monthly_expenses_eur: 580
-  low_eur_per_month: 450
-  high_eur_per_month: 700
+  estimated_monthly_expenses_eur: 750
+  low_eur_per_month: 700
+  high_eur_per_month: 800
   index_relative_to_eu_average: 77
   local:
-    low: 450
-    high: 700
+    low: 700
+    high: 800
     currency: EUR
-    description: Study in Latvia estimate, depending on accommodation and lifestyle
+    description: Study in Latvia estimate, including accommodation
 phd_system:
   typical_duration_years: 3.5
   is_employee_status: true
@@ -31,7 +37,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Latvian Council of Science
+    - State-funded doctoral places at universities (Ministry of Education and Science)
+    - Latvian Council of Science (project grants)
 happiness_index: 6.37
 climate:
   average_temperature_summer_c: 19
@@ -40,32 +47,53 @@ contact_portals:
   - title: Study in Latvia
     url: https://www.studyinlatvia.lv
 description:
-  overview: 'Latvia reformed doctoral studies in 2024: candidates admitted to state-funded places from 2024/25 are employed with a state salary of at least EUR 1,000/month, which universities can top up from projects. Earlier cohorts finish under the old scholarship rules until the end of 2026.'
+  overview: 'Candidates admitted to state-funded places since 2024/25 are employed part-time, with social insurance. The state provides EUR 1,000 a month per place, but that includes all taxes and employer contributions: about EUR 810 gross and roughly EUR 680 net. Universities and partners may pay more from their own funds.'
   pros:
-    - Low cost of living and affordable student accommodation.
-    - Beautiful nature and Baltic coastal access.
+    - An employment contract with social insurance during the PhD.
+    - Prices are below the EU average.
   cons:
-    - Base state stipend alone is not survivable.
-    - Limited funding for humanities and social sciences.
+    - The state-funded minimum (about EUR 680 net) is below the official living-cost estimate of EUR 700-800 a month.
 sources:
+  - topic: pay
+    title: Cabinet Regulation No. 714 of 19 November 2024 on doctoral employment, point 8
+    url: https://likumi.lv/ta/id/356502
+    accessed: '2026-12-23'
+    note: States that the EUR 1,000 includes employer and employee contributions; the gross figure is our calculation.
+  - topic: pay
+    title: 'Law on State Social Insurance: contribution rates'
+    url: https://likumi.lv/ta/id/45466-par-valsts-socialo-apdrosinasanu
+    accessed: '2026-12-23'
   - topic: pay
     title: 'Research Latvia: regulation on doctoral student employment and remuneration'
     url: https://www.researchlatvia.gov.lv/en/regulation-doctoral-student-employment-and-remuneration-comes-force
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
   - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    title: 'Law on State Social Insurance: contribution rates'
+    url: https://likumi.lv/ta/id/45466-par-valsts-socialo-apdrosinasanu
+    accessed: '2026-12-23'
+    note: The 16% rate is our calculation for this pay level (10.5% contributions plus income tax above the allowance). The OECD rate is for much higher salaries.
+  - topic: tuition
+    title: 'University of Latvia: doctoral tuition fees 2026/27 (PDF)'
+    url: https://doktorantura.lu.lv/fileadmin/user_upload/lu_portal/doktorantura.lu.lv/Uznemsana_DOK/Tuition_fee_2026_2027.pdf
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Latvia: cost of living'
     url: https://studyinlatvia.lv/survival-guide/cost-of-living-in-latvia
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Research Latvia: new doctoral model (state-funded doctoral places, employed candidates)'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EU Immigration Portal: researcher in Latvia'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-latvia_en
+    accessed: '2026-12-23'
+    note: The national page could not be opened, so double-check the 9 months.
+  - topic: phd_system
+    title: 'Research Latvia: regulation on doctoral student employment and remuneration'
     url: https://www.researchlatvia.gov.lv/en/regulation-doctoral-student-employment-and-remuneration-comes-force
-    accessed: '2026-10-03'
-    note: Self-funded places charge fees set by each university.
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Cabinet Regulation No. 714 of 19 November 2024 on doctoral employment, points 7-8
+    url: https://likumi.lv/ta/id/356502
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Research Latvia: new financing system improvements'
+    url: https://www.researchlatvia.gov.lv/en/strengthening-quality-doctoral-studies-latvia-through-new-financing-system-improvements
+    accessed: '2026-12-23'

@@ -2,18 +2,32 @@ id: croatia
 name: Croatia
 capital: Zagreb
 stipend:
-  amount_eur_per_year: 24700
+  amount_eur_per_year: 25000
   is_taxable: true
   is_social_security_covered: true
   deductions_percent: 30.5
   local:
-    amount: 2060.25
+    amount: 2080.35
     currency: EUR
     per: month
-    description: Assistant (asistent) job coefficient 2.01 x salary base EUR 1,025 (from 1 Aug 2026), before seniority
+    description: Assistant (asistent) job coefficient 2.01 x salary base EUR 1,035 (from 1 Dec 2026), before seniority
+  pay_structure: steps
+  steps:
+    - label: Year 1 (no earlier work experience)
+      amount: 2080.35
+    - label: Year 4 (3 completed years of service)
+      amount: 2111.56
+      note: +0.5% per completed year of service
+    - label: Year 6 (5 completed years of service)
+      amount: 2132.36
+      note: Last year of a university contract
 tuition_fees:
   eu_students_eur_per_year: 1100
   non_eu_students_eur_per_year: 1100
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: By law, assistants attend the doctoral programme at the expense of the university or institute
 cost_of_living:
   estimated_monthly_expenses_eur: 800
   low_eur_per_month: 500
@@ -31,7 +45,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - HRZZ (Croatian Science Foundation)
+    - HRZZ (Croatian Science Foundation), Young Researchers' Career Development programme
+    - Universities and research institutes (state-funded assistant posts)
 happiness_index: 6.01
 climate:
   average_temperature_summer_c: 23
@@ -40,37 +55,67 @@ contact_portals:
   - title: Study in Croatia
     url: https://www.studyincroatia.hr
 description:
-  overview: PhD researchers are typically employed as assistants (asistent), often on Croatian Science Foundation (HRZZ) projects. Pay is the job coefficient (2.01) times the public-sector salary base (EUR 1,025 from August 2026), about EUR 2,060 gross or EUR 1,430 net per month, with full social security.
+  overview: PhD researchers are typically employed as assistants (asistent), often on Croatian Science Foundation (HRZZ) projects. Pay is the job coefficient (2.01) times the public-sector salary base (EUR 1,035 from December 2026), about EUR 2,080 gross or EUR 1,445 net per month, plus 0.5% per completed year of service. The programme lasts three years by law, but the contract runs six years at a university and five at a research institute.
   pros:
-    - Full employee rights, including health cover and pension accrual.
-    - Low cost of living in historical coastal/academic cities.
+    - A five- or six-year contract, longer than the programme itself.
+    - Prices are about 27% below the EU average, though tourist cities cost more.
   cons:
     - Low salary scale relative to Western European averages.
-    - Highly document-heavy public administration and language barrier.
 sources:
   - topic: pay
-    title: 'Plaće Hrvatska: salary base increases in science and higher education 2026'
-    url: https://place-hrvatska.com/vijesti/povecanje-placa-znanost-visoko-obrazovanje-travanj-2026/
-    accessed: '2026-09-29'
+    title: 'Official Gazette NN 11/2026: decision on the salary base for public services in 2026'
+    url: https://narodne-novine.nn.hr/clanci/sluzbeni/2026_01_11_86.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Regulation on job titles and coefficients in public services (NN 22/24), item 13.1.41 (copy hosted by University of Zagreb KBF)
+    url: https://www.kbf.unizg.hr/wp-content/uploads/2024/03/Uredba-o-nazivima-radnih-mjesta-uvjetima-za-raspored-i-koeficijentima-za-obracun-place-u-javnim-sluzbama.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Official Gazette NN 29/2024: Basic Collective Agreement for public services, article 57'
+    url: https://narodne-novine.nn.hr/clanci/sluzbeni/2024_03_29_458.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Act on Higher Education and Scientific Activity, article 44(1)
+    url: https://www.kbf.unizg.hr/wp-content/uploads/2024/03/Zakon-o-visokom-obrazovanju-i-znanstvenoj-djelatnosti.pdf
+    accessed: '2026-12-23'
   - topic: deductions
-    title: 'tportal: ministry data on university salaries (assistant median EUR 2,060 gross / 1,432 net)'
+    title: 'tportal: ministry data on university salaries, March 2026 (12 May 2026)'
     url: https://www.tportal.hr/vijesti/clanak/kolike-su-place-na-fakultetima-ministarstvo-objavilo-detaljne-podatke-20260512
-    accessed: '2026-09-29'
-    note: Croatia is not in OECD Taxing Wages; 30.5% derived from the ministry net/gross figures.
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Study in Croatia: finance and living costs'
-    url: https://www.studyincroatia.hr/live-and-work-in-croatia/finance-and-living-costs/
-    accessed: '2026-10-03'
-  - topic: living_costs
-    title: 'University of Zagreb: living and studying in Zagreb'
-    url: https://projects.unizg.hr/international_students/degree_seeking_students/living__studying_in_zagreb
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+    note: News report.
   - topic: tuition
     title: 'University of Zagreb, Faculty of Science: doctoral fees and funding'
     url: https://www.pmf.unizg.hr/phy/en/teaching/doctoral/enrolment/fees_and_funding
-    accessed: '2026-10-03'
-    note: Lowest of the Zagreb fees (EUR 1,100-3,000 a year depending on the faculty); usually paid by the project or employer for assistants.
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: Act on Higher Education and Scientific Activity, article 44(4)
+    url: https://www.kbf.unizg.hr/wp-content/uploads/2024/03/Zakon-o-visokom-obrazovanju-i-znanstvenoj-djelatnosti.pdf
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'University of Zagreb: living and studying in Zagreb (exchange students)'
+    url: https://www.unizg.hr/homepage/international-exchange/exchange-students/living-studying-in-zagreb/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Study in Croatia: finance and living costs'
+    url: https://www.studyincroatia.hr/live-and-work-in-croatia/finance-and-living-costs/
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'EU Immigration Portal: researcher in Croatia'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-croatia_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Act on Higher Education and Scientific Activity (NN 119/22), article 62 (copy hosted by University of Zagreb KBF)
+    url: https://www.kbf.unizg.hr/wp-content/uploads/2024/03/Zakon-o-visokom-obrazovanju-i-znanstvenoj-djelatnosti.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'HRZZ: call DOK-2025-02'
+    url: https://hrzz.hr/wp-content/uploads/DOK-2025-02_Natjecaj.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'HRZZ: call DOK-2025-02'
+    url: https://hrzz.hr/wp-content/uploads/DOK-2025-02_Natjecaj.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Act on Higher Education and Scientific Activity, article 44(1)
+    url: https://www.kbf.unizg.hr/wp-content/uploads/2024/03/Zakon-o-visokom-obrazovanju-i-znanstvenoj-djelatnosti.pdf
+    accessed: '2026-12-23'

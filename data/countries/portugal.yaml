@@ -10,10 +10,15 @@ stipend:
     amount: 1359.64
     currency: EUR
     per: month
-    description: 'FCT doctoral scholarship (BD) monthly allowance: EUR 1,309.64 in 2025 plus EUR 50 from 1 Jan 2026; exempt from income tax'
+    description: FCT doctoral grant (BD), monthly allowance from the 2026 table; exempt from income tax, paid 12 times a year
+  pay_structure: flat_rate
 tuition_fees:
   eu_students_eur_per_year: 2750
   non_eu_students_eur_per_year: 3500
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: FCT pays tuition straight to a Portuguese university, up to EUR 2,750 a year; if the international fee is higher, ask who covers the rest
 cost_of_living:
   estimated_monthly_expenses_eur: 910
   low_eur_per_month: 650
@@ -31,7 +36,9 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - FCT (Foundation for Science and Technology)
+    - FCT (Foundation for Science and Technology), being merged into the new agency AI²
+    - Universities and research units, mostly with FCT money
+    - Companies and other hosts (FCT non-academic line)
 happiness_index: 6.03
 climate:
   average_temperature_summer_c: 22
@@ -40,34 +47,80 @@ contact_portals:
   - title: Study & Research in Portugal
     url: https://www.study-research.pt
 description:
-  overview: PhD candidates in Portugal typically receive standard funding and research access.
+  overview: Most funded PhD candidates hold a grant from the national science foundation, FCT, for up to four years. It pays a flat EUR 1,359.64 a month in 2026, free of income tax, plus tuition of up to EUR 2,750 a year. You are a grant holder, not an employee, but you can join the voluntary social security scheme and FCT pays the minimum contribution. FCT is being merged into a new agency, AI².
   pros:
-    - Tax-free or structured funding options.
+    - The monthly rate goes up to EUR 2,168.65 during research stays abroad.
+    - The grant continues during parental leave.
   cons:
-    - Cost of living or stay-back complexities depending on nationality.
+    - 'Social security is not automatic: you have to sign up yourself.'
+    - 'Competition is strong: about 36% of applications succeeded in the 2026 FCT call.'
 sources:
   - topic: pay
-    title: 'FCT: scholarship values updated for 2026 (+EUR 50)'
-    url: https://www.fct.pt/en/fct-atualizou-o-valor-das-bolsas-para-2026/
-    accessed: '2026-09-29'
+    title: 'FCT: monthly maintenance allowance table 2026'
+    url: https://www.fct.pt/wp-content/uploads/2026/03/Tabela-de-Valores-SMM-2026.pdf
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'FCT: monthly maintenance allowance table 2025'
-    url: https://www.fct.pt/wp-content/uploads/2025/02/Tabela_valores_SMM_2025.pdf
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'AIMA: one year to look for work after completing 2nd/3rd-cycle studies (Lei 23/2007, art. 122 p)'
-    url: https://aima.gov.pt/pt/trabalhar/tendo-beneficiado-de-ar-para-estudantes-do-2-o-ou-3-o-ciclos-do-ensino-superior-ou-de-ar-para-investigacao-e-concluido-os-estudo
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'University of Porto (FEUP): cost of living and accommodation'
-    url: https://fe.up.pt/estudar/estudantes-estrangeiros/custo-de-vida-e-alojamento/
-    accessed: '2026-10-03'
-  - topic: living_costs
-    title: 'ISEG, University of Lisbon: living in Lisbon'
-    url: https://www.iseg.ulisboa.pt/en/live-iseg/living-in-lisbon/
-    accessed: '2026-10-03'
+    title: 'FCT: Research Grants Regulation 2025, article 18 (yearly update; no 13th or 14th payment)'
+    url: https://www.fct.pt/wp-content/uploads/2026/01/RBi_Republicado_2025.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Research Grant Holder Statute (Lei 40/2004, consolidated, Iscte copy), article 4
+    url: https://iscte-iul.pt/assets/files/2025/01/28/1738080773820_5__estatuto_do_bolseiro_de_investigacao_0.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'FCT: FAQ on research grants (who pays the voluntary social insurance)'
+    url: https://www.fct.pt/faq/bolsas-investigacao-fct/bolsas-fct-questoes-gerais/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'FCT: FAQ on parental leave'
+    url: https://www.fct.pt/faq/bolsas-investigacao-fct/4-parentalidade/
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Autoridade Tributária: binding ruling 30754, 23 November 2026 (quotes Secretary of State order 300/2012-XIX)'
+    url: https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/informacoes_vinculativas/CIRS/PIV_30754.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'NOVA FCT: tuition fees 2026/27 (Despacho 14/2026)'
+    url: https://www.fct.unl.pt/sites/default/files/despacho_14_2026_propinas_26_27.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'FCT: FAQ on research grants (who pays tuition)'
+    url: https://www.fct.pt/faq/bolsas-investigacao-fct/bolsas-fct-questoes-gerais/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'FCT: Research Grants Regulation 2025, Annex II (tuition cap in Portugal)'
+    url: https://www.fct.pt/wp-content/uploads/2026/01/RBi_Republicado_2025.pdf
+    accessed: '2026-12-23'
   - topic: tuition
     title: 'University of Porto: doctoral fees 2025/2026 (EUR 2,750 reference for national students; EUR 3,500-10,000 international)'
     url: https://sigarra.up.pt/fcup/en/noticias_geral.ver_noticia?p_nr=134841
     accessed: '2026-10-03'
     note: FCT doctoral grants pay the fees.
+  - topic: living_costs
+    title: 'University of Porto (FEUP): cost of living and accommodation'
+    url: https://fe.up.pt/estudar/estudantes-estrangeiros/custo-de-vida-e-alojamento/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'ISEG, University of Lisbon: living in Lisbon'
+    url: https://www.iseg.ulisboa.pt/en/live-iseg/living-in-lisbon/
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'AIMA: residence permit after 2nd/3rd-cycle studies or research, article 122.1 p)'
+    url: https://aima.gov.pt/pt/trabalhar/tendo-beneficiado-de-ar-para-estudantes-do-2-o-ou-3-o-ciclos-do-ensino-superior-ou-de-ar-para-investigacao-e-concluido-os-estudo
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'FCT: Research Grants Regulation (RBI), consolidated 2025'
+    url: https://www.fct.pt/wp-content/uploads/2026/01/RBi_Republicado_2025.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FCT: press release on the 2026 doctoral grants call, 23 February 2026'
+    url: https://www.fct.pt/wp-content/uploads/2026/02/2026_02_23_Nota_de_Impensa_Concurso-Bolsas-de-Doutoramento-2026.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Portuguese Government: AI² created by merging ANI and FCT'
+    url: https://portugal.gov.pt/gc25/comunicacao/comunicados/dominios-estrategicos-e-alocacao-orcamental-da-ai2-definidos-ate-outubro-apos-debate-alargado
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FCT: provisional results of the 2026 doctoral grants call, 31 July 2026'
+    url: https://www.fct.pt/wp-content/uploads/2026/07/2026_07_31_NI-Bolsas-Doutoramento-Resultados-Provisorios-2026.pdf
+    accessed: '2026-12-23'

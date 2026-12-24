@@ -5,7 +5,7 @@
 
 **Live site → [kazulak.github.io/find-country-for-phd](https://kazulak.github.io/find-country-for-phd/)**
 
-A small static website that compares doing a PhD in **30 European countries**: pay, taxes, living costs, tuition, post-PhD visa rules and a bit of weather, all in one place, with a source link next to the numbers that matter.
+A small static website that compares doing a PhD in **30 European countries**: pay, taxes, living costs, tuition, post-PhD visa rules and a bit of weather, all in one place, with a source link for every researched number.
 
 ![Screenshot of the home page](docs/screenshot.png)
 
@@ -21,13 +21,13 @@ So I collected them into one dataset and built a site around it. It's a side pro
 
 ## How this was built
 
-This project was built with heavy use of AI coding assistants, including [Claude Code](https://claude.com/claude-code): the code, the tests, and a large share of the data research and source-finding. I set the direction and decide what goes in. Because AI can get things wrong, every pay figure, tax rate and visa rule links to the official page it came from, and the automated figures are pulled straight from Eurostat, the OECD, the ECB and the World Happiness Report by a script.
+This project was built with heavy use of AI coding assistants, including [Claude Code](https://claude.com/claude-code): the code, the tests, and a large share of the data research and source-finding. I set the direction and decide what goes in. Because AI can get things wrong, every researched figure links to the page it came from: official pages where possible, and otherwise a labelled job ad, news report or calculation. The automated figures are pulled straight from Eurostat, the OECD, the ECB and the World Happiness Report by a script.
 
 ## What you can do with it
 
 - **Explore:** a card per country with estimated net pay, living costs, tuition and post-PhD stay rights. Filter by candidate status, region and price level.
 - **Take the Match Quiz:** four questions (citizenship, money priority, programme length, life outside the lab) and a transparent ranking. Every answer maps to a scoring dimension.
-- **Run the Budget Calculator:** start from a country's defaults, pick a city, adjust income and expenses, and see your monthly balance.
+- **Run the Budget Calculator:** start from a country's defaults, pick a cheaper or pricier city, choose who pays the fees, adjust income and expenses, and see your monthly balance.
 - **Compare side by side:** up to three countries in one table.
 - **Read the country pages:** one static page per country (e.g. [`/countries/germany/`](https://kazulak.github.io/find-country-for-phd/countries/germany/)), with how pay changes by year, stage or contract (e.g. Dutch salary steps, German 50–100% contracts, Polish pre/post-evaluation tiers), its sources and access dates, upsides, downsides and official portals.
 
@@ -37,15 +37,16 @@ The compiled dataset is also published as JSON at [`/data/countries.json`](https
 
 | Figure | Source | Updated |
 | --- | --- | --- |
-| **Pay** | Official pay tables and funder rules, one per country (e.g. TV-L E13, the Dutch university CAO, UKRI, SNSF, FCT). First-year gross, including guaranteed extras such as a 13th/14th month, plus the later steps or contract variants where pay changes (11 countries). | By hand, yearly |
+| **Pay** | Official pay tables and funder rules, one per country (e.g. TV-L E13, the Dutch university CAO, UKRI, SNSF, FCT). First-year gross, including guaranteed extras such as a 13th/14th month, plus the later steps, contract variants or real offers where pay changes. Each country says whether pay is a flat national rate, a legal minimum, a step scale or set per position. | By hand, yearly |
 | **Currency conversion** | ECB euro reference rates, annual average | Script |
-| **Tax & contributions** | OECD *Taxing Wages*: income tax + employee social contributions for a single person at 67% of the average wage. Untaxed stipends subtract only documented contributions (e.g. Polish pension contributions). | Script (by hand for 2 non-OECD countries) |
+| **Tax & contributions** | OECD *Taxing Wages*: income tax + employee social contributions for a single person at 67% of the average wage. Untaxed stipends subtract only documented contributions (e.g. Polish pension contributions). | Script (by hand where the OECD rate does not fit the salary or does not exist) |
 | **Price level** | Eurostat price level index, EU average = 100 | Script |
 | **Life satisfaction** | World Happiness Report (0–10), via Our World in Data | Script |
 | **Climate** | ERA5 reanalysis via Open-Meteo: mean January/July temperature in the capital, last 10 years | Script (occasionally) |
 | **Post-PhD stay** | European Migration Network comparison of national rules, plus national immigration sites | By hand |
 | **Living costs** | Monthly range from the cheaper to the most expensive university city, from official university, national study-portal, EURAXESS or visa-authority budgets | By hand, every year or two |
-| **Doctoral fees** | University fee pages and national portals, EU and non-EU, per year | By hand, every year or two |
+| **Programme length & funders** | Higher-education laws, funder rules and university pages. Length is the nominal or funded length, not the average time to finish | By hand, every year or two |
+| **Doctoral fees** | University fee pages and national portals, EU and non-EU, per year: the list price, and what a funded candidate normally pays | By hand, every year or two |
 
 The full method, the per-country source list and a step-by-step refresh checklist are in **[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)**.
 
@@ -54,8 +55,8 @@ The full method, the per-country source list and a step-by-step refresh checklis
 - Pay varies a lot *within* a country (field, funder, contract percentage, city). One representative figure per country is a simplification; the overview text gives ranges where known.
 - Net pay uses an average rate for a typical salary level, not your personal tax situation.
 - Living costs are student-style budgets from official portals. An employed PhD renting their own place usually spends more.
-- Fees assume a funded position: many are waived or paid by the funder. Self-funded doctorates can cost much more.
-- Typical programme length and the funder lists are not sourced yet. [`reports/data_report.md`](reports/data_report.md) tracks what's missing.
+- Fees are shown twice: the list price and what a funded candidate normally pays. The second depends on the funder and the university, so ask.
+- Programme length is the nominal or funded length. Many people take longer (5.1 years on average in Germany).
 - In some countries the documented pay simply doesn't cover living costs (Hungary's state scholarship, Poland's first-two-years minimum stipend). The site says so plainly.
 - Language (how far you get with English alone) isn't modelled, so the site doesn't pretend to rank it.
 

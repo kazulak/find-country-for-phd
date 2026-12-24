@@ -28,7 +28,7 @@ import { countries } from '../data/countries';
 
   <!-- Step 1: Citizenship -->
   <div class="quiz-step" id="step-1" style="display: none;">
-    <h3 class="step-title">1. What is your citizenship?</h3>
+    <h3 class="step-title" tabindex="-1">1. What is your citizenship?</h3>
     <p class="step-desc">This decides tuition rates and whether post-PhD visa rules matter to you.</p>
     <div class="option-grid">
       <label class="option-card glass-interactive">
@@ -46,7 +46,7 @@ import { countries } from '../data/countries';
 
   <!-- Step 2: Financial Model -->
   <div class="quiz-step" id="step-2" style="display: none;">
-    <h3 class="step-title">2. What's your top money priority?</h3>
+    <h3 class="step-title" tabindex="-1">2. What's your top money priority?</h3>
     <p class="step-desc">A PhD is years of your life. How should it pay?</p>
     <div class="option-grid">
       <label class="option-card glass-interactive">
@@ -61,15 +61,15 @@ import { countries } from '../data/countries';
       </label>
       <label class="option-card glass-interactive">
         <input type="radio" name="q-finance" value="tuition" class="quiz-radio" />
-        <span class="option-title">No Tuition Fees</span>
-        <span class="option-desc">The PhD itself shouldn't cost me money.</span>
+        <span class="option-title">Low Tuition Fees</span>
+        <span class="option-desc">Compares list prices, in case my funding doesn't cover the fees. Funded positions usually do.</span>
       </label>
     </div>
   </div>
 
   <!-- Step 3: Duration -->
   <div class="quiz-step" id="step-3" style="display: none;">
-    <h3 class="step-title">3. How long do you want to be a PhD student?</h3>
+    <h3 class="step-title" tabindex="-1">3. How long do you want to be a PhD student?</h3>
     <p class="step-desc">Typical programme length ranges from 3 to 4 years, depending on the country.</p>
     <div class="option-grid">
       <label class="option-card glass-interactive">
@@ -87,7 +87,7 @@ import { countries } from '../data/countries';
 
   <!-- Step 4: Life outside the lab -->
   <div class="quiz-step" id="step-4" style="display: none;">
-    <h3 class="step-title">4. What matters most outside the lab?</h3>
+    <h3 class="step-title" tabindex="-1">4. What matters most outside the lab?</h3>
     <p class="step-desc">You will have a life outside the lab. Probably.</p>
     <div class="option-grid">
       <label class="option-card glass-interactive">
@@ -112,7 +112,7 @@ import { countries } from '../data/countries';
   <div class="quiz-results" id="quiz-results" style="display: none;">
     <div class="results-header">
       <span class="results-sparkle" aria-hidden="true">✨</span>
-      <h3>Your Matches</h3>
+      <h3 id="results-title" tabindex="-1">Your Matches</h3>
       <p>Ranked by a weighted score of the figures in this dataset. Use it to start a shortlist, not to make the decision.</p>
     </div>
 
@@ -210,6 +210,11 @@ import { countries } from '../data/countries';
     font-size: 1.75rem;
     font-weight: 800;
     color: var(--text-primary);
+  }
+
+  .step-title:focus,
+  #results-title:focus {
+    outline: none; /* focused by script only, not a tab stop */
   }
 
   .quiz-error {
@@ -479,6 +484,8 @@ import { countries } from '../data/countries';
       const el = document.getElementById(`step-${i}`);
       if (el) el.style.display = i === step ? 'flex' : 'none';
     }
+    // Move focus with the question, so keyboard and screen-reader users don't lose their place.
+    document.querySelector<HTMLElement>(`#step-${step} .step-title`)?.focus();
 
     // Update Progress
     if (progressBar) {
@@ -591,10 +598,10 @@ import { countries } from '../data/countries';
 
         const scoreHTML = item.eligible 
           ? `<span class="match-percentage-badge">${item.score}% Match</span>`
-          : `<span class="match-percentage-badge disqualified-badge" style="background: rgba(239, 68, 68, 0.1); color: var(--accent); border-color: var(--accent); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700;">Excluded</span>`;
+          : `<span class="match-percentage-badge disqualified-badge" style="background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700;">Excluded</span>`;
 
         return `
-          <div class="result-item glass-interactive ${item.eligible ? '' : 'disqualified-item'}" style="${item.eligible ? '' : 'opacity: 0.65;'}">
+          <div class="result-item glass-interactive ${item.eligible ? '' : 'disqualified-item'}">
             <span class="result-rank-num">#${idx + 1}</span>
             <span class="result-flag" aria-hidden="true">${escapeHtml(item.country.flag)}</span>
             <div class="result-content">
@@ -633,6 +640,7 @@ import { countries } from '../data/countries';
     }
 
     if (resultsDiv) resultsDiv.style.display = 'block';
+    document.getElementById('results-title')?.focus();
   }
 
   // Bind Listeners
