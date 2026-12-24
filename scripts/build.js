@@ -48,6 +48,9 @@ function runBuild() {
   fs.writeFileSync(path.join(publicDataDir, 'cities.json'), JSON.stringify(cities, null, 2) + '\n', 'utf8');
   console.log(`Compiled ${cities.length} cities to public/data/cities.json`);
 
+  // Home cities for the distance figures, downloaded only when someone picks one
+  fs.copyFileSync(path.join(__dirname, '../data/places.json'), path.join(publicDataDir, 'places.json'));
+
   // Provenance of the automated figures (written by `npm run data:refresh`).
   const meta = fs.existsSync(metaPath) ? yaml.load(fs.readFileSync(metaPath, 'utf8')) : { refreshed: null, automated_sources: {} };
   fs.writeFileSync(path.join(publicDataDir, 'meta.json'), JSON.stringify(meta, null, 2) + '\n', 'utf8');

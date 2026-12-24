@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HomeCity from '../../components/HomeCity.astro';
 import RoomBar from '../../components/RoomBar.astro';
 import { meta } from '../../data/countries';
 import { BILLS, cities, citiesIn, degrees, hours, people, RENT_KIND, SURVEY } from '../../data/cities';
@@ -125,6 +126,14 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
         </dl>
       </section>
 
+      <section class="home" data-name={city.name} data-country={city.countryName} data-lat={city.lat} data-lon={city.lon}>
+        <h2>Getting home</h2>
+        <HomeCity />
+        <p id="home-km" role="status"></p>
+        <p id="home-route" hidden><a rel="noopener noreferrer">Train and coach times on Google Maps</a></p>
+        <p class="small muted">Distance in a straight line, so the trip itself is longer. Your choice stays in this browser until you open the map link.</p>
+      </section>
+
       {siblings.length > 1 && (
         <section>
           <h2>Cities in {withThe(city.countryName)}</h2>
@@ -170,7 +179,30 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
   </div>
 </Layout>
 
+<script>
+  import { getHome, kmFrom, onHomeChange, routeUrl } from '../../lib/home';
+
+  const section = document.querySelector<HTMLElement>('.home')!;
+  const { name, country, lat, lon } = section.dataset as Record<string, string>;
+  function show() {
+    const home = getHome();
+    const km = home ? kmFrom(home, { lat: Number(lat), lon: Number(lon) }) : 0;
+    document.getElementById('home-km')!.textContent = !home ? ''
+      : km ? `${name} is about ${km.toLocaleString('en-GB')} km from ${home.name}.` : `${name} is home.`;
+    const route = document.getElementById('home-route')!;
+    route.hidden = !km;
+    if (home) route.querySelector('a')!.href = routeUrl(home, { name, countryName: country });
+  }
+  onHomeChange(show);
+  show();
+</script>
+
 <style>
+  .home { display: grid; gap: 10px; }
+  .home h2 { margin-bottom: 2px; }
+  .home :global(.home-city) { max-width: 340px; }
+  #home-km { font-weight: 700; font-size: 1.1rem; }
+  #home-km:empty { display: none; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; }
   .crumbs a { display: inline-flex; align-items: center; gap: 8px; }
   .crumbs a:first-child::before { content: '←'; }

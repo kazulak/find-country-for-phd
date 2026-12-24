@@ -15,3 +15,6 @@ export const STATUS_LABEL = {
   Fellowship: 'Stipend + social security',
   Student: 'Stipend',
 } as const;
+
+/** For matching what people type: "Poznan" should find Poznań. */
+export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase();

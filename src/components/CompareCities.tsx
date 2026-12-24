@@ -1,6 +1,7 @@
 import React from 'react';
 import { BILLS, cities, degrees, hours, people, RENT_KIND, SURVEY, type City } from '../data/cities';
 import { cityUrl, euro } from '../lib/format';
+import { kmFrom, kmText, useHome } from '../lib/home';
 import { leftAfterRoom } from '../../lib/score-engine.js';
 import SideBySide, { type Group } from './SideBySide';
 
@@ -46,10 +47,15 @@ const GROUPS: Group<City>[] = [
 ];
 
 export default function CompareCities() {
+  const home = useHome();
+  const groups = home ? GROUPS.map((g) => (g.title !== 'The city' ? g : {
+    ...g,
+    rows: [...g.rows, { label: `Distance from ${home.name}`, show: (c: City) => kmText(kmFrom(home, c)), value: (c: City) => kmFrom(home, c), best: 'low' as const }],
+  })) : GROUPS;
   return (
     <SideBySide
       items={cities}
-      groups={GROUPS}
+      groups={groups}
       start={['munich', 'london', 'delft', 'poznan']}
       noun="city"
       url={cityUrl}
