@@ -51,6 +51,11 @@ const MEASURES = [
     value: (c: Country) => c.climate.winterC, show: (n: number) => `${degrees(n)} in January`,
     steps: ['Below −2°C', '−2 to 0°C', '1 to 3°C', '4 to 7°C', '8°C or more'], note: 'average in the capital',
   },
+  {
+    id: 'english', label: 'English', colours: ['step-1', 'step-2', 'step-3', 'step-4', 'step-5'], limits: [40, 55, 70, 85],
+    value: (c: Country) => c.englishPercent, show: (n: number) => `${n}% speak English`,
+    steps: ['Under 40%', '40–54%', '55–69%', '70–84%', '85% or more'], note: `people who can hold a conversation in it. No data for ${new Intl.ListFormat('en-GB').format(byName.filter((c) => c.englishPercent === null).map((c) => c.name))}`,
+  },
 ];
 type Measure = (typeof MEASURES)[number];
 const colourOf = (m: Measure, c: Country, isEu: boolean) => {
@@ -112,6 +117,7 @@ const ends = [true, false].map((isEu) => {
               data-pay={say(MEASURES[1], c, true)}
               data-happy={say(MEASURES[2], c, true)}
               data-winter={say(MEASURES[3], c, true)}
+              data-english={say(MEASURES[4], c, true)}
             ><path d={outlines[c.id].d} /></a>
           ))}
           <path class="ring" d="" />
@@ -202,6 +208,7 @@ const ends = [true, false].map((isEu) => {
   [data-measure='pay'] .land path { fill: var(--pay) !important; }
   [data-measure='happy'] .land path { fill: var(--happy) !important; }
   [data-measure='winter'] .land path { fill: var(--winter) !important; }
+  [data-measure='english'] .land path { fill: var(--english) !important; }
   .land:hover path { stroke: var(--ink); stroke-width: 2px; }
   .land:focus-visible path { stroke: var(--ink); stroke-width: 4px; }
   svg .ring { fill: none; stroke: var(--ink); stroke-width: 2.5px; pointer-events: none; }
@@ -209,7 +216,8 @@ const ends = [true, false].map((isEu) => {
 
   .key { display: none; margin-top: 12px; }
   [data-measure='left'] .key[data-for='left'], [data-measure='pay'] .key[data-for='pay'],
-  [data-measure='happy'] .key[data-for='happy'], [data-measure='winter'] .key[data-for='winter'] { display: block; }
+  [data-measure='happy'] .key[data-for='happy'], [data-measure='winter'] .key[data-for='winter'],
+  [data-measure='english'] .key[data-for='english'] { display: block; }
   .key ul { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; color: var(--ink-2); }
   .key li { display: flex; align-items: center; gap: 7px; }
   .key i { width: 16px; height: 12px; border-radius: 3px; }

@@ -14,7 +14,7 @@ const LEVELS = [
   { value: 1, label: 'A bit' },
   { value: 3, label: 'A lot' },
 ];
-const DEFAULTS: Weights = { money: 3, security: 1, stay: 1, happiness: 1, winters: 0, length: 0 };
+const DEFAULTS: Weights = { money: 3, security: 1, stay: 1, happiness: 1, english: 0, winters: 0, length: 0 };
 const PRIORITY_KEYS = Object.keys(PRIORITIES) as Key[];
 const MUST_KEYS = Object.keys(MUST_HAVES) as Must[];
 const DETAILED = 5;

@@ -3,6 +3,7 @@
  *
  *   price level index   Eurostat prc_ppp_ind (PLI, EU27_2020 = 100, household consumption)
  *   life satisfaction   World Happiness Report (Cantril ladder), via Our World in Data
+ *   PhDs from abroad     Eurostat educ_uoe_mobs03 (mobile students, ISCED 8, % of all PhD students)
  *   climate             Open-Meteo historical API (ERA5 reanalysis), capital city, 10 full years
  *   pay deductions      OECD Taxing Wages (income tax + employee SSC at 67% of the average wage)
  *                       -> stipend.deductions_percent, for taxed salaries in OECD countries
@@ -108,6 +109,23 @@ async function fetchLifeSatisfaction(isoCodes) {
   return { years: [...yearsSeen].sort(), values, url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' };
 }
 
+/** Share of PhD students who came from abroad: latest year Eurostat has for each country. */
+async function fetchPhdsFromAbroad(isoCodes) {
+  const data = await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/educ_uoe_mobs03'
+    + '?format=JSON&lang=EN&isced11=ED8&sex=T&unit=PC&partner=WRL_X_REP&sinceTimePeriod=2018');
+  const [geo, time] = ['geo', 'time'].map((d) => data.dimension[d].category.index);
+  const nTime = data.size[data.id.indexOf('time')];
+  if (data.id.at(-1) !== 'time' || data.id.at(-2) !== 'geo') throw new Error('Eurostat educ_uoe_mobs03: unexpected layout');
+  const values = {};
+  for (const iso of isoCodes) {
+    const found = Object.entries(time).sort((a, b) => b[1] - a[1])
+      .map(([year, t]) => ({ year: Number(year), percent: data.value[geo[EUROSTAT_GEO[iso] || iso] * nTime + t] }))
+      .find((v) => typeof v.percent === 'number');
+    values[iso] = found ? { percent: Math.round(found.percent), year: found.year } : { percent: null, year: null };
+  }
+  return { values, url: 'https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_mobs03/default/table' };
+}
+
 /** ECB annual average reference rates (units of currency per 1 EUR). */
 async function fetchExchangeRates(currencies) {
   const needed = currencies.filter(c => c !== 'EUR');
@@ -206,6 +224,8 @@ async function main() {
   const pli = await fetchPriceLevels(isoCodes);
   console.log('Fetching World Happiness Report scores ...');
   const whr = await fetchLifeSatisfaction(isoCodes);
+  console.log('Fetching Eurostat PhD students from abroad ...');
+  const abroad = await fetchPhdsFromAbroad(isoCodes);
   const currencies = [...new Set(profiles.flatMap(p => [p.data.stipend.local?.currency, p.data.cost_of_living.local?.currency]).filter(Boolean))];
   console.log(`Fetching ECB exchange rates (${currencies.join(', ') || 'none needed'}) ...`);
   const fx = await fetchExchangeRates(currencies);
@@ -228,6 +248,8 @@ async function main() {
     const updates = [
       ['index_relative_to_eu_average', p.data.cost_of_living.index_relative_to_eu_average, pli.values[iso]],
       ['happiness_index', p.data.happiness_index, whr.values[iso]],
+      ['phd_from_abroad_percent', p.data.phd_from_abroad_percent, abroad.values[iso].percent],
+      ['phd_from_abroad_year', p.data.phd_from_abroad_year, abroad.values[iso].year],
     ];
 
     if (withClimate) {
@@ -287,6 +309,11 @@ async function main() {
         source: 'World Happiness Report (Cantril ladder, 0-10), via Our World in Data',
         year: whr.years.length === 1 ? whr.years[0] : whr.years.join(', '),
         url: whr.url,
+      },
+      phd_from_abroad: {
+        source: 'Eurostat, educ_uoe_mobs03: mobile students from abroad, % of all doctoral students (ISCED 8)',
+        year: 'latest per country',
+        url: abroad.url,
       },
       climate: {
         source: 'Open-Meteo historical weather API (ERA5 reanalysis): mean daily temperature in the capital, January and July',

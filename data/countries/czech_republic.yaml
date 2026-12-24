@@ -40,6 +40,9 @@ funding_availability:
     - Czech Science Foundation (GACR)
     - University grants (e.g. GAUK at Charles University)
 happiness_index: 6.82
+english_speakers_percent: 43
+phd_from_abroad_percent: 29
+phd_from_abroad_year: 2025
 climate:
   average_temperature_summer_c: 21
   average_temperature_winter_c: 1
@@ -144,3 +147,8 @@ sources:
     title: 'Charles University: news on the doctoral study reform'
     url: https://phd.cuni.cz/PHD-355.html
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

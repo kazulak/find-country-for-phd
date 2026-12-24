@@ -51,6 +51,9 @@ funding_availability:
     - Swedish Research Council (Vetenskapsrådet)
     - Knut and Alice Wallenberg Foundation
 happiness_index: 7.26
+english_speakers_percent: 91
+phd_from_abroad_percent: 37
+phd_from_abroad_year: 2025
 climate:
   average_temperature_summer_c: 18
   average_temperature_winter_c: -1
@@ -116,3 +119,8 @@ sources:
     title: 'Knut and Alice Wallenberg Foundation: home page'
     url: https://kaw.wallenberg.org/en
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

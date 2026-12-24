@@ -61,6 +61,9 @@ test.describe('map', () => {
     await expect(page.locator('#luxembourg')).toBeVisible();
     const fill = () => land(page, 'Luxembourg').locator('path').evaluate((el) => getComputedStyle(el).fill);
     const money = await fill();
+    await page.getByRole('radio', { name: 'English' }).check();
+    await expect(page.locator('.key[data-for="english"]')).toContainText('No data for Norway and Switzerland');
+    await expect(land(page, 'Sweden')).toHaveAttribute('data-english', '91% speak English');
     await page.getByRole('radio', { name: 'January weather' }).check();
     expect(await fill()).not.toBe(money);
     await expect(page.locator('.key:visible')).toContainText('January weather');

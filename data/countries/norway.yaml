@@ -51,6 +51,10 @@ funding_availability:
     - University-funded PhD positions
     - Research Council of Norway (including the Industrial and Public Sector PhD schemes)
 happiness_index: 7.24
+english_speakers_percent: null
+english_speakers_note: 'The EU survey does not cover Norway. In EF''s online English test, which people choose to take, it ranks 8th of 117 countries'
+phd_from_abroad_percent: 26
+phd_from_abroad_year: 2024
 climate:
   average_temperature_summer_c: 18
   average_temperature_winter_c: -3
@@ -128,3 +132,8 @@ sources:
     title: 'Research Council of Norway: rates for researcher time and PhD positions'
     url: https://www.forskningsradet.no/finansiering/hvordan-skrive-soknad/budsjett/innehold/satser-stipendiatstillinger/
     accessed: '2026-12-23'
+  - topic: language
+    title: 'EF English Proficiency Index 2026'
+    url: https://www.ef.co.uk/assetscdn/cefcom-epi-site/reports/2026/ef-epi-2026-english.pdf
+    accessed: '2026-12-24'
+    note: 'Test takers choose to take part, so it does not describe the whole population'

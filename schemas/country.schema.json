@@ -13,6 +13,9 @@
     "visa_and_work_rights",
     "funding_availability",
     "happiness_index",
+    "english_speakers_percent",
+    "phd_from_abroad_percent",
+    "phd_from_abroad_year",
     "climate",
     "contact_portals",
     "sources"
@@ -325,6 +328,25 @@
       "minimum": 0,
       "maximum": 10
     },
+    "english_speakers_percent": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "People who can hold a conversation in English, % (null: no comparable survey)"
+    },
+    "english_speakers_note": {
+      "type": "string",
+      "minLength": 10
+    },
+    "phd_from_abroad_percent": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "phd_from_abroad_year": {
+      "type": ["integer", "null"],
+      "minimum": 2015
+    },
     "climate": {
       "type": "object",
       "required": [
@@ -419,6 +441,7 @@
               "visa",
               "tuition",
               "phd_system",
+              "language",
               "living_costs",
               "funding"
             ]

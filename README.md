@@ -25,7 +25,7 @@ This project was built with heavy use of AI coding assistants, including [Claude
 
 ## What you can do with it
 
-- **Explore the map:** colour Europe by money left over, net pay, life satisfaction or January weather. Pick a country to zoom in on its cities and what a room costs in each.
+- **Explore the map:** colour Europe by money left over, net pay, life satisfaction, January weather or how many people speak English. Pick a country to zoom in on its cities and what a room costs in each.
 - **Compare cities:** what is left of a PhD salary after paying for a room in Munich, London, Delft or Poznań, what residents say about living there (where Eurostat surveyed them), and how short the winter days get. Every city has its own page (e.g. [`/cities/poznan/`](https://kazulak.github.io/find-country-for-phd/cities/poznan/)).
 - **See every country at once:** one table with net pay drawn against living costs on a shared euro axis, so you can see where money is left over and where it runs short. Sort it, filter it, tick a few countries to compare.
 - **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
@@ -47,6 +47,8 @@ The compiled dataset is also published as JSON at [`/data/countries.json`](https
 | **Tax & contributions** | OECD *Taxing Wages*: income tax + employee social contributions for a single person at 67% of the average wage. Untaxed stipends subtract only documented contributions (e.g. Polish pension contributions). | Script (by hand where the OECD rate does not fit the salary or does not exist) |
 | **Price level** | Eurostat price level index, EU average = 100 | Script |
 | **Life satisfaction** | World Happiness Report (0–10), via Our World in Data | Script |
+| **English** | Special Eurobarometer 540 (2023): people who say they can hold a conversation in English. UK: 2021 census. No comparable figure for Norway and Switzerland | By hand, when a new survey comes out |
+| **PhD students from abroad** | Eurostat, share of all doctoral students | Script |
 | **Climate** | ERA5 reanalysis via Open-Meteo: mean January/July temperature in the capital, last 10 years | Script (occasionally) |
 | **Room prices in cities** | Rent reports, listing sites, university housing pages and guides, one per city. Each city page says which kind it is, because they are not like for like | By hand, yearly |
 | **City residents' views, students** | Eurostat city statistics: the 2023 survey of residents (45 of the 84 cities) and students per 100 residents | Script |

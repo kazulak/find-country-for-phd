@@ -52,6 +52,9 @@ funding_availability:
     - The Cyprus Institute graduate fellowships
     - Research and Innovation Foundation (PhD in Industry programme)
 happiness_index: 6.13
+english_speakers_percent: 80
+phd_from_abroad_percent: 32
+phd_from_abroad_year: 2025
 climate:
   average_temperature_summer_c: 30
   average_temperature_winter_c: 11
@@ -142,3 +145,8 @@ sources:
     title: 'Cyprus Government Funding Programmes Portal: PhD in Industry'
     url: https://www.fundingprogrammesportal.gov.cy/en/call/call-for-proposals-for-the-phd-in-industry-programme-2/
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Special Eurobarometer 540, annex, table D48.alllang (September-October 2023)'
+    url: https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141
+    accessed: '2026-12-24'
+    note: 'People aged 15+ who speak English as a mother tongue or well enough to have a conversation, by their own account'

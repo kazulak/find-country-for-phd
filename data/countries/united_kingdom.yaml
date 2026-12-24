@@ -57,6 +57,10 @@ funding_availability:
     - Cancer Research UK
     - University scholarships
 happiness_index: 6.69
+english_speakers_percent: 98
+english_speakers_note: 'From the 2021 census of England and Wales, not the EU survey: English (or Welsh) as a main language, or spoken well'
+phd_from_abroad_percent: 41
+phd_from_abroad_year: 2019
 climate:
   average_temperature_summer_c: 19
   average_temperature_winter_c: 5
@@ -152,3 +156,8 @@ sources:
     title: 'Cancer Research UK: opportunities for PhDs'
     url: https://www.cancerresearchuk.org/for-researchers/develop-your-research-career/opportunities-for-phds
     accessed: '2026-12-23'
+  - topic: language
+    title: 'Census 2021: language, England and Wales (ONS)'
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/languageenglandandwales/census2021
+    accessed: '2026-12-24'
+    note: '91.1% have English or Welsh as a main language and another 7.1% are proficient in it'
