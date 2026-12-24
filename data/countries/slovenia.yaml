@@ -2,37 +2,51 @@ id: slovenia
 name: Slovenia
 capital: Ljubljana
 stipend:
-  amount_eur_per_year: 28000
+  amount_eur_per_year: 26800
   is_taxable: true
   is_social_security_covered: true
   deductions_percent: 33
   local:
-    amount: 2332.62
+    amount: 2234.04
     currency: EUR
     per: month
-    description: Young researcher (mladi raziskovalec), public-sector salary grade 22
+    description: 'Young researcher (mladi raziskovalec), public-sector grade 22: basic pay from 1 December 2026 under the phased pay reform (full grade value from 2028)'
+  pay_structure: steps
+  steps:
+    - label: From December 2026
+      amount: 2234.04
+    - label: From July 2027
+      amount: 2334.04
+      note: Phased pay reform; the same for everyone in the grade
+    - label: From January 2028
+      amount: 2353.61
+      note: Before any general indexation
 tuition_fees:
   eu_students_eur_per_year: 2900
   non_eu_students_eur_per_year: 2900
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: 'Young researchers: the employing faculty pays the tuition from ARIS funding. Other doctoral students pay the list price'
 cost_of_living:
   estimated_monthly_expenses_eur: 600
-  low_eur_per_month: 500
-  high_eur_per_month: 700
+  low_eur_per_month: 400
+  high_eur_per_month: 800
   index_relative_to_eu_average: 91
   local:
-    low: 500
-    high: 700
+    low: 400
+    high: 800
     currency: EUR
-    description: 'Study in Slovenia: at least EUR 500, about EUR 700 to live comfortably; Ljubljana is pricier than Maribor'
+    description: European Commission range for Slovenia (student budgets). The University of Ljubljana says at least EUR 700 to live comfortably there
 phd_system:
-  typical_duration_years: 3.5
+  typical_duration_years: 4
   is_employee_status: true
 visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Slovenian Research Agency (ARRS)
-    - Ministry co-funding for doctoral study
+    - 'Slovenian Research and Innovation Agency (ARIS, formerly ARRS): young researchers programme'
+    - State co-funding of doctoral tuition (through the universities; not for young researchers)
 happiness_index: 6.87
 climate:
   average_temperature_summer_c: 22
@@ -41,32 +55,70 @@ contact_portals:
   - title: Study in Slovenia
     url: https://www.studyinslovenia.si
 description:
-  overview: Most doctoral researchers are employed through the national 'young researcher' (mladi raziskovalec) programme on four-year contracts, paid in public-sector salary grade 22 (about EUR 2,330 gross/month in 2026), plus meal and travel allowances.
+  overview: 'The main funded route is the national ''young researcher'' (mladi raziskovalec) programme: a fixed-term job of up to four years with tuition paid. Pay is public-sector grade 22, phased in by a national reform: EUR 2,234 gross a month from December 2026, reaching EUR 2,354 in January 2028, plus meal and travel allowances.'
   pros:
-    - Full employee status with pension, travel, and lunch allowances.
-    - Clean, safe, and beautiful alpine nature.
+    - Young researchers are employees with social insurance, and meals and commuting are reimbursed.
+    - Tuition is paid for young researchers.
   cons:
-    - Limited number of Young Researcher slots available annually.
-    - Language barrier for teaching and local administration.
+    - 'Few places: the University of Ljubljana advertised 119 young-researcher positions in its first 2026 call. Other doctoral students pay tuition.'
+    - The post-study permit lets you look for work, but not work on it.
 sources:
+  - topic: pay
+    title: 'Ministry of Public Administration: pay calculator for the transitional period, 15 April 2026 (xlsx)'
+    url: https://www.gov.si/assets/ministrstva/MNZJU/MJU/Nov-placni-sistem/Aplikacije/Aplikacija-nova-DM-po-1-1-2025/Aplikacija-za-spremembe-placnega-razreda-ali-delovnega-mesta-vnos-preko-spustnega-seznama-15.-4.-2026.xlsx
+    accessed: '2026-12-23'
+    note: Spreadsheet from the ministry, row H017002022 (young researcher, grade 22).
+  - topic: pay
+    title: 'Ministry of Public Administration: letter on the pay adjustment of 1 April 2026 (docx)'
+    url: https://www.gov.si/assets/ministrstva/MNZJU/MJU/Nov-placni-sistem/Pojasnila/Uskladitev-osnovnih-plac-in-placne-lestvice-s-1.-aprilom-2026.docx
+    accessed: '2026-12-23'
   - topic: pay
     title: 'University of Ljubljana: young researchers'
     url: https://www.uni-lj.si/raziskovanje/mladi-raziskovalci
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'ARIS: stable funding and young researchers'
+    url: https://www.aris-rs.si/dejavnosti/financiranje-znanosti/stabilno-financiranje-in-mladi-raziskovalci
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Study in Slovenia: cost of living'
-    url: https://studyinslovenia.si/live/cost-of-living/
-    accessed: '2026-10-03'
   - topic: tuition
-    title: 'University of Ljubljana, Faculty of Arts: doctoral study enrolment (EUR 11,600 for four years)'
+    title: 'University of Ljubljana, Faculty of Arts: doctoral enrolment'
     url: https://www.ff.uni-lj.si/en/study/third-cycle-doctoral-study-programmes/application-enrolment
-    accessed: '2026-10-03'
-    note: Study in Slovenia gives EUR 2,000-6,000 a year; fees are covered for young researchers.
+    accessed: '2026-12-23'
+    note: EUR 11,600 for the four-year programme, one faculty.
+  - topic: tuition
+    title: 'University of Ljubljana: young researchers'
+    url: https://www.uni-lj.si/raziskovanje/mladi-raziskovalci
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'European Commission, Study in Europe: Slovenia'
+    url: https://education.ec.europa.eu/study-in-europe/country-profiles/slovenia
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'University of Ljubljana: accommodation, transport and cost of living'
+    url: https://www.uni-lj.si/en/study/international-students/accommodation-transport-and-cost-of-living
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Infotujci (government information for foreigners): permit for students to seek employment or self-employment'
+    url: https://infotujci.si/en/vsebina/drzavljani-izven-eu/temporary-residence-permit/based-on-studies/dovoljenje-za-zacasno-prebivanje-studentov-zaradi-iskanja-zaposlitve-ali-samozaposlitve/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'University of Ljubljana: young researchers'
+    url: https://www.uni-lj.si/raziskovanje/mladi-raziskovalci
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'University of Ljubljana: 2026 call for young researchers (119 positions)'
+    url: https://www.uni-lj.si/assets/Sluzba-za-doktorski-studij/Mladi-raziskovalci/1-razpis-2026/Razpis-za-mlade-raziskovalke-in-raziskovalce.pdf
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: funding
+    title: 'ARIS: home page'
+    url: https://www.aris-rs.si/en
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'University of Ljubljana: doctoral tuition fee and co-funding'
+    url: https://www.uni-lj.si/studij/doktorski-studij/solnina-in-sofinanciranje
+    accessed: '2026-12-23'

@@ -11,19 +11,36 @@ stipend:
     currency: NOK
     per: year
     description: PhD research fellow (code 1017) salary advertised by NTNU and UiO in 2026; the central minimum was removed on 1 May 2026
+  pay_structure: steps
+  steps:
+    - label: Year 1
+      amount: 550800
+    - label: Year 2
+      amount: 567324
+      note: +3% seniority under NTNU guidelines (2025)
+    - label: Year 3
+      amount: 584344
+      note: +3% seniority
+    - label: Year 4 (contracts with teaching duties)
+      amount: 601874
+      note: +3% seniority
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Doctoral candidates are normally exempt from tuition at public institutions
 cost_of_living:
-  estimated_monthly_expenses_eur: 1310
-  low_eur_per_month: 1290
-  high_eur_per_month: 1320
+  estimated_monthly_expenses_eur: 1440
+  low_eur_per_month: 1320
+  high_eur_per_month: 1560
   index_relative_to_eu_average: 134
   local:
-    low: 15169
-    high: 15488
+    low: 15488
+    high: 18250
     currency: NOK
-    description: 'Low: NTNU estimate for Trondheim. High: UDI subsistence requirement for students (Oslo budgets are similar, about NOK 15,250)'
+    description: 'Low: national student budget used by NTNU. High: average rent for a one-room flat in Oslo plus the non-housing part of the University of Oslo budget (derived)'
 phd_system:
   typical_duration_years: 3.5
   is_employee_status: true
@@ -31,8 +48,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - Research Council of Norway
-    - University PhD Positions (Employed)
+    - University-funded PhD positions
+    - Research Council of Norway (including the Industrial and Public Sector PhD schemes)
 happiness_index: 7.24
 climate:
   average_temperature_summer_c: 18
@@ -41,39 +58,73 @@ contact_portals:
   - title: Study in Norway
     url: https://www.studyinnorway.no
 description:
-  overview: PhD research fellows (stipendiat, code 1017) are public employees. Universities such as NTNU and UiO advertise NOK 550,800 gross/year in 2026; the central minimum was removed from the state agreement in May 2026, so salaries are now set per university. Full employee benefits and state pension apply.
+  overview: PhD research fellows (stipendiat, code 1017) are public employees. Universities such as NTNU and Oslo advertise from NOK 550,800 gross/year in 2026. The central minimum was removed from the state agreement in May 2026, so pay is set locally and can be negotiated; NTNU's guidelines give 3% more per year of seniority. Fellows are members of the public service pension fund.
   pros:
-    - Excellent starting salary with full public servant benefits.
-    - Exceptional work-life balance and generous parental leave.
+    - Pay usually rises every year with seniority.
+    - Membership of the public service pension fund.
   cons:
     - Very high cost of living, especially for services and eating out.
-    - Highly competitive application process.
 sources:
+  - topic: pay
+    title: 'Jobbnorge (NTNU): up to 7 PhD research fellow positions, deadline 01.10.2026'
+    url: https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/304877
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: pay
+    title: 'Finn.no: stipendiat in galenic pharmacy (University of Oslo)'
+    url: https://www.finn.no/job/ad/449182054
+    accessed: '2026-12-23'
+    note: Job advertisement.
   - topic: pay
     title: 'Tekna: pay for research fellows in the state sector'
     url: https://www.tekna.no/lonn-og-arbeidsvilkar/stipendiat--phd/lonn-for-stipendiater-i-statlig-sektor/
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'Jobbnorge: PhD research fellow positions (NOK 550,800)'
-    url: https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/304877
-    accessed: '2026-09-29'
+    title: 'NTNU Faculty of Medicine and Health Sciences: pay guidelines, 1 May 2025'
+    url: https://i.ntnu.no/documents/portlet_file_entry/1305837853/Retningslinjer+for+l%C3%B8nnsfastsettelse+ved+MH_1.mai.+2025.pdf/bb6aa665-9eb3-f01c-3720-008a503ee465
+    accessed: '2026-12-23'
+    note: Dated before the May 2026 rule change; no newer version was found.
+  - topic: pay
+    title: 'University of Oslo: the 2026 salary settlement'
+    url: https://www.uio.no/english/for-employees/current-matters/2026/salary-settlement.html
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'UDI: job seekers (up to one year after completing education in Norway)'
-    url: https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'Study in Norway: cost and requirements'
+    url: https://studyinnorway.no/cost-and-requirements
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'NTNU: self-financing students (NOK 15,169/month)'
+    title: 'NTNU: self-financing students'
     url: https://www.ntnu.edu/studies/financingandscholarships/is_self_financing
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Statistics Norway: rental market survey, average monthly rents'
+    url: https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'University of Oslo: budget and cost of living'
     url: https://www.uio.no/english/student-life/budget/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Study in Norway: cost and requirements (doctoral candidates are exempt from tuition at public institutions)'
-    url: https://studyinnorway.no/cost-and-requirements
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'UDI: job seekers'
+    url: https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Lovdata: Universitets- og høyskoleloven (8 March 2024 no. 9), § 7-6'
+    url: https://lovdata.no/dokument/NL/lov/2024-03-08-9
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Lovdata: Forskrift til universitets- og høyskoleloven (28 June 2024 no. 1392), § 3-19 Stipendiat'
+    url: https://lovdata.no/dokument/SF/forskrift/2024-06-28-1392
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'NTNU: PhD education'
+    url: https://www.ntnu.edu/phd
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Research Council of Norway: rates for researcher time and PhD positions'
+    url: https://www.forskningsradet.no/finansiering/hvordan-skrive-soknad/budsjett/innehold/satser-stipendiatstillinger/
+    accessed: '2026-12-23'

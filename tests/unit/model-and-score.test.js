@@ -40,10 +40,10 @@ describe('country model', () => {
     assert.equal(withoutScore.happinessIndex, null);
   });
 
-  test('every profile cites sources for pay and visa rules', () => {
+  test('every profile cites sources for every researched topic', () => {
     for (const d of Object.values(raw)) {
       const topics = new Set(d.sources.map((s) => s.topic));
-      assert.ok(topics.has('pay') && topics.has('visa'), d.id);
+      for (const t of ['pay', 'visa', 'living_costs', 'tuition', 'phd_system', 'funding']) assert.ok(topics.has(t), `${d.id}: ${t}`);
     }
   });
 
@@ -87,7 +87,38 @@ describe('country model', () => {
     assert.deepEqual([...nl].sort((a, b) => a - b), nl, 'Dutch pay rises every year');
     const de = flat.germany.payScale.find((s) => s.label.startsWith('100% contract, year 1'));
     assert.ok(Math.abs(de.grossMonthly / flat.germany.payScale[0].grossMonthly - 1 / 0.65) < 0.01, 'German 100% is 1/0.65 of the 65% headline');
-    assert.equal(flat.italy.payScale.length, 1, 'flat-rate countries show a single row');
+    for (const c of Object.values(flat)) {
+      if (c.payStructure === 'flat_rate') assert.equal(c.payScale.length, 1, `${c.id}: flat-rate countries show a single row`);
+      if (c.payStructure === 'steps') assert.ok(c.payScale.length > 1, `${c.id}: steps need more than one row`);
+    }
+  });
+
+  test('a step with its own deduction rate uses it instead of the headline rate', () => {
+    for (const d of Object.values(raw)) {
+      (d.stipend.steps ?? []).forEach((step, i) => {
+        const shown = flat[d.id].payScale[i];
+        const rate = step.deductions_percent ?? d.stipend.deductions_percent;
+        assert.ok(Math.abs(shown.netMonthly - shown.grossMonthly * (1 - rate / 100)) <= 1, `${d.id}: ${step.label}`);
+      });
+    }
+    const de = flat.germany.payScale;
+    const kept = (s) => s.netMonthly / s.grossMonthly;
+    assert.ok(kept(de.find((s) => s.label.startsWith('100% contract, year 1'))) < kept(de[0]), 'progressive tax: a full-time contract keeps a smaller share');
+  });
+
+  test('funded candidates never pay more than the list fee, and the basis is explained', () => {
+    for (const d of Object.values(raw)) {
+      const { funded, eu_students_eur_per_year: eu, non_eu_students_eur_per_year: nonEu } = d.tuition_fees;
+      assert.ok(funded.eu_eur_per_year <= eu && funded.non_eu_eur_per_year <= nonEu, d.id);
+      assert.ok(funded.basis.length >= 10, d.id);
+      assert.equal(flat[d.id].fundedFeesNonEU, funded.non_eu_eur_per_year, d.id);
+    }
+  });
+
+  test('a manually worked-out deduction rate cites its source', () => {
+    for (const d of Object.values(raw).filter((x) => x.stipend.deductions_manual)) {
+      assert.ok(d.sources.some((s) => s.topic === 'deductions'), d.id);
+    }
   });
 
   test('every profile cites its doctoral fees', () => {
@@ -120,6 +151,14 @@ describe('score engine', () => {
     const dk = calculateMatchScore(flat.denmark, { isEuStudent: false });
     const de = calculateMatchScore(flat.germany, { isEuStudent: false });
     assert.ok(dk.breakdown.visa > de.breakdown.visa);
+  });
+
+  test('affordability follows the share of pay that living costs and fees take', () => {
+    for (const c of Object.values(flat)) {
+      const { affordability_risk: risk } = calculateMatchScore(c, { isEuStudent: true });
+      const share = (c.costOfLiving + c.fundedFeesEU / 12) / c.netIncome;
+      assert.equal(risk, share > 0.85 ? 'High Risk' : share > 0.65 ? 'Moderate Risk' : 'Low Risk', c.id);
+    }
   });
 
   test('higher pay scores higher on the stipend dimension', () => {

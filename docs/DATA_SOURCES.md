@@ -10,15 +10,16 @@ The canonical data lives in [`data/countries/*.yaml`](../data/countries/) (one f
 | --- | --- | --- |
 | Pay as published (`stipend.local`) | Official pay table, collective agreement or funder rules (per country, see below) | **Manual**, yearly |
 | Pay in EUR (`stipend.amount_eur_per_year`) | Computed from `stipend.local` with the ECB annual average exchange rate | Automatic |
-| Tax and contributions on salaries (`stipend.deductions_percent`) | [OECD Taxing Wages](https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP): income tax + employee social contributions, single person without children at 67% of the average wage | Automatic for taxed salaries in OECD countries; **manual** for untaxed stipends and for Croatia and Malta |
+| Tax and contributions on salaries (`stipend.deductions_percent`) | [OECD Taxing Wages](https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP): income tax + employee social contributions, single person without children at 67% of the average wage | Automatic for taxed salaries in OECD countries; **manual** for untaxed stipends, for Croatia, and where `deductions_manual: true` (Austria, Germany, Latvia) |
 | Price level (`cost_of_living.index_relative_to_eu_average`) | [Eurostat `prc_ppp_ind`](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table): price level index, household final consumption, EU27 = 100 | Automatic |
 | Life satisfaction (`happiness_index`) | [World Happiness Report](https://worldhappiness.report/) Cantril ladder, via [Our World in Data](https://ourworldindata.org/grapher/happiness-cantril-ladder) | Automatic |
 | Climate (`climate.average_temperature_*`) | [Open-Meteo historical API](https://open-meteo.com/en/docs/historical-weather-api) (ERA5 reanalysis): mean daily temperature in the capital, January and July, last 10 full years | Automatic, opt-in (`--climate`) |
 | Post-PhD stay (`visa_and_work_rights.post_study_work_visa_duration_months`) | [EMN Inform 2022, Table 1](https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf), national immigration sites for non-EU countries and more generous national rules; [Directive (EU) 2016/801 Art. 25](https://eur-lex.europa.eu/eli/dir/2016/801/oj/eng) sets a 9-month minimum | **Manual** |
 | Living costs as published (`cost_of_living.local`: low/high) | Official university, national study-portal, EURAXESS or visa-authority budgets: cheaper university city → most expensive one | **Manual**, every year or two |
 | Living costs in EUR (`cost_of_living.low_eur_per_month`, `high_eur_per_month`, `estimated_monthly_expenses_eur` = midpoint) | Computed from `cost_of_living.local` with the ECB rate | Automatic |
-| Doctoral fees (`tuition_fees`, EUR per year, EU and non-EU) | University fee pages and national portals: all mandatory fees for a full-time doctoral candidate (one-off fees spread over a four-year PhD) | **Manual**, every year or two |
-| Typical duration, main funders | Hand-compiled | **Not sourced yet** |
+| Doctoral fees (`tuition_fees`, EUR per year, EU and non-EU) | University fee pages and national portals. `eu_students…`/`non_eu_students…` is the list price: all mandatory fees for a full-time doctoral candidate (one-off fees spread over a four-year PhD). `funded` is what a candidate in the headline position normally pays, with a `basis` | **Manual**, every year or two |
+| Typical duration (`phd_system.typical_duration_years`) | Higher-education laws, funder rules, university pages (topic `phd_system`): nominal or funded length, the midpoint where the law gives a range | **Manual**, every year or two |
+| Main funders (`funding_availability.main_sources`) | Funder and ministry pages (topic `funding`) | **Manual**, every year or two |
 
 `npm run report` writes [`reports/data_report.md`](../reports/data_report.md), which lists, per country, which topics still have no source. Use it as the to-do list.
 
@@ -29,10 +30,14 @@ So that countries are comparable, every `stipend.local` follows the same rules:
 1. **First-year** pay for a typical funded PhD position. If there are tiers (Poland before/after the mid-term evaluation, Lithuania year 1 vs later), use the first tier and mention the later ones in `description`.
 2. **Gross**, as published, in the **original currency** and period (`per: month` or `per: year`).
 3. Include **guaranteed** annual extras through `payments_per_year`: Austria's 14 salaries (`14`), the Dutch 8% holiday allowance + 8.3% year-end bonus (`13.96`), Germany's TV-L annual payment of 46.47% (`12.4647`). Leave out discretionary bonuses.
-4. Where pay is set per position rather than nationally (Finland, Luxembourg, Norway, Malta), use the figure most universities advertise and say so in `description`.
+4. Where pay is set per position rather than nationally (Cyprus, Malta, Norway, Switzerland), use the figure most universities advertise and say so in `description`.
 5. If a funder publishes only a **net** amount (Belgium's FWO), store it with `deductions_percent: 0` and say so.
 6. `description` must say what the number is: scheme, step and effective date. It is shown under the pay figure on the country page.
 7. **Pay steps.** Where pay changes with the year of the PhD, a tier (Poland's mid-term evaluation) or a common contract variant (German 50/65/75/100% positions), list them in `stipend.steps` (`label`, `amount`, optional `note`). Use the same currency, period and `payments_per_year` as `stipend.local`; the **first step must be the headline figure** (validation checks this). The site converts each step proportionally to the EUR headline and shows them as the "Pay During the PhD" table, the net ranges on cards and in the comparison table, and the pay-level picker in the Budget Calculator. When refreshing, update every step, not just the headline.
+8. **Say how pay is set** in `stipend.pay_structure`: `steps` (rises by year or stage, or differs by contract), `flat_rate` (one national amount every year), `minimum_only` (a legal minimum employers can exceed) or `set_per_position` (no national rate). The country page words its explanation from this field.
+9. **Tax is progressive**, so one rate overstates net pay on higher steps. Give a step its own `deductions_percent` when a payroll calculator or official rates allow it. If the headline rate was worked out the same way, add `deductions_manual: true` so `npm run data:refresh` does not overwrite it with the OECD average-wage rate, and cite it with `topic: deductions`.
+
+**Fees.** The quiz deal-breaker and the tuition score use the list price; savings and affordability use the funded fee. If it is unclear who pays, say so in `funded.basis`.
 
 **Living costs** follow the same idea: `cost_of_living.local` holds the monthly range for one person as published (low = a cheaper university city, high = the most expensive one, usually the capital), in the source's currency, with a `description` saying where each end comes from. `npm run data:refresh` converts it to EUR and sets the headline estimate to the midpoint. Prefer one source that gives both ends; otherwise combine two and say so. If an end has to be derived from listed costs (rent + food...), say that in the source's `note`.
 
@@ -85,34 +90,34 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 
 | Country | Pay: what to check | Post-PhD stay |
 | --- | --- | --- |
-| Austria | Universitäten-KV salary table, group B1, at 30 h/week, 14× | EMN (12) |
-| Belgium | FWO PhD fellowship (net amount, 0 years seniority) | EMN (9; 12-month search year for students) |
+| Austria | Universitäten-KV salary table, group B1, at 30 h/week, 14×; payroll calculator for net | migration.gv.at (12) |
+| Belgium | FWO PhD fellowship (net amount, 0 years seniority) | Immigration Office search year (12) |
 | Bulgaria | Council of Ministers decree on doctoral scholarships (EUR since 2026) | EMN (9) |
 | Croatia | Assistant coefficient (2.01) × public-sector salary base | EMN (12) |
-| Cyprus | University of Cyprus full PhD scholarship | EMN (12) |
+| Cyprus | Cyprus University of Technology full PhD scholarship; KIOS and PHAETHON ads | EMN (12) |
 | Czechia | Minimum doctoral income (1.2× minimum wage) | EMN (9) |
-| Denmark | AC agreement PhD pay (Aarhus University pay sheet), pay scale 4 + PhD supplement | nyidanmark.dk (36) |
-| Estonia | Junior research fellow minimum salary | EMN (9) |
-| Finland | University salary system, level 2 starting salary in current ads | Migri (24) |
+| Denmark | AC agreement PhD pay (Aarhus University pay sheet), pay scale 4 + PhD supplement | Study in Denmark, nyidanmark.dk (36) |
+| Estonia | Junior research fellow minimum at Tartu, Tallinn University and TalTech | EMN (9) |
+| Finland | University salary system, level 2 starting salary in current ads; levels 3 and 4 in the agreement | Migri (24) |
 | France | Arrêté on the contrat doctoral minimum (Légifrance) | EMN (12) |
 | Germany | TV-L E13 step 1 at 65% + Jahressonderzahlung | Make it in Germany (18) |
 | Greece | HFRI doctoral scholarship call | EMN (12) |
-| Hungary | State doctoral scholarship (and whether the 2026 increase passed) | EMN (9) |
+| Hungary | State doctoral scholarship (government review due by 31 May 2027) | EMN (9) |
 | Ireland | Research Ireland stipend | Irish Immigration, Stamp 1G (24) |
 | Italy | MUR minimum scholarship + the yearly INPS Gestione Separata circular | National rule (12), not re-verified |
-| Latvia | Minimum state salary under the new doctoral model | EMN (9) |
+| Latvia | State funding per doctoral place (EUR 1,000 including employer contributions) ÷ 1.2359 | EMN (9) |
 | Lithuania | Basic social benefit (BSI) value × 19 | EMN (12) |
-| Luxembourg | University of Luxembourg doctoral researcher ads | EMN (9) |
-| Malta | University of Malta Research Support Officer II rate; MTCA tax bands | EMN (9) |
+| Luxembourg | University of Luxembourg doctoral researcher ads | Guichet.lu (12) |
+| Malta | University of Malta PhD scholarship calls; Research Support Officer II rate as the salaried comparison | EMN (9) |
 | Netherlands | CAO NU PhD scale, year 1, + 8% + 8.3% | EMN (12) |
 | Norway | NTNU/UiO code 1017 ads (no central minimum since May 2026) | UDI (12) |
 | Poland | Professor base salary × 37% (pre-evaluation); university top-ups | EMN (9) |
 | Portugal | FCT doctoral scholarship (BD) allowance table | AIMA, art. 122 p (12) |
 | Romania | Ministry order on scholarship amounts | Directive minimum (9) |
 | Slovakia | Ministry doctoral scholarship (before the dissertation exam) | EMN (9) |
-| Slovenia | Young researcher, salary grade 22 | EMN (9) |
-| Spain | FPU call: minimum salary per contract year | EMN (12) |
-| Sweden | Uppsala University local doctoral salary agreement, starting step | EMN (12) |
+| Slovenia | Young researcher, grade 22 in the ministry's transitional pay calculator | EMN (9) |
+| Spain | FPU call and Real Decreto 103/2019 minimum per contract year | Ley 14/2013 (24) |
+| Sweden | Uppsala University local doctoral salary agreement, starting step | Migration Agency (18 for doctoral students) |
 | Switzerland | SNSF minimum doctoral salary | SEM rule via ETH Zurich (6) |
 | United Kingdom | UKRI minimum stipend (outside London) | Graduate Route (36 for PhDs) |
 
@@ -121,9 +126,12 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 Honest list of what is **not** properly sourced yet:
 
 - **Living costs are student-style budgets.** Official portals budget for a student (often shared housing or a dormitory). An employed PhD renting their own flat usually spends more (Aarhus University: about EUR 1,950/month for an employed single PhD vs EUR 1,000 for a student). Sources also differ in what they include, and some ends are derived from listed component costs rather than stated totals (both ends for Bulgaria; the upper end for Estonia, Greece, Romania and Luxembourg); their source notes say so.
-- **The Budget Calculator's per-city figures** (Munich, Amsterdam and so on) are rough hand estimates, labelled as such in the dropdown.
-- **Typical duration and the funder lists.** Hand-compiled; a source with `topic: phd_system` would close this.
-- **Fees assume a funded position.** Many fees are waived or paid by the funder (UKRI, Research Ireland, FCT, Dutch and Nordic employment contracts); the source notes say where. Self-funded doctorates can cost much more (UK international fees, Hungary, Malta).
+- **Typical duration is not time to completion.** Real averages are longer and were only found for Germany (5.1 years).
+- **Funded fees depend on the case.** UK universities and Irish funders may leave international candidates to pay the difference, and Malta's scholarships cover no fees; `funded.basis` says so.
+- **Our own calculations.** Net rates for Dutch years 2-4, Latvia and the salaried posts in Cyprus and Malta, Latvia's gross pay, Belgian pay in years 2-4 and Finnish pay after the first level are derived, and say so.
+- **Pages that block scripts.** Some sources (Romania's 2026 scholarship order, the Danish and Belgian immigration sites, the University of Cyprus, uni.lu) could not be reopened automatically in December 2026. Check them by hand.
+- **DAAD sites were offline** in December 2026 after a cyberattack; recheck the German portal links.
+- **Changes to watch:** Bulgaria's scholarship (tied to the minimum wage), Poland's draft 2027 base salary, Austria's 2027 pay table, Italy's 2027 minimum.
 - **One pay figure per country.** Real pay varies by field, funder, contract percentage and city. The site says so, and the overview text gives ranges where known.
 - **Untaxed stipends with partial contributions** (Czechia's mixed stipend + salary, for example) are approximations.
 - Fields that were unsourced and added little (required ECTS and the derived "structured/individual" label, academic calendar, language flags, student work-hour limits, a high/medium/low funding rating, hand-written climate labels) were removed in October 2026 rather than kept as guesses.

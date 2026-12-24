@@ -18,38 +18,38 @@ Last refreshed with `npm run data:refresh` on **2026-10-03**.
 
 | Country | Sources | Oldest access date | Not sourced yet |
 |---|---|---|---|
-| Austria | 5 | 2026-09-29 | phd_system |
-| Belgium | 4 | 2026-09-29 | phd_system |
-| Bulgaria | 5 | 2026-09-29 | phd_system |
-| Croatia | 6 | 2026-09-29 | phd_system |
-| Cyprus | 4 | 2026-09-29 | phd_system |
-| Czech Republic | 5 | 2026-09-29 | phd_system |
-| Denmark | 6 | 2026-09-29 | phd_system |
-| Estonia | 6 | 2026-09-29 | phd_system |
-| Finland | 5 | 2026-09-29 | phd_system |
-| France | 5 | 2026-09-29 | phd_system |
-| Germany | 8 | 2026-09-29 | phd_system |
-| Greece | 5 | 2026-09-29 | phd_system |
-| Hungary | 7 | 2026-09-29 | phd_system |
-| Ireland | 5 | 2026-09-29 | phd_system |
-| Italy | 5 | 2026-09-29 | phd_system |
-| Latvia | 5 | 2026-09-29 | phd_system |
-| Lithuania | 4 | 2026-09-29 | phd_system |
-| Luxembourg | 6 | 2026-09-29 | phd_system |
-| Malta | 6 | 2026-09-29 | phd_system |
-| Netherlands | 7 | 2026-09-29 | phd_system |
-| Norway | 7 | 2026-09-29 | phd_system |
-| Poland | 6 | 2026-09-29 | phd_system |
-| Portugal | 6 | 2026-09-29 | phd_system |
-| Romania | 4 | 2026-09-29 | phd_system |
-| Slovakia | 4 | 2026-09-29 | phd_system |
-| Slovenia | 5 | 2026-09-29 | phd_system |
-| Spain | 5 | 2026-09-29 | phd_system |
-| Sweden | 6 | 2026-09-29 | phd_system |
-| Switzerland | 6 | 2026-09-29 | phd_system |
-| United Kingdom | 6 | 2026-09-29 | phd_system |
+| Austria | 14 | 2026-12-23 | none |
+| Belgium | 14 | 2026-12-23 | none |
+| Bulgaria | 13 | 2026-10-03 | none |
+| Croatia | 14 | 2026-12-23 | none |
+| Cyprus | 17 | 2026-10-03 | none |
+| Czech Republic | 22 | 2026-12-23 | none |
+| Denmark | 16 | 2026-09-29 | none |
+| Estonia | 12 | 2026-09-29 | none |
+| Finland | 15 | 2026-09-29 | none |
+| France | 17 | 2026-09-29 | none |
+| Germany | 21 | 2026-09-29 | none |
+| Greece | 16 | 2026-12-23 | none |
+| Hungary | 17 | 2026-12-23 | none |
+| Ireland | 14 | 2026-12-23 | none |
+| Italy | 16 | 2026-12-23 | none |
+| Latvia | 10 | 2026-12-23 | none |
+| Lithuania | 17 | 2026-12-23 | none |
+| Luxembourg | 13 | 2026-09-29 | none |
+| Malta | 14 | 2026-12-23 | none |
+| Netherlands | 13 | 2026-09-29 | none |
+| Norway | 15 | 2026-09-29 | none |
+| Poland | 14 | 2026-12-23 | none |
+| Portugal | 17 | 2026-10-03 | none |
+| Romania | 12 | 2026-12-23 | none |
+| Slovakia | 19 | 2026-12-23 | none |
+| Slovenia | 14 | 2026-09-29 | none |
+| Spain | 17 | 2026-09-29 | none |
+| Sweden | 12 | 2026-09-29 | none |
+| Switzerland | 14 | 2026-09-29 | none |
+| United Kingdom | 20 | 2026-12-23 | none |
 
-Still unsourced across the dataset: **phd_system** (30 countries).
+Still unsourced across the dataset: nothing.
 
 ## Empty fields
 

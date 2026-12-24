@@ -11,6 +11,7 @@ stipend:
     currency: PLN
     per: month
     description: 'Statutory minimum before the mid-term evaluation: 37% of the professor base (PLN 9,650 in 2026); 57% (PLN 5,500.50) afterwards. Many universities pay more.'
+  pay_structure: steps
   steps:
     - label: Before the mid-term evaluation (statutory minimum)
       amount: 3570.5
@@ -23,6 +24,10 @@ stipend:
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Doctoral schools are tuition-free for all nationalities
 cost_of_living:
   estimated_monthly_expenses_eur: 890
   low_eur_per_month: 590
@@ -40,8 +45,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - NCN (National Science Centre Poland)
-    - State-funded Doctoral Schools
+    - Doctoral schools (universities and institutes), financed by the Ministry of Science and Higher Education
+    - National Science Centre (NCN)
+    - Industrial doctorate programme (Doktorat wdrożeniowy)
+    - Polish National Agency for Academic Exchange (NAWA)
 happiness_index: 6.77
 climate:
   average_temperature_summer_c: 20
@@ -50,35 +57,67 @@ contact_portals:
   - title: Study in Poland
     url: https://studyinpoland.pl
 description:
-  overview: Poland pays doctoral-school stipends in two tiers. Before the mid-term evaluation (roughly years 1-2) the statutory minimum is 37% of the professor base salary, PLN 3,570.50 gross/month in 2026 (about EUR 840). After a successful evaluation it rises to 57%, PLN 5,500.50 gross/month (about EUR 1,300). Many universities pay above the minimum (e.g. PLN 4,700 before the evaluation at Wrocław University of Science and Technology). Stipends are free of income tax, but pension and disability contributions (about 11%) are deducted.
+  overview: Poland pays doctoral-school stipends in two tiers. Before the mid-term evaluation (roughly years 1-2) the statutory minimum is 37% of the professor base salary, PLN 3,570.50 gross/month in 2026 (about EUR 840). After a successful evaluation it rises to 57%, PLN 5,500.50 gross/month (about EUR 1,300). Many universities pay above the minimum (e.g. PLN 4,700 before the evaluation at Wrocław University of Science and Technology). Stipends are free of income tax, but pension and disability contributions (about 11%) are deducted. A draft regulation would raise the minimums to PLN 3,677.80 and PLN 5,665.80 from January 2027; it was not yet signed when last checked.
   pros:
-    - Stipend increases significantly after the 2-year mid-term evaluation.
+    - The statutory minimum stipend rises by 54% after a positive mid-term evaluation, usually at the end of year 2.
     - No tuition fees for doctoral school programs.
   cons:
     - 'The first-two-years stipend is very low: hard to live on without savings, a side job or a university top-up, especially in Warsaw or Kraków.'
-    - Subject to social security pension deductions since 2019 reform.
+    - Sick pay is only covered if you join the voluntary sickness insurance.
 sources:
   - topic: pay
-    title: 'Wrocław University of Science and Technology Doctoral School: stipend (gross/net examples)'
-    url: https://szd.pwr.edu.pl/rekrutacja/stypendium
-    accessed: '2026-09-29'
+    title: 'Ministry of Science and Higher Education: doctoral stipend'
+    url: https://www.gov.pl/web/nauka/stypendium-doktoranckie
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'Gdańsk University of Technology: doctoral stipend (rates from 1 January 2026, Dz.U. 2026 poz. 525)'
-    url: https://pg.edu.pl/szkola-doktorska/doktoranci/stypendia-dla-doktorantow/stypendium-doktoranckie
-    accessed: '2026-09-29'
-  - topic: deductions
-    title: 'PWr example: PLN 4,700 gross = PLN 4,171 net (pension and disability contributions, 11.26%)'
+    title: 'Dziennik Ustaw 2026 poz. 525: minimum professor salary PLN 9,650 from 1 January 2026'
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/525/text.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Wrocław University of Science and Technology Doctoral School: stipend'
     url: https://szd.pwr.edu.pl/rekrutacja/stypendium
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Science Policy Committee: opinion on the draft 2027 regulation (professor base PLN 9,940)'
+    url: https://www.gov.pl/attachment/63f04d95-757a-4832-b54a-981f685d8c41
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Warsaw University of Life Sciences (SGGW): insurance for doctoral candidates'
+    url: https://www.sggw.edu.pl/nauka/szkola-doktorska/doktoranci/ubezpieczenia/
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Adam Mickiewicz University: doctoral stipend from 1 January 2026, gross to net table'
+    url: https://amu.edu.pl/__data/assets/pdf_file/0034/538189/1198c7f387f5b9ea80f89facea7a9751a4c8ae65.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Study in Poland (NAWA): tuition fees'
+    url: https://study.gov.pl/tuition-fees
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'University of Warsaw: living costs'
     url: https://welcome.uw.edu.pl/before-you-arrive/living-costs/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Study in Poland (NAWA): tuition fees (doctoral schools are tuition-free, also for foreigners)'
-    url: https://study.gov.pl/tuition-fees
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Office for Foreigners (MOS portal): temporary residence permit for graduates'
+    url: https://mos.cudzoziemcy.gov.pl/kategorie-informacji/mozliwosci-legalizacji/spoza-ue-kontynuacja-pobytu/zezwolenie-czasowy/absolwent-lub-naukowiec/zezwolenie-absolwent/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Dziennik Ustaw 2024 poz. 1571: Prawo o szkolnictwie wyższym i nauce, art. 201 and 209'
+    url: https://api.sejm.gov.pl/eli/acts/DU/2024/1571/text.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Dziennik Ustaw 2024 poz. 1571: art. 209(9), stipend is paid by the body running the doctoral school'
+    url: https://api.sejm.gov.pl/eli/acts/DU/2024/1571/text.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Ministry of Science and Higher Education: communiqué of 13 May 2026 on increased subsidies for doctoral stipends'
+    url: https://www.gov.pl/attachment/ba98f0c5-7134-4feb-8b72-d2e3097914aa
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'University of Silesia Doctoral School: PRELUDIUM 24 results'
+    url: https://us.edu.pl/szkola-doktorska/en/?p=24027
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'NAWA: about the agency'
+    url: https://nawa.gov.pl/en/nawa
+    accessed: '2026-12-23'

@@ -24,13 +24,33 @@ const description = `Rough numbers for doing a PhD in ${country.name}: about ${e
 const auto = meta.automated_sources;
 const TOPIC_LABELS: Record<string, string> = {
   pay: 'Pay', deductions: 'Tax & contributions', visa: 'Visa', tuition: 'Tuition',
-  phd_system: 'PhD system', living_costs: 'Living costs', funding: 'Funding',
+  phd_system: 'Programme length', living_costs: 'Living costs', funding: 'Funding',
 };
 const deductionsText = country.deductionsPercent === 0
   ? null
   : country.isTaxable
     ? `about ${country.deductionsPercent}% income tax and employee contributions`
     : `about ${country.deductionsPercent}% social contributions (no income tax)`;
+const payIntro = {
+  steps: 'Pay depends on the year, the stage or the contract. The first row is the figure used everywhere else on this site.',
+  flat_rate: 'One national rate, the same in every year of the PhD (it may be indexed or revised over time).',
+  minimum_only: country.payScale.length > 1
+    ? 'The first row is a legal minimum, the same in every year of the PhD, and the figure used everywhere else on this site. Employers can pay more; the other rows are examples.'
+    : 'A legal minimum, the same in every year of the PhD (it may be indexed or revised over time). Universities and projects can pay more.',
+  set_per_position: country.payScale.length > 1
+    ? 'There is no national rate: pay is set for each position. The first row is the figure used everywhere else on this site; the other rows are real offers or scales.'
+    : 'There is no national rate: pay is set for each position. This is a typical advertised figure.',
+}[country.payStructure];
+const stepRates = country.payScale.slice(1).map((s) => s.ownRate);
+const netNote = country.payScale.length === 1 || country.deductionsPercent === 0
+  ? ''
+  : stepRates.every(Boolean)
+    ? 'Net uses a deduction rate worked out for each row, for a single person without children.'
+    : stepRates.some(Boolean)
+      ? 'Net uses a deduction rate worked out for the row where we have one, and the headline rate elsewhere, which overstates higher rows.'
+      : country.isTaxable
+        ? 'Net applies the same deduction rate to every row, so it overstates net pay for the higher rows.'
+        : 'Net applies the same contribution rate to every row.';
 const payBasis = country.payBasis?.replace(/\.$/, '');
 const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper to more expensive university cities';
 ---
@@ -101,6 +121,7 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
                 {isPositive ? `+${euro(savingsMargin)}` : `-${euro(Math.abs(savingsMargin))}`} / month
               </span>
             </div>
+            {(country.fundedFeesEU > 0 || country.fundedFeesNonEU > 0) && <p class="fact-note">Before university fees (see EU vs. Non-EU Applicants).</p>}
             <div class="fact-row">
               <span class="fact-lbl">Price Level (EU avg. = 100)</span>
               <span class="fact-val">{country.priceIndex} ({country.priceLevel})</span>
@@ -123,11 +144,7 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
         <!-- Pay over the PhD -->
         <div class="content-card">
           <h2>Pay During the PhD</h2>
-          {country.payScale.length > 1 ? (
-            <p class="section-paragraph">Pay depends on the year, the stage or the contract. The first row is the figure used everywhere else on this site.</p>
-          ) : (
-            <p class="section-paragraph">One national rate; it does not rise with the year of the PhD (it may be indexed or revised over time).</p>
-          )}
+          <p class="section-paragraph">{payIntro}</p>
           <div class="pay-table-wrap">
             <table class="pay-table">
               <thead>
@@ -153,7 +170,7 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
               </tbody>
             </table>
           </div>
-          <p class="fact-note pay-footnote">Gross per month spreads guaranteed annual extras (holiday pay, 13th/14th month) over 12 months. Net applies the same deduction rate to every row, so it slightly overstates net pay for the higher rows. Converted at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate where needed.</p>
+          <p class="fact-note pay-footnote">Gross per month spreads guaranteed annual extras (holiday pay, 13th/14th month) over 12 months. {netNote} Converted at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate where needed.</p>
         </div>
 
         <!-- Applicant Conditions -->
@@ -163,7 +180,8 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
             <div class="eligibility-box">
               <h3>EU / EEA Citizens</h3>
               <ul>
-                <li><strong>Tuition Fees:</strong> {fee(country.tuitionFeesEU)}</li>
+                <li><strong>Tuition Fees (list price):</strong> {fee(country.tuitionFeesEU)}</li>
+                <li><strong>If You're Funded:</strong> {fee(country.fundedFeesEU)}</li>
                 {country.euFreeMovement ? (
                   <>
                     <li><strong>Visa:</strong> Not needed (free movement)</li>
@@ -177,15 +195,14 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
             <div class="eligibility-box">
               <h3>Non-EU / International Citizens</h3>
               <ul>
-                <li><strong>Tuition Fees:</strong> {fee(country.tuitionFeesNonEU)}</li>
+                <li><strong>Tuition Fees (list price):</strong> {fee(country.tuitionFeesNonEU)}</li>
+                <li><strong>If You're Funded:</strong> {fee(country.fundedFeesNonEU)}</li>
                 <li><strong>Visa:</strong> Student or researcher permit required</li>
                 <li><strong>After the PhD:</strong> {country.postStudyVisaMonths > 0 ? `Up to ${country.postStudyVisaMonths} months to stay and look for work` : 'No dedicated post-study permit'}</li>
               </ul>
             </div>
           </div>
-          {(country.tuitionFeesEU > 0 || country.tuitionFeesNonEU > 0) && (
-            <p class="fact-note fees-note">Fees are per year for a full-time doctorate. Funded positions often waive them or the funder pays; see the tuition source below for details.</p>
-          )}
+          <p class="fact-note fees-note">Fees are per year for a full-time doctorate. Funded candidates: {country.fundedFeesBasis.replace(/\.$/, '')}.</p>
         </div>
 
         <!-- How PhDs are funded -->
@@ -268,8 +285,8 @@ const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper t
         <!-- Method -->
         <div class="content-card sources-card">
           <h2>How These Numbers Work</h2>
-          <p><strong>Pay:</strong> first-year gross pay from the official pay table or funder rules cited above, including guaranteed extras such as holiday pay or a 13th/14th month. Converted to euros at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate.</p>
-          <p><strong>Net pay:</strong> taxed salaries use the OECD <em>Taxing Wages</em> rate ({auto.pay_deductions?.year ?? 'latest year'}) for a single person at 67% of the average wage. Untaxed stipends subtract only the contributions documented above. Your real payslip will differ.</p>
+          <p><strong>Pay:</strong> first-year gross pay from the pay table, funder rules or advert cited above, including guaranteed extras such as holiday pay or a 13th/14th month. Converted to euros at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate.</p>
+          <p><strong>Net pay:</strong> {country.deductionsManual ? 'worked out for this salary from the calculator or official rates cited above, for a single person without children.' : country.isTaxable ? <>taxed salaries use {country.sources.some((s) => s.topic === 'deductions' && !s.url.includes('oecd.org')) && !country.sources.some((s) => s.url.includes('oecd.org')) ? 'the rate cited above.' : <>the OECD <em>Taxing Wages</em> rate ({auto.pay_deductions?.year ?? 'latest year'}) for a single person at 67% of the average wage.</>}</> : 'untaxed stipends subtract only the contributions documented above.'} Your real payslip will differ.</p>
           <p><strong>Living costs:</strong> monthly budget for one person, from the cheaper to the most expensive university city, as published by the university or national portals cited above, converted at the same ECB rate.</p>
           <p><strong>Price level:</strong> Eurostat ({auto.price_level_index?.year ?? 'latest year'}). <strong>Life satisfaction:</strong> World Happiness Report ({auto.life_satisfaction?.year ?? 'latest year'}). <strong>Climate:</strong> ERA5 reanalysis for the capital, {auto.climate?.period ?? 'last 10 years'}.</p>
           <p><strong>Spotted a mistake?</strong> <a href="https://github.com/kazulak/find-country-for-phd/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>. Corrections with a source link are very welcome.</p>

@@ -5,25 +5,33 @@ stipend:
   amount_eur_per_year: 39600
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 26.9
+  deductions_percent: 25.9
+  deductions_manual: true
   local:
     amount: 2832.08
     currency: EUR
     per: month
     payments_per_year: 14
     description: Uni-KV group B1 (EUR 3,776.10 full-time from 1 Jan 2026) at the usual 30 h/week (75%), paid 14 times a year
+  pay_structure: steps
   steps:
     - label: Years 1-3, 30 h/week (75%)
       amount: 2832.08
     - label: From year 4, 30 h/week (75%)
       amount: 3357.38
-      note: B1 rises to EUR 4,476.50 full-time after three years
+      note: Earlier if relevant experience is credited
+      deductions_percent: 28
     - label: Full-time (100%), years 1-3
       amount: 3776.1
-      note: Some positions, mostly in STEM
+      note: 'Not the norm: FWF pays for at most 30 h/week'
+      deductions_percent: 29.4
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 1453
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Employed candidates normally pay nothing within the standard duration; on a student permit non-EU candidates pay EUR 726.72 per semester
 cost_of_living:
   estimated_monthly_expenses_eur: 1380
   low_eur_per_month: 1250
@@ -41,8 +49,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - FWF (Austrian Science Fund)
-    - University project assistant contracts
+    - FWF (Austrian Science Fund), including doc.funds doctoral programmes
+    - University assistant (prae doc) contracts
 happiness_index: 6.85
 climate:
   average_temperature_summer_c: 22
@@ -51,32 +59,67 @@ contact_portals:
   - title: Study in Austria
     url: https://studyinaustria.at
 description:
-  overview: PhD candidates are usually employed as university assistants (prae doc) under the universities collective agreement. Group B1 pays EUR 3,776.10 gross/month full-time (2026), and most PhD posts are 30 hours/week (75%), paid 14 times a year. Some STEM positions are full-time.
+  overview: PhD candidates are usually employed as university assistants (prae doc) under the universities collective agreement. Group B1 pays EUR 3,776.10 gross/month full-time (2026), and most PhD posts are 30 hours/week (75%), paid 14 times a year. The main funder, FWF, pays for at most 30 hours a week. Pay rises after three years, or earlier if prior experience is credited.
   pros:
-    - Full employee status with 14 salary payouts per year.
-    - Strong academic networks and high quality of life.
+    - Paid 14 times a year under a national collective agreement.
   cons:
-    - Rents are rising in Vienna and Innsbruck.
-    - Requires teaching contributions in local languages.
+    - University assistant posts include teaching, and some require good German.
 sources:
   - topic: pay
-    title: Universitäten-KV Gehaltstabellen ab 1.1.2026 (GÖD)
+    title: Universitäten-KV salary table from 1 January 2026 (Uni Innsbruck works council copy)
     url: https://www.uibk.ac.at/betriebsrat/wissenschaftlich/435-2026_uni_kv_gehaltstabelle_ab_1.1.2026.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'FWF: personnel costs 2026'
+    url: https://www.fwf.ac.at/en/funding/steps-to-your-fwf-project/further-information/personnel-costs
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'finanz.at: gross-net calculator (contribution rates 2026)'
+    url: https://www.finanz.at/steuern/brutto-netto-rechner/
+    accessed: '2026-12-23'
   - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    title: 'finanz.at: gross-net calculator, EUR 2,832.08'
+    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=2832.08
+    accessed: '2026-12-23'
+    note: Private calculator. Net is for a single person, with 14 salaries.
+  - topic: deductions
+    title: 'finanz.at: gross-net calculator, EUR 3,357.38'
+    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=3357.38
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'finanz.at: gross-net calculator, EUR 3,776.10'
+    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=3776.1
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'oesterreich.gv.at: university fees'
+    url: https://www.oesterreich.gv.at/en/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Austria: living costs'
     url: https://studyinaustria.at/en/live-and-work/living-costs
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'oesterreich.gv.at: university fees (third-country students EUR 726.72 per semester; EU exempt within the standard duration)'
-    url: https://www.oesterreich.gv.at/en/themen/bildung_und_ausbildung/hochschulen/universitaet/Seite.160104
-    accessed: '2026-10-03'
-    note: Plus the student union fee (about EUR 25 per semester).
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'migration.gv.at: graduates of Austrian universities'
+    url: https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Settlement and Residence Act (NAG) s.43c (2): researchers'
+    url: https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=43c
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Universities Act (UG) s.54 (4)
+    url: https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002128&Paragraf=54
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Nature Careers: University of Vienna, university assistant predoctoral (2026)'
+    url: https://www.nature.com/naturecareers/job/12850957/university-assistant-predoctoral
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: funding
+    title: 'FWF: doc.funds'
+    url: https://www.fwf.ac.at/en/funding/portfolio/careers/docfunds
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FWF: personnel costs 2026'
+    url: https://www.fwf.ac.at/en/funding/steps-to-your-fwf-project/further-information/personnel-costs
+    accessed: '2026-12-23'

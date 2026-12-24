@@ -11,24 +11,39 @@ stipend:
     currency: GBP
     per: year
     description: UKRI minimum doctoral stipend 2026/27 outside London (+GBP 2,000 London weighting), tax-free
+  pay_structure: steps
   steps:
     - label: UKRI minimum, outside London
       amount: 21805
+      note: Same for every year of the PhD; raised for everyone each October
     - label: UKRI minimum, London (with weighting)
       amount: 23805
+      note: EPSRC gives no London weighting
+    - label: Cancer Research UK, outside London
+      amount: 22500
+      note: 2026/27
+    - label: Wellcome, year 1, outside London
+      amount: 25755
+      note: Scale from October 2025
+    - label: Wellcome, year 4, outside London
+      amount: 27595
 tuition_fees:
   eu_students_eur_per_year: 31500
   non_eu_students_eur_per_year: 31500
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: UKRI pays the home fee. International students, including most new EU students, pay nothing only if the university waives or covers the difference, so ask
 cost_of_living:
-  estimated_monthly_expenses_eur: 1580
-  low_eur_per_month: 1370
-  high_eur_per_month: 1780
+  estimated_monthly_expenses_eur: 1620
+  low_eur_per_month: 1400
+  high_eur_per_month: 1830
   index_relative_to_eu_average: 129
   local:
-    low: 1171
-    high: 1529
+    low: 1203
+    high: 1570
     currency: GBP
-    description: 'UK visa maintenance requirement: GBP 1,171/month outside London, GBP 1,529 in London (from 11 Nov 2025)'
+    description: 'Student visa maintenance amounts: outside London and in London'
 phd_system:
   typical_duration_years: 3.5
   is_employee_status: false
@@ -37,10 +52,10 @@ visa_and_work_rights:
   eu_free_movement: false
 funding_availability:
   main_sources:
-    - UKRI (UK Research and Innovation)
-    - Wellcome Trust
+    - UKRI (UK Research and Innovation) and its research councils
+    - Wellcome (four-year PhD programmes)
+    - Cancer Research UK
     - University scholarships
-    - Industrial funding
 happiness_index: 6.69
 climate:
   average_temperature_summer_c: 19
@@ -51,36 +66,89 @@ contact_portals:
   - title: UKRI Funding Finder
     url: https://www.ukri.org
 description:
-  overview: Most funded PhDs are tax-free stipends rather than jobs. The UKRI minimum stipend for 2026/27 is GBP 21,805/year (plus GBP 2,000 London weighting), with fees paid separately. Stipends do not build up a pension or National Insurance record.
+  overview: Most funded PhDs are tax-free stipends rather than jobs. The UKRI minimum stipend for 2026/27 is GBP 21,805/year (GBP 23,805 with London weighting). UKRI also pays the home tuition fee; international students, including most new EU students, should ask whether the university waives the rest. Stipends do not build up a pension or National Insurance record unless you pay voluntary contributions.
   pros:
-    - Stipend is 100% tax-free.
-    - Opportunity for industry-sponsored CASE top-ups.
+    - UKRI students get paid family and medical leave.
   cons:
-    - No social security benefits, paid parental leave, or pension accrual.
-    - Dublin-equivalent severe rental crisis in major university cities.
+    - Student visa holders, including most EU citizens, prepay a health surcharge of GBP 776 a year, which UKRI does not cover.
 sources:
   - topic: pay
-    title: 'UKRI: guidance for training grant holders (minimum stipend)'
-    url: https://www.ukri.org/manage-your-award/studentship-guidance/guidance-for-training-grant-holders/
-    accessed: '2026-09-29'
+    title: 'UKRI: support for UKRI-funded students (stipend table)'
+    url: https://www.ukri.org/manage-your-award/studentship-guidance/support-for-ukri-funded-students
+    accessed: '2026-12-23'
   - topic: pay
-    title: 'Research Professional News: UKRI raises PhD stipend 4.9% for 2026-27'
-    url: https://www.researchprofessionalnews.com/rr-news-uk-careers-2026-2-ukri-increases-phd-stipend-by-4-9-per-cent-for-2026-27/
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'The PIE News: shorter Graduate Route from January 2027 (PhD graduates keep 3 years)'
-    url: https://thepienews.com/shorter-graduate-route-from-january-2027-uk-govt-confirms/
-    accessed: '2026-09-29'
+    title: 'Wellcome: four-year PhD programmes, stipend scale'
+    url: https://wellcome.org/grant-funding/schemes/four-year-phd-programmes-studentships-basic-scientists
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Cancer Research UK: PhD stipends'
+    url: https://www.cancerresearchuk.org/for-researchers/develop-your-research-career/opportunities-for-phds
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UKRI: training grant guidance (tax and National Insurance)'
+    url: https://www.ukri.org/publications/terms-and-conditions-for-training-funding/ukri-training-grant-guidance
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'UKRI: standard terms and conditions of training grant, TGC 8.1.1 maternity leave'
+    url: https://www.ukri.org/publications/terms-and-conditions-for-training-funding/ukri-training-grants-standard-terms-and-conditions-of-training-grant
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'GOV.UK: immigration health surcharge, how much you have to pay'
+    url: https://www.gov.uk/healthcare-immigration-application/how-much-pay
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: Income Tax (Trading and Other Income) Act 2005, section 776
+    url: https://www.legislation.gov.uk/ukpga/2005/5/section/776
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'UKRI: training grant guidance (tax and National Insurance)'
+    url: https://www.ukri.org/publications/terms-and-conditions-for-training-funding/ukri-training-grant-guidance
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'UKRI: training grant guidance (fees for international students)'
+    url: https://www.ukri.org/publications/terms-and-conditions-for-training-funding/ukri-training-grant-guidance
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'UKRI: support for UKRI-funded students (fees)'
+    url: https://www.ukri.org/manage-your-award/studentship-guidance/support-for-ukri-funded-students
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Keele University: fee difference waiver for international UKRI students'
+    url: https://www.keele.ac.uk/study/postgraduatestudy/tuitionfeesandfunding/postgraduatefunding/postgraduatebursariesandscholarshipsinternational/thefeedifferencewaiverukri-fundedstudentshipinternational/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'University of Manchester: research degree fees'
+    url: https://www.bmh.manchester.ac.uk/study/research/funding-fees/fees-and-costs/
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'GOV.UK: Student visa, money you need'
     url: https://www.gov.uk/student-visa/money
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'University of Manchester: research degree fees (international PhD GBP 27,000 a year)'
-    url: https://www.bmh.manchester.ac.uk/study/research/funding-fees/fees-and-costs/
-    accessed: '2026-10-03'
-    note: Converted at the 2025 ECB rate. New EU students pay international fees since Brexit; the home fee is GBP 5,238 (UKRI 2026/27), and UKRI studentships cover at least that.
+    accessed: '2026-12-23'
   - topic: visa
-    title: 'GOV.UK: Student visa (EU citizens without settled status need one)'
+    title: 'GOV.UK: Student visa, overview (Graduate visa length)'
     url: https://www.gov.uk/student-visa
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'GOV.UK: Check if you need a UK visa (Polish citizen, study longer than six months)'
+    url: https://www.gov.uk/check-uk-visa/y/poland/no/study/longer_than_six_months
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'GOV.UK: Visiting the UK as an EU, EEA or Swiss citizen'
+    url: https://www.gov.uk/guidance/visiting-the-uk-as-an-eu-eea-or-swiss-citizen
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'UKRI (ESRC): postgraduate funding guide'
+    url: https://www.ukri.org/publications/esrc-postgraduate-funding-guide/esrc-postgraduate-funding-guidance/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'UKRI: support for UKRI-funded students'
+    url: https://www.ukri.org/manage-your-award/studentship-guidance/support-for-ukri-funded-students
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Wellcome: four-year PhD programmes, studentships in science'
+    url: https://wellcome.org/grant-funding/schemes/four-year-phd-programmes-studentships-basic-scientists
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Cancer Research UK: opportunities for PhDs'
+    url: https://www.cancerresearchuk.org/for-researchers/develop-your-research-career/opportunities-for-phds
+    accessed: '2026-12-23'

@@ -10,10 +10,21 @@ stipend:
     amount: 2100
     currency: EUR
     per: month
-    description: Minimum full-time salary of a junior research fellow (doctoral student) from 1 Apr 2026
+    description: Minimum full-time salary of a junior research fellow at the University of Tartu and Tallinn University (2026)
+  pay_structure: minimum_only
+  steps:
+    - label: Minimum at Tartu and Tallinn University
+      amount: 2100
+      note: From 2026
+    - label: Minimum at TalTech
+      amount: 2300
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: No tuition fee for doctoral studies as a general rule
 cost_of_living:
   estimated_monthly_expenses_eur: 800
   low_eur_per_month: 550
@@ -31,8 +42,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Estonian Research Council
-    - University employee research grants
+    - State-supported junior research fellow posts at universities
+    - Estonian Research Council (ETAG) project grants
 happiness_index: 6.41
 climate:
   average_temperature_summer_c: 18
@@ -41,36 +52,57 @@ contact_portals:
   - title: Study in Estonia
     url: https://studyinestonia.ee
 description:
-  overview: Since 2022 doctoral candidates are employed as junior research fellows with full employee rights. The minimum full-time salary is EUR 2,100 gross/month from April 2026, and income tax is relatively low.
+  overview: 'Since the 2022 reform most new doctoral candidates are employed as junior research fellows with full employee rights. Each university sets a minimum: EUR 2,100 gross/month at Tartu and Tallinn University in 2026, EUR 2,300 at TalTech. Institutes can pay more. Candidates without such a post are students and may get only a small allowance.'
   pros:
-    - Highly digitalized, paperless university administration.
-    - Full employee status with standard health cover and pension.
+    - No doctoral tuition fee as a rule.
   cons:
-    - Winters are long, dark, and cold.
-    - Relatively high rental costs in Tallinn and Tartu.
+    - A small private flat in Tallinn costs EUR 500-750 a month or more, plus utilities in winter.
 sources:
   - topic: pay
     title: 'University of Tartu: pathways for doctoral studies'
     url: https://ut.ee/en/pathways-for-doctoral-studies
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Tallinn University: doctoral admission 2026'
+    url: https://www.tlu.ee/en/doctoral-admission-2026
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'TalTech: procedure for the funding of early-stage researchers'
+    url: https://oigusaktid.taltech.ee/en/procedure-for-the-funding-of-early-stage-researchers/
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'Estonian Tax and Customs Board: tax rates 2024-2026'
+    url: https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'University of Tartu: pathways for doctoral studies'
+    url: https://ut.ee/en/pathways-for-doctoral-studies
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'TalTech: cost of living in Tallinn'
     url: https://taltech.ee/en/cost-of-living-in-tallinn
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Estonia: living costs'
     url: https://www.studyinestonia.ee/living/living-costs
-    accessed: '2026-10-03'
-    note: Upper end derived from the listed private-flat rent and food budget.
-  - topic: tuition
-    title: 'Study in Estonia: doctoral programmes (no tuition fee)'
-    url: https://www.studyinestonia.ee/study/programmes/doctoral-programmes
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Police and Border Guard Board: students residing and working in Estonia (2025, hosted by TalTech)'
+    url: https://haldus.taltech.ee/sites/default/files/2025-09/PPA_Students%20residing%20and%20working%20in%20Estonia_2025.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'University of Tartu: pathways for doctoral studies'
+    url: https://ut.ee/en/pathways-for-doctoral-studies
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'TalTech: procedure for the funding of early-stage researchers'
+    url: https://oigusaktid.taltech.ee/en/procedure-for-the-funding-of-early-stage-researchers/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Estonian Research Council: home page'
+    url: https://etag.ee/en/
+    accessed: '2026-12-23'

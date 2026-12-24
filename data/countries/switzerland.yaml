@@ -11,15 +11,31 @@ stipend:
     currency: CHF
     per: year
     description: SNSF minimum doctoral salary from 1 Jan 2026 (range CHF 50,000-55,000)
+  pay_structure: set_per_position
   steps:
-    - label: SNSF minimum (year 1)
+    - label: SNSF minimum
       amount: 50000
+      note: The lowest pay allowed for SNSF-funded doctoral students
     - label: SNSF maximum
       amount: 55000
-      note: Universities set salaries within the SNSF range, usually rising each year; ETH, EPFL and some universities use their own scales
+      note: Universities choose within the range
+    - label: EPFL, year 1 (2026)
+      amount: 55225
+      note: CHF 55,800 from January 2027
+    - label: EPFL, year 2 (2026)
+      amount: 56225
+    - label: EPFL, year 3 (2026)
+      amount: 57225
+    - label: EPFL, year 4 (2026)
+      amount: 58225
+      note: CHF 58,800 from January 2027
 tuition_fees:
   eu_students_eur_per_year: 720
   non_eu_students_eur_per_year: 720
+  funded:
+    eu_eur_per_year: 720
+    non_eu_eur_per_year: 720
+    basis: 'Employed candidates pay the fees too: small semester fees plus one-off exam fees'
 cost_of_living:
   estimated_monthly_expenses_eur: 2280
   low_eur_per_month: 1970
@@ -37,9 +53,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 6
 funding_availability:
   main_sources:
-    - SNSF (Swiss National Science Foundation)
-    - University assistantships
-    - EU Horizon programs
+    - SNSF (Swiss National Science Foundation), through research projects
+    - University, ETH and EPFL assistantships
+    - European Research Council and other third-party grants
+    - Swiss Government Excellence Scholarships
 happiness_index: 7.02
 climate:
   average_temperature_summer_c: 19
@@ -50,36 +67,66 @@ contact_portals:
   - title: Study in Switzerland
     url: https://www.studyinswitzerland.plus
 description:
-  overview: Doctoral candidates are employed by their university or institute. The Swiss National Science Foundation raised its minimum doctoral salary to CHF 50,000/year from January 2026 (range CHF 50,000-55,000); ETH Zurich, EPFL and some universities set their own, often higher, scales. Living costs are the highest in Europe.
+  overview: Doctoral candidates are employees. The Swiss National Science Foundation (SNSF) sets a range of CHF 50,000-55,000 a year; institutions choose within it or use their own scale. EPFL pays CHF 55,225 in year 1, rising to CHF 58,225 in year 4 (2026). Living costs are the highest of the countries compared here.
   pros:
-    - Highest nominal PhD salaries in Europe.
-    - World-renowned research labs and infrastructure (ETH/EPFL).
+    - Highest PhD salaries before tax of the countries compared here.
   cons:
-    - Extremely high cost of living (rent, groceries, health insurance).
-    - Strict immigration quotas for non-EU/EFTA graduates.
+    - Non-EU/EFTA graduates get only six months from graduation to find a job, and the job must be of overriding scientific or economic interest.
+    - 'Health insurance is not deducted from pay: you buy it yourself.'
 sources:
+  - topic: pay
+    title: 'SNSF: Annex XII, salary ranges (version of 1 January 2026)'
+    url: https://www.snf.ch/media/en/yXApuFw4ml0TPYe2/Annex_XII_Au
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'EPFL: salaries of doctoral assistants and postdocs (2026 and 2027 scales)'
+    url: https://www.epfl.ch/campus/services/people-experience/en/remuneration-and-benefits/salaries-of-other-staff-categories/
+    accessed: '2026-12-23'
   - topic: pay
     title: 'SNSF: salary increase for doctoral students'
     url: https://www.snf.ch/en/kHunysxdKHpyUL8s/news/salary-increase-for-doctoral-students
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'ETH Zurich: residence permit after graduation for job seeking (6 months)'
-    url: https://ethz.ch/en/studies/international/end-studies/residence-permit-job-seeking.html
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'ETH Zurich: tuition, semester and other fees'
+    url: https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/tuition-fees.pdf
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'EPFL: doctoral students'' salary (fees)'
+    url: https://www.epfl.ch/education/phd/doctoral-studies-structure/doctoral-students-salary/
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Study in Switzerland+: cost of living'
     url: https://www.studyinswitzerland.plus/cost-of-living/
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
   - topic: living_costs
-    title: 'EPFL: cost of living'
-    url: https://www.epfl.ch/education/studies/en/financing-study/cost-of-living/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'ETH Zurich: tuition, semester and other fees (doctoral semester fee CHF 150 + one-off CHF 1,500 exam fee)'
-    url: https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/tuition-fees.pdf
-    accessed: '2026-10-03'
-    note: About CHF 675 a year over four years, converted at the 2025 ECB rate. EPFL charges no annual fee.
+    title: 'EPFL: financing your studies'
+    url: https://www.epfl.ch/education/studies/en/financing-study/
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'SEM (State Secretariat for Migration): FAQ working in Switzerland'
+    url: https://www.sem.admin.ch/en/faq-working
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'ETH Zurich: residence permit for job seeking'
+    url: https://ethz.ch/en/studies/international/end-studies/residence-permit-job-seeking.html
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'SNSF: Annex XII, salary ranges (version of 1 January 2026)'
+    url: https://www.snf.ch/media/en/yXApuFw4ml0TPYe2/Annex_XII_Au
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Eurydice: Switzerland, third-cycle (PhD) programmes'
+    url: https://eurydice.eacea.ec.europa.eu/eurypedia/switzerland/third-cycle-phd-programmes
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'EPFL: doctoral students'' salary'
+    url: https://www.epfl.ch/education/phd/doctoral-studies-structure/doctoral-students-salary/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'SNSF: Doc.CH'
+    url: https://www.snf.ch/en/YyNH009fxuDiGk7U/funding/careers/docch
+    accessed: '2026-12-23'

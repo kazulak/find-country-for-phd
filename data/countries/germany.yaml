@@ -5,32 +5,50 @@ stipend:
   amount_eur_per_year: 38600
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 34.1
+  deductions_percent: 34.7
+  deductions_manual: true
   local:
     amount: 3093.59
     currency: EUR
     per: month
     payments_per_year: 12.4647
     description: 65% of TV-L E13 step 1 (EUR 4,759.37 full-time from 1 Apr 2026) plus the annual special payment of 46.47% of a monthly salary
+  pay_structure: steps
   steps:
     - label: 65% contract, year 1
       amount: 3093.59
-      note: Typical DFG-funded position, common in the natural sciences
+      note: Usual DFG level in biology, medicine and chemistry
     - label: 50% contract, year 1
       amount: 2379.69
-      note: Common in the humanities
+      note: Still common in the humanities
+      deductions_percent: 31.3
     - label: 75% contract, year 1
       amount: 3569.53
+      note: Usual DFG level in physics
+      deductions_percent: 36.4
     - label: 100% contract, year 1
       amount: 4759.37
-      note: Usual in engineering (about 80% of PhDs in mechanical and electrical engineering are full-time)
+      note: Usual in engineering and computer science
+      deductions_percent: 39.8
     - label: 65% contract, years 2-3 (step 2)
       amount: 3318.96
+      deductions_percent: 35.6
     - label: 100% contract, years 2-3 (step 2)
       amount: 5106.09
+      deductions_percent: 40.6
+    - label: 65% contract, from year 4 (step 3)
+      amount: 3488.48
+      deductions_percent: 36.2
+    - label: 100% contract, from year 4 (step 3)
+      amount: 5366.89
+      deductions_percent: 41.2
 tuition_fees:
   eu_students_eur_per_year: 500
   non_eu_students_eur_per_year: 500
+  funded:
+    eu_eur_per_year: 500
+    non_eu_eur_per_year: 500
+    basis: No tuition; the figure is the semester contribution, which you usually pay yourself if you enrol
 cost_of_living:
   estimated_monthly_expenses_eur: 1250
   low_eur_per_month: 992
@@ -49,9 +67,10 @@ visa_and_work_rights:
 funding_availability:
   main_sources:
     - DFG (German Research Foundation)
-    - DAAD (German Academic Exchange Service)
     - University TV-L employment contracts
-    - Industry funding
+    - Max Planck Society and Helmholtz centres (doctoral contracts)
+    - Scholarship foundations funded by the research ministry (Begabtenförderungswerke)
+    - DAAD (German Academic Exchange Service)
 happiness_index: 6.88
 climate:
   average_temperature_summer_c: 20
@@ -62,14 +81,31 @@ contact_portals:
   - title: DAAD PhD Database
     url: https://www.daad.de
 description:
-  overview: PhD contracts in Germany are usually TV-L E13 employee contracts. Around 75% of STEM positions are funded at the 65% to 75% scale (~€1,950–€2,250 net/month), and some (like Computer Science/Engineering) are funded at 100% (~€2,700–€2,900 net/month). Humanities/Social Sciences are often on 50% scale (~€1,450–€1,600 net/month) but still work full-time.
+  overview: PhD candidates in Germany are usually employees on the TV-L E13 pay scale, and the contract share depends on the field. DFG-funded positions in biology, medicine and chemistry are mostly at 65-67% (about EUR 2,100 net/month in year 1), physics at 75% (about EUR 2,360), engineering and computer science mostly full-time (about EUR 2,980). Net figures are for a single person without children, with the annual bonus spread over the year. Positions are usually funded for 3 to 4 years, but a doctorate takes 5.1 years on average.
   pros:
-    - Generous TV-L E13 employee rights & public pension accrual.
-    - Highly integrated industrial and research networks.
+    - No tuition fees for doctorates.
+    - Pay follows a public scale and rises with experience.
   cons:
-    - Heavy regional administration and bureaucracy.
-    - Humanities often receive low contract percentages (50%).
+    - Most contracts are part-time (66% in a 2019 survey), while doctoral researchers work about 42 hours a week on average.
+    - Half-time contracts (about EUR 1,700 net/month) are still common in the humanities.
 sources:
+  - topic: pay
+    title: 'oeffentlicher-dienst.info: TV-L salary calculator 2026, E13 (table 01.04.2026 - 28.02.2027)'
+    url: https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026
+    accessed: '2026-12-23'
+    note: Pay table 1 April 2026 to 28 February 2027.
+  - topic: pay
+    title: Bundestag Drucksache 20/9939, answer to question 8 (table, DFG doctoral positions 2022)
+    url: https://dserver.bundestag.de/btd/20/099/2009939.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: DZHW Brief 04/2022 (all employers, survey of 2019)
+    url: https://www.dzhw.eu/pdf/pub_brief/dzhw_brief_04_2022.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'DFG form 55.02 (10/24): usual workloads by field'
+    url: https://www.dfg.de/resource/blob/168400/a33071830c8d5750792b239c3e9787d4/55-02-de-data.pdf
+    accessed: '2026-12-23'
   - topic: pay
     title: TV-L Entgelttabelle 1.4.2026-28.2.2027
     url: https://www.oeffentlichen-dienst.de/entgelttabelle/tv-l/a/4411-2026.html
@@ -79,28 +115,65 @@ sources:
     url: https://oeffentlicher-dienst.info/tv-l/allg/jahressonderzahlung.html
     accessed: '2026-09-29'
   - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'Make it in Germany: 18-month job-search permit after graduating in Germany'
-    url: https://www.make-it-in-germany.com/en/study-training/study/prospects/seeking-employment
-    accessed: '2026-09-29'
+    title: 'oeffentlicher-dienst.info: TV-L calculator 2026, E13 step 1, 100%'
+    url: https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026&z=100
+    accessed: '2026-12-23'
+    note: Tax class I, no children, no church tax. Includes the 1.81% occupational pension contribution.
+  - topic: deductions
+    title: 'oeffentlicher-dienst.info: TV-L calculator 2026, E13 step 2, 100%'
+    url: https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026&s=2
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'HHU Düsseldorf (HeRA): financing your doctorate, scholarships and fees'
+    url: https://www.hera.hhu.de/en/informationen-fuer/doctoral-researchers/financing-your-doctorate-scholarships-and-fees
+    accessed: '2026-12-23'
+    note: Semester contributions of roughly EUR 190-740 a year depending on the university; EUR 500 is a mid-range estimate.
+  - topic: tuition
+    title: Baden-Württemberg ministry FAQ
+    url: https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studieren-in-bw/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/faqs
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'LMU Munich: living costs'
+    url: https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Fintiba: blocked account Germany'
+    url: https://www.fintiba.com/blocked-account-germany
+    accessed: '2026-12-23'
+    note: Commercial blocked-account provider. The official DAAD page was offline in December 2026.
   - topic: living_costs
     title: 'DAAD: costs of education and living (blocked account EUR 11,904 a year)'
     url: https://www.daad.de/en/studying-in-germany/living-in-germany/finances/
     accessed: '2026-10-03'
-  - topic: living_costs
-    title: 'LMU Munich: living costs'
-    url: https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Baden-Württemberg ministry FAQ: doctoral studies stay tuition-free, also for international students'
-    url: https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studieren-in-bw/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/faqs
-    accessed: '2026-10-03'
-    note: No tuition; the figure is the semester contribution (EUR 70-430 per semester, varies by university), if you enrol.
-  - topic: pay
-    title: 'DZHW Brief 04/2022: employment conditions of young researchers (contract shares by field; DFG recommends 65-100% depending on field)'
+  - topic: visa
+    title: Aufenthaltsgesetz s.20 (2)
+    url: https://www.gesetze-im-internet.de/aufenthg_2004/__20.html
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Make it in Germany: 18-month job-search permit after graduating in Germany'
+    url: https://www.make-it-in-germany.com/en/study-training/study/prospects/seeking-employment
+    accessed: '2026-09-29'
+  - topic: phd_system
+    title: 'DFG: FAQ Research Training Groups'
+    url: https://www.dfg.de/en/research-funding/proposal-funding-process/faq/research-training-groups
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'National Report on Early Career Researchers (BuWiK) 2025: key results (actual completion time)'
+    url: https://www.uni-wuerzburg.de/fileadmin/99121900/buwik-2025-keyresults.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: DZHW Brief 04/2022
     url: https://www.dzhw.eu/pdf/pub_brief/dzhw_brief_04_2022.pdf
-    accessed: '2026-10-03'
-    note: Full-time is rare in chemistry (14%), the humanities (16%) and geosciences (17%).
+    accessed: '2026-12-23'
+  - topic: funding
+    title: Bundestag Drucksache 20/9939 (DFG doctoral positions 2022; MPG and HGF doctoral contracts)
+    url: https://dserver.bundestag.de/btd/20/099/2009939.pdf
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Stipendium Plus: the 13 scholarship foundations'
+    url: https://stipendiumplus.de/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Max Planck Society: International Max Planck Research Schools'
+    url: https://www.mpg.de/en/imprs
+    accessed: '2026-12-23'

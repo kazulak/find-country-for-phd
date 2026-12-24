@@ -11,6 +11,7 @@ stipend:
     currency: SEK
     per: month
     description: Uppsala University doctoral salary ladder, starting step from 1 Oct 2026 (was SEK 33,000)
+  pay_structure: steps
   steps:
     - label: Start
       amount: 34000
@@ -25,6 +26,10 @@ stipend:
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: No tuition fees for PhD studies
 cost_of_living:
   estimated_monthly_expenses_eur: 1020
   low_eur_per_month: 960
@@ -39,12 +44,12 @@ phd_system:
   typical_duration_years: 4
   is_employee_status: true
 visa_and_work_rights:
-  post_study_work_visa_duration_months: 12
+  post_study_work_visa_duration_months: 18
 funding_availability:
   main_sources:
+    - University doctoral positions (doktorandanställning)
     - Swedish Research Council (Vetenskapsrådet)
-    - University doctoral positions (Doktorandtjänst)
-    - Wallenberg Foundations
+    - Knut and Alice Wallenberg Foundation
 happiness_index: 7.26
 climate:
   average_temperature_summer_c: 18
@@ -55,34 +60,59 @@ contact_portals:
   - title: Swedish Higher Education Authority
     url: https://www.uka.se
 description:
-  overview: Doctoral students are employed on doctoral-student positions with salaries set by local agreements and rising at set milestones. At Uppsala University the starting salary is SEK 34,000/month from October 2026; other universities are in the same range.
+  overview: 'Doctoral students are normally employed by the university, with pension, paid holiday and parental leave. Salaries follow local agreements and rise at set milestones: at Uppsala University from SEK 34,000/month at the start to SEK 38,500 after 80% of the doctorate (from October 2026). Other universities have their own agreements.'
   pros:
-    - Outstanding work-life balance and parental leave benefits.
+    - Paid holiday, parental leave and pension contributions.
+    - Since June 2026, 12 to 18 months to look for work after the PhD.
   cons:
     - Long, dark, and cold winters.
-    - High tax rates and long queues for public rentals.
+    - The living-cost range is a student budget; a flat of your own in Stockholm costs more.
 sources:
   - topic: pay
-    title: 'Uppsala University: local collective agreement on doctoral salaries 2025-10-01 and 2026-10-01'
+    title: 'Uppsala University: local collective agreement on doctoral salaries'
     url: https://www.uu.se/download/18.5c94b82019a0f44b186399e7/1762261484610/UFV-PA%202025-3244%20Bilaga%201%20Lokalt%20kollektivavtal%20om%20l%C3%B6ner%20f%C3%B6r%20doktorander%202025-10-01%20samt%202026-10-01.pdf
-    accessed: '2026-09-29'
+    accessed: '2026-12-23'
+  - topic: pay
+    title: Högskoleförordning (1993:100), chapter 5 section 4
+    url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/hogskoleforordning-1993100_sfs-1993-100/
+    accessed: '2026-12-23'
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Study in Sweden: accommodation and budget'
-    url: https://studyinsweden.se/moving-to-sweden/accommodation-budget/
-    accessed: '2026-10-03'
+  - topic: tuition
+    title: 'Study in Sweden: PhD programmes'
+    url: https://studyinsweden.se/plan-your-studies/degree-programmes/phd-programmes/
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'Stockholm University: living costs'
     url: https://www.su.se/english/education/new-in-sweden/living-costs
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'Study in Sweden: PhD programmes (no tuition fees)'
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Study in Sweden: accommodation and budget'
+    url: https://studyinsweden.se/moving-to-sweden/accommodation-budget/
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Swedish Migration Agency: new rules for researchers and doctoral students'
+    url: https://www.migrationsverket.se/en/news/2026-05-25-new-rules-for-researchers-and-doctoral-students.html
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'Swedish Migration Agency: look for work after completing your studies in Sweden'
+    url: https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Högskoleförordning (1993:100), chapter 5 section 7
+    url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/hogskoleforordning-1993100_sfs-1993-100/
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Study in Sweden: PhD programmes'
     url: https://studyinsweden.se/plan-your-studies/degree-programmes/phd-programmes/
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Swedish Research Council: home page'
+    url: https://www.vr.se/english.html
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Knut and Alice Wallenberg Foundation: home page'
+    url: https://kaw.wallenberg.org/en
+    accessed: '2026-12-23'

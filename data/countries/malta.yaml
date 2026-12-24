@@ -2,18 +2,34 @@ id: malta
 name: Malta
 capital: Valletta
 stipend:
-  amount_eur_per_year: 28800
-  is_taxable: true
+  amount_eur_per_year: 15000
+  is_taxable: false
   is_social_security_covered: false
-  deductions_percent: 23.2
+  deductions_percent: 0
   local:
-    amount: 28829
+    amount: 15000
     currency: EUR
     per: year
-    description: University of Malta Research Support Officer II, a typical project-funded PhD post (rate from 1 Jan 2024). The national TESS scheme covers fees plus at most EUR 2,500/year maintenance.
+    description: 'University of Malta PhD scholarship (ERC-funded, 2026 call): maintenance allowance for up to 3 years. The four 2026 PhD calls we read pay EUR 12,000-18,000'
+  pay_structure: set_per_position
+  steps:
+    - label: PhD scholarship, ERC project (2026)
+      amount: 15000
+    - label: Lowest 2026 PhD scholarship call (Hili Ventures)
+      amount: 12000
+    - label: Highest 2026 PhD scholarship call (Oceanographic Studies)
+      amount: 18000
+    - label: Salaried project post (Research Support Officer II)
+      amount: 31076
+      note: A Master-level research job, taxed and insured. None of the ads we read was a PhD post
+      deductions_percent: 23.4
 tuition_fees:
   eu_students_eur_per_year: 600
   non_eu_students_eur_per_year: 11000
+  funded:
+    eu_eur_per_year: 600
+    non_eu_eur_per_year: 11000
+    basis: The 2026 PhD scholarships do not cover fees. Non-EU students can apply for a waiver of 40-100%
 cost_of_living:
   estimated_monthly_expenses_eur: 1500
   low_eur_per_month: 1360
@@ -25,14 +41,15 @@ cost_of_living:
     currency: EUR
     description: University of Malta budget with shared accommodation (rent EUR 550-700, food, utilities, other costs); a single apartment adds EUR 250-900
 phd_system:
-  typical_duration_years: 3.5
-  is_employee_status: true
+  typical_duration_years: 3
+  is_employee_status: false
 visa_and_work_rights:
   post_study_work_visa_duration_months: 9
 funding_availability:
   main_sources:
-    - Ministry for Education Malta
-    - University Research Grants
+    - University of Malta PhD scholarships (Doctoral School)
+    - Xjenza Malta (research-project grants)
+    - Tertiary Education Scholarships Scheme (TESS)
 happiness_index: 6.44
 climate:
   average_temperature_summer_c: 27
@@ -41,36 +58,68 @@ contact_portals:
   - title: University of Malta PhDs
     url: https://www.um.edu.mt
 description:
-  overview: Most funded PhDs in Malta are project posts at the University of Malta (for example Research Support Officer II, about EUR 28,800/year from 2024). The national TESS scheme covers tuition and at most EUR 2,500/year of maintenance, so it is not a full stipend on its own.
+  overview: PhD funding at the University of Malta comes as scholarships or project jobs. The 2026 PhD scholarship calls we read pay EUR 12,000-18,000 a year for up to three years and do not cover fees. Project jobs such as Research Support Officer II pay much more (EUR 31,076 a year in December 2026 ads), but the ads we read were not PhD posts, so ask whether one can be combined with a doctorate. The national TESS scholarship scheme is a further route.
   pros:
-    - English is an official language, making integration immediate.
-    - Tax-free stipend status.
+    - English is an official language.
   cons:
-    - Stipend is low relative to rising rental costs in expat hubs.
-    - Limited research funding for large lab materials.
+    - Non-EU students pay EUR 11,000 a year in fees unless they win a waiver.
+    - 'A place of your own is expensive: a single flat costs EUR 800-1,600 a month.'
 sources:
   - topic: pay
-    title: 'EURAXESS: University of Malta Research Support Officer II (EUR 28,829 from 1 Jan 2024)'
-    url: https://euraxess.ec.europa.eu/jobs/143628
-    accessed: '2026-09-29'
-  - topic: funding
-    title: 'Malta TESS: Tertiary Education Scholarships Scheme'
-    url: https://myscholarship.gov.mt/en/services/tess-tertiary-education-scholarships-scheme/
-    accessed: '2026-09-29'
+    title: 'University of Malta HR: call 198/2026, Research Support Officer II or III, IMPACT (17 Dec 2026)'
+    url: https://www.um.edu.mt/media/um/docs/directorates/hr/workatum/projectsrecruitment/FTRSOIIorIII-198-IMPACT-17.12.26.pdf
+    accessed: '2026-12-23'
+    note: Job advertisement for the project-post salary; not a PhD post as such.
+  - topic: pay
+    title: 'University of Malta: PhD scholarship in Oceanographic Studies (June 2026)'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/phdscholarshipinoceanographicstudiescallforapplications.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'University of Malta: PhD scholarship in Archaeobotany, ERC TerraForm (2026)'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/callforapplicationsphdscholarshipinarchaeobotany.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'University of Malta: Alfred Pisani PhD scholarship in Sustainable Tourism (2026)'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/thealfredpisaniphdscholarshipinsustainabletourism.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'University of Malta: Hili Ventures PhD scholarship (2026)'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/callforapplicationsthehiliventuresresearchfundphdscholarshipinhealthandwellbeingofchildrenandtheirfamilies.html
+    accessed: '2026-12-23'
   - topic: deductions
-    title: 'MTCA: income tax rates for individuals 2026 (single rates)'
-    url: https://mtca.gov.mt/personal-tax/tax-rates/tax-ratesindividuals/2026
-    accessed: '2026-09-29'
-    note: 'At EUR 28,829: income tax EUR 3,807 + 10% class 1 social security (about EUR 2,883) = about 23.2%. Malta is not in OECD Taxing Wages.'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    title: 'PwC Tax Summaries: Malta, other taxes'
+    url: https://taxsummaries.pwc.com/malta/individual/other-taxes
+    accessed: '2026-12-23'
+    note: The 23.4% rate for the project post is our calculation from the 2026 tax and social security rates.
+  - topic: deductions
+    title: 'PwC Tax Summaries: Malta, taxes on personal income (reviewed 30 Sep 2026)'
+    url: https://taxsummaries.pwc.com/malta/individual/taxes-on-personal-income
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'University of Malta: fees and funding'
+    url: https://www.um.edu.mt/study/feesfunding/
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'University of Malta: Hili Ventures PhD scholarship (2026), fee waiver'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/callforapplicationsthehiliventuresresearchfundphdscholarshipinhealthandwellbeingofchildrenandtheirfamilies.html
+    accessed: '2026-12-23'
   - topic: living_costs
     title: 'University of Malta: living costs'
     url: https://www.um.edu.mt/international/students/livingcosts/
-    accessed: '2026-10-03'
-  - topic: tuition
-    title: 'University of Malta: fees and funding (full-time doctorate EUR 600 EU/EEA, EUR 11,000 non-EU)'
-    url: https://www.um.edu.mt/study/feesfunding/
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'European Commission, EU Immigration Portal: Researcher in Malta'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/researcher-malta_en
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'University of Malta Doctoral School: apply for your doctoral studies'
+    url: https://www.um.edu.mt/doctoralschool/applyforyourdoctoralstudies/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'University of Malta: PhD scholarship in Oceanographic Studies (June 2026)'
+    url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/phdscholarshipinoceanographicstudiescallforapplications.html
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'European University Institute: Malta PhD scholarships'
+    url: https://www.eui.eu/en/services/academic-service/doctoral-programme/funding-information/malta
+    accessed: '2026-12-23'

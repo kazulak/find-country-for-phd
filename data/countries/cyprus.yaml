@@ -2,28 +2,44 @@ id: cyprus
 name: Cyprus
 capital: Nicosia
 stipend:
-  amount_eur_per_year: 12000
+  amount_eur_per_year: 14400
   is_taxable: false
   is_social_security_covered: false
   deductions_percent: 0
   local:
-    amount: 12000
+    amount: 14400
     currency: EUR
     per: year
-    description: University of Cyprus full PhD scholarship (12 x EUR 1,000)
+    description: Cyprus University of Technology full PhD scholarship (12 x EUR 1,200, up to 3 years, plus tuition; no other work allowed)
+  pay_structure: set_per_position
+  steps:
+    - label: CUT full scholarship
+      amount: 14400
+    - label: KIOS (University of Cyprus) salaried post, starting pay
+      amount: 20400
+      note: EUR 1,700 a month (2026 ad)
+      deductions_percent: 11.45
+    - label: MSCA doctoral network post at KIOS
+      amount: 34151.04
+      note: EUR 2,845.92 a month (2026 ad), before a mobility allowance of EUR 689.99
+      deductions_percent: 16.3
 tuition_fees:
   eu_students_eur_per_year: 1000
   non_eu_students_eur_per_year: 1000
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: The scholarships and project posts we read cover tuition; KIOS excludes a EUR 500 prepayment
 cost_of_living:
-  estimated_monthly_expenses_eur: 850
+  estimated_monthly_expenses_eur: 900
   low_eur_per_month: 700
-  high_eur_per_month: 1000
+  high_eur_per_month: 1100
   index_relative_to_eu_average: 95
   local:
     low: 700
-    high: 1000
+    high: 1100
     currency: EUR
-    description: University of Cyprus estimate for Nicosia, including rent
+    description: 'Low: University of Cyprus estimate (not re-read in December 2026). High: 2026 press estimate for a student renting in Nicosia or Limassol'
 phd_system:
   typical_duration_years: 3.5
   is_employee_status: false
@@ -31,7 +47,10 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - Research and Innovation Foundation of Cyprus
+    - University research centres and projects (for example KIOS and PHAETHON at the University of Cyprus)
+    - Cyprus University of Technology scholarships
+    - The Cyprus Institute graduate fellowships
+    - Research and Innovation Foundation (PhD in Industry programme)
 happiness_index: 6.13
 climate:
   average_temperature_summer_c: 30
@@ -40,28 +59,86 @@ contact_portals:
   - title: Cyprus Ministry of Education
     url: https://highereducation.ac.cy
 description:
-  overview: Doctoral funding is mostly project-based or through university scholarships. A full University of Cyprus PhD scholarship is EUR 12,000/year; research-project positions on European grants can pay more.
+  overview: Doctoral funding comes from university scholarships and research-project posts. A full Cyprus University of Technology scholarship is EUR 14,400 a year plus tuition, for up to three years, and does not allow other work. Project posts at the University of Cyprus were advertised in 2026 at EUR 1,500-2,500 a month gross, with social insurance deducted. The University of Cyprus also has its own scholarships; check the current amount there.
   pros:
-    - Vibrant, English-friendly Mediterranean academic settings.
-    - High funding levels in specific EU-sponsored research institutes.
+    - An EU-funded (MSCA) PhD post at the University of Cyprus pays EUR 2,845.92 a month gross plus a mobility allowance.
   cons:
-    - Limited local tenure opportunities post-PhD.
-    - Car-dependent infrastructure outside city centers.
+    - Scholarship holders at the Cyprus University of Technology may not take any other work.
+    - A studio or one-bedroom flat in Nicosia or Limassol costs about EUR 550-850 a month.
 sources:
   - topic: pay
-    title: 'University of Cyprus Graduate School: scholarships'
-    url: https://www.ucy.ac.cy/graduateschool/home/scholarships/?lang=en
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+    title: 'Cyprus University of Technology: Scholarships of Academic Excellence for doctoral students (rules)'
+    url: https://cut.ac.cy/studies/phd/funding_scholarships/scholarships_academic_excellence/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'KIOS Centre of Excellence, University of Cyprus: PhD Student Scholarships (2026)'
+    url: https://www.kios.ucy.ac.cy/open_positions/phd-student-scholarships-14/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: pay
+    title: 'PHAETHON Centre of Excellence, University of Cyprus: Fully funded PhD studentships'
+    url: https://www.phaethon.ucy.ac.cy/fully-funded-phd-studentships-at-phaethon-coe/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: pay
+    title: 'KIOS Centre of Excellence: European MSCA Doctoral Network PhD Scholarship (CLIMES)'
+    url: https://www.kios.ucy.ac.cy/open_positions/european-msca-doctoral-network-phd-scholarship/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: deductions
+    title: 'PwC Tax Summaries: Cyprus, taxes on personal income (reviewed 4 Aug 2026)'
+    url: https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income
+    accessed: '2026-12-23'
+    note: 'Net rates for project posts are our calculation: 8.8% social insurance, 2.65% health contribution and 20% income tax above EUR 22,000.'
+  - topic: deductions
+    title: 'PwC Tax Summaries: Cyprus, other taxes'
+    url: https://taxsummaries.pwc.com/cyprus/individual/other-taxes
+    accessed: '2026-12-23'
+  - topic: tuition
+    title: 'Cyprus University of Technology: tuition fees'
+    url: https://www.cut.ac.cy/studies/admissions/financial-matters/fees/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Politis: Rent and living costs push Cyprus students to their limit (29 Aug 2026)'
+    url: https://en.politis.com.cy/in-depth/1022870/rent-and-living-costs-push-cyprus-students-to-their-limit
+    accessed: '2026-12-23'
+    note: News report.
   - topic: living_costs
     title: 'University of Cyprus: accommodation and cost of living'
     url: https://www.ucy.ac.cy/livinginnicosia/accommodation-living/?lang=en
     accessed: '2026-10-03'
-  - topic: tuition
-    title: 'University of Cyprus Graduate School: PhD fees (EUR 4,000 in total with a Master''s)'
-    url: https://www.ucy.ac.cy/graduateschool/studies/phd-level/fees-phd-students/?lang=en
-    accessed: '2026-10-03'
-    note: Spread over a four-year PhD.
+  - topic: visa
+    title: 'European Commission, EU Immigration Portal: Student in Cyprus'
+    url: https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-cyprus_en
+    accessed: '2026-12-23'
+    note: Worded for students and researchers who used EU mobility; check that it applies to an ordinary Cyprus PhD.
+  - topic: phd_system
+    title: 'Eurydice: Cyprus, third-cycle (PhD) programmes'
+    url: https://eurydice.eacea.ec.europa.eu/eurypedia/cyprus/third-cycle-phd-programmes
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'The Cyprus Institute: PhD in Energy, Environment and Atmospheric Sciences, overview'
+    url: https://www.cyi.ac.cy/index.php/education/phd-programs/energy-environment-and-atmospheric-sciences/phd-eas-program-overview.html
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'PHAETHON Centre of Excellence: AMC-PHAETHON PhD studentship'
+    url: https://www.phaethon.ucy.ac.cy/amc-phaethon-phd-studentship/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: funding
+    title: 'KIOS Centre of Excellence, University of Cyprus: PhD Student Scholarships (2026)'
+    url: https://www.kios.ucy.ac.cy/open_positions/phd-student-scholarships-14/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: funding
+    title: 'Cyprus University of Technology: Scholarships of Academic Excellence for doctoral students (rules)'
+    url: https://cut.ac.cy/studies/phd/funding_scholarships/scholarships_academic_excellence/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Cyprus Institute: PhD admissions'
+    url: https://www.cyi.ac.cy/index.php/education/phd-programs/energy-environment-and-atmospheric-sciences/phd-admissions.html
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Cyprus Government Funding Programmes Portal: PhD in Industry'
+    url: https://www.fundingprogrammesportal.gov.cy/en/call/call-for-proposals-for-the-phd-in-industry-programme-2/
+    accessed: '2026-12-23'

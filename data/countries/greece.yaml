@@ -2,18 +2,23 @@ id: greece
 name: Greece
 capital: Athens
 stipend:
-  amount_eur_per_year: 10800
+  amount_eur_per_year: 12000
   is_taxable: false
   is_social_security_covered: false
   deductions_percent: 0
   local:
-    amount: 900
+    amount: 1000
     currency: EUR
     per: month
-    description: HFRI (ELIDEK) doctoral scholarship, tax-free
+    description: HFRI (ELIDEK) doctoral scholarship, 6th call (November 2026), tax-free
+  pay_structure: flat_rate
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
+  funded:
+    eu_eur_per_year: 0
+    non_eu_eur_per_year: 0
+    basis: Doctoral studies are free of charge
 cost_of_living:
   estimated_monthly_expenses_eur: 750
   low_eur_per_month: 600
@@ -23,7 +28,7 @@ cost_of_living:
     low: 600
     high: 900
     currency: EUR
-    description: 'Low: Aristotle University minimum student budget for Thessaloniki. High: Athens with a one-bedroom flat (EUR 350-500)'
+    description: Thessaloniki budgets from Aristotle University; Athens costs more if you rent alone
 phd_system:
   typical_duration_years: 3
   is_employee_status: false
@@ -31,8 +36,8 @@ visa_and_work_rights:
   post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
+    - HFRI / ELIDEK (Hellenic Foundation for Research and Innovation)
     - IKY (State Scholarships Foundation)
-    - ELIDEK (Hellenic Foundation for Research)
 happiness_index: 5.7
 climate:
   average_temperature_summer_c: 29
@@ -41,32 +46,78 @@ contact_portals:
   - title: Study in Greece
     url: https://studyingreece.edu.gr
 description:
-  overview: 'Greece has no universal PhD salary: funding comes from project positions and scholarships. The Hellenic Foundation for Research and Innovation (HFRI/ELIDEK) doctoral scholarship pays EUR 900/month, tax-free.'
+  overview: 'Greece has no universal PhD salary: funding comes from project positions and scholarships. New Hellenic Foundation for Research and Innovation (HFRI/ELIDEK) doctoral scholarships pay EUR 1,000/month, tax-free, for up to 36 months (EUR 900 under the previous call). 60% is paid up front and 40% after the final report.'
   pros:
-    - Low cost of daily living and dining.
-    - Tax-free stipend status.
+    - Doctoral studies carry no tuition fees.
+    - Prices are about 17% below the EU average.
   cons:
-    - Very low stipend compared to Western Europe.
-    - Limited laboratory infrastructure and slow university bureaucracy.
+    - 'Scholarship calls are irregular and competitive: IKY''s 2026 call is only for PhDs started in 2021-2024.'
+    - By law a doctorate takes at least three years, and scholarships last 36 months at most.
 sources:
   - topic: pay
-    title: 'HFRI: 5th call for scholarships to PhD candidates'
-    url: https://portal.hfri.gr/docs/5th%20Call%20for%20H.F.R.I.%20Scholarship%20to%20PhD%20Candidates_%CE%95%CE%9D.pdf
-    accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
-  - topic: living_costs
-    title: 'Aristotle University of Thessaloniki: cost of living'
-    url: https://eurep.auth.gr/en/students/info/living_cost
-    accessed: '2026-10-03'
-  - topic: living_costs
-    title: 'National and Kapodistrian University of Athens: accommodation'
-    url: https://issu.uoa.gr/guide_for_all_students/getting_ready_for_your_studies/accommodation/
-    accessed: '2026-10-03'
-    note: Upper end derived from Athens rents plus the non-rent part of the Thessaloniki budget.
+    title: 'HFRI/ELIDEK: 6th call for scholarships to PhD candidates (PDF)'
+    url: https://www.elidek.gr/works/icons/6%CE%B7%20%CE%A5%CE%94_%CE%95%CE%9B%CE%99%CE%94%CE%95%CE%9A.pdf
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'HFRI/ELIDEK: 6th call FAQ (payment schedule)'
+    url: https://www.elidek.gr/fq_6th_phd/
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Law 4957/2022 consolidated: student welfare, health care'
+    url: https://law.auth.gr/wp-content/uploads/sites/57/2025/02/%CE%9D.-4957-2022-28.01.2025.pdf
+    accessed: '2026-12-23'
+  - topic: deductions
+    title: 'HFRI/ELIDEK: 6th call (PDF)'
+    url: https://www.elidek.gr/works/icons/6%CE%B7%20%CE%A5%CE%94_%CE%95%CE%9B%CE%99%CE%94%CE%95%CE%9A.pdf
+    accessed: '2026-12-23'
   - topic: tuition
-    title: 'National and Kapodistrian University of Athens, Informatics: doctoral studies are free of charge'
+    title: 'University of Athens, Dept. of Informatics: PhD'
     url: https://www.di.uoa.gr/en/studies/phd
-    accessed: '2026-10-03'
+    accessed: '2026-12-23'
+    note: One department; the page draws no EU/non-EU distinction.
+  - topic: living_costs
+    title: 'Aristotle University of Thessaloniki, Civil Engineering in English: living in Thessaloniki'
+    url: https://cese.auth.gr/admissions/living-in-thessaloniki
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Aristotle University of Thessaloniki: student life, monthly expenses table'
+    url: https://safs.auth.gr/about-auth/student-life
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'University of Athens ISSU: accommodation'
+    url: https://issu.uoa.gr/guide_for_all_students/getting_ready_for_your_studies/accommodation/
+    accessed: '2026-12-23'
+  - topic: living_costs
+    title: 'Study in Europe: student cost of living in Athens (commercial guide)'
+    url: https://www.studyineurope.eu/student-cost-of-living-in-athens/
+    accessed: '2026-12-23'
+    note: Commercial guide.
+  - topic: visa
+    title: Law 5275/2026, article 32 amending article 119 of the Migration Code (Taxheaven)
+    url: https://www.taxheaven.gr/law/5275/2026/arthro/32
+    accessed: '2026-12-23'
+  - topic: visa
+    title: 'University of Athens ISSU: options after finishing studies'
+    url: https://issu.uoa.gr/guide_for_non_eu_students/options_after_finishing_studies
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: Law 4957/2022 consolidated to 28.01.2025 (copy hosted by AUTh School of Law)
+    url: https://law.auth.gr/wp-content/uploads/sites/57/2025/02/%CE%9D.-4957-2022-28.01.2025.pdf
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'University of Athens, Dept. of Informatics: PhD'
+    url: https://www.di.uoa.gr/en/studies/phd
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'HFRI/ELIDEK: 6th call for scholarships to PhD candidates, landing page (published 25-11-2026)'
+    url: https://www.elidek.gr/details/?id=55
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'IKY: provisional eligibility lists, doctoral scholarship programme (16 Dec 2026)'
+    url: https://www.iky.gr/anakoinosi-prosorinon-pinakon-epileximotitas-programma-chorigisis-ypotrofion-gia-tin-ekponisi-didaktorikis-diatrivis-stin-ellada/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'Alfavita: IKY clarifies doctoral scholarships (3 Aug 2026)'
+    url: https://www.alfavita.gr/ekpaideysi/555700_iky-xekatharizei-topio-gia-tis-ypotrofies-ypopsifion-didaktoron-den-meionontai
+    accessed: '2026-12-23'
+    note: News report.

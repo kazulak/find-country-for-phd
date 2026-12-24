@@ -1,114 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { countries } from '../data/countries';
 
-interface City {
-  name: string;
-  costOfLiving: number;
-}
-
-const CITIES_DATA: Record<string, City[]> = {
-  germany: [
-    { name: 'National Average', costOfLiving: 1100 },
-    { name: 'Munich (München)', costOfLiving: 1450 },
-    { name: 'Berlin', costOfLiving: 1200 },
-    { name: 'Hamburg', costOfLiving: 1250 },
-    { name: 'Frankfurt', costOfLiving: 1300 },
-    { name: 'Heidelberg', costOfLiving: 1150 },
-    { name: 'Bonn / Göttingen', costOfLiving: 1000 }
-  ],
-  netherlands: [
-    { name: 'National Average', costOfLiving: 1500 },
-    { name: 'Amsterdam', costOfLiving: 1850 },
-    { name: 'Utrecht', costOfLiving: 1650 },
-    { name: 'Rotterdam', costOfLiving: 1550 },
-    { name: 'Delft / Leiden', costOfLiving: 1500 },
-    { name: 'Groningen / Enschede', costOfLiving: 1300 }
-  ],
-  switzerland: [
-    { name: 'National Average', costOfLiving: 1850 },
-    { name: 'Zurich (Zürich)', costOfLiving: 2350 },
-    { name: 'Geneva (Genève)', costOfLiving: 2300 },
-    { name: 'Basel', costOfLiving: 2000 },
-    { name: 'Lausanne', costOfLiving: 1950 },
-    { name: 'Bern', costOfLiving: 1800 }
-  ],
-  france: [
-    { name: 'National Average', costOfLiving: 1100 },
-    { name: 'Paris', costOfLiving: 1550 },
-    { name: 'Lyon', costOfLiving: 1200 },
-    { name: 'Nice', costOfLiving: 1150 },
-    { name: 'Marseille / Toulouse', costOfLiving: 950 },
-    { name: 'Grenoble / Lille', costOfLiving: 1000 }
-  ],
-  united_kingdom: [
-    { name: 'National Average', costOfLiving: 1300 },
-    { name: 'London', costOfLiving: 1850 },
-    { name: 'Oxford', costOfLiving: 1500 },
-    { name: 'Cambridge', costOfLiving: 1450 },
-    { name: 'Edinburgh', costOfLiving: 1250 },
-    { name: 'Manchester', costOfLiving: 1100 },
-    { name: 'Belfast / Newcastle', costOfLiving: 950 }
-  ],
-  sweden: [
-    { name: 'National Average', costOfLiving: 1200 },
-    { name: 'Stockholm', costOfLiving: 1450 },
-    { name: 'Gothenburg (Göteborg)', costOfLiving: 1300 },
-    { name: 'Lund / Uppsala', costOfLiving: 1150 }
-  ],
-  norway: [
-    { name: 'National Average', costOfLiving: 1800 },
-    { name: 'Oslo', costOfLiving: 2100 },
-    { name: 'Bergen', costOfLiving: 1900 },
-    { name: 'Trondheim', costOfLiving: 1750 }
-  ],
-  denmark: [
-    { name: 'National Average', costOfLiving: 1700 },
-    { name: 'Copenhagen', costOfLiving: 2000 },
-    { name: 'Aarhus', costOfLiving: 1750 },
-    { name: 'Odense', costOfLiving: 1550 }
-  ],
-  italy: [
-    { name: 'National Average', costOfLiving: 850 },
-    { name: 'Milan (Milano)', costOfLiving: 1200 },
-    { name: 'Rome (Roma)', costOfLiving: 1000 },
-    { name: 'Bologna', costOfLiving: 950 },
-    { name: 'Florence (Firenze)', costOfLiving: 950 },
-    { name: 'Naples (Napoli) / Pisa', costOfLiving: 750 }
-  ],
-  spain: [
-    { name: 'National Average', costOfLiving: 900 },
-    { name: 'Madrid', costOfLiving: 1200 },
-    { name: 'Barcelona', costOfLiving: 1200 },
-    { name: 'Valencia', costOfLiving: 950 },
-    { name: 'Seville (Sevilla) / Granada', costOfLiving: 750 }
-  ],
-  belgium: [
-    { name: 'National Average', costOfLiving: 1300 },
-    { name: 'Brussels', costOfLiving: 1450 },
-    { name: 'Leuven', costOfLiving: 1350 },
-    { name: 'Ghent', costOfLiving: 1300 },
-    { name: 'Liège', costOfLiving: 1100 }
-  ],
-  austria: [
-    { name: 'National Average', costOfLiving: 1250 },
-    { name: 'Vienna (Wien)', costOfLiving: 1350 },
-    { name: 'Innsbruck', costOfLiving: 1300 },
-    { name: 'Graz', costOfLiving: 1150 }
-  ],
-  finland: [
-    { name: 'National Average', costOfLiving: 1200 },
-    { name: 'Helsinki', costOfLiving: 1350 },
-    { name: 'Tampere', costOfLiving: 1150 },
-    { name: 'Turku / Oulu', costOfLiving: 1100 }
-  ],
-  ireland: [
-    { name: 'National Average', costOfLiving: 1750 },
-    { name: 'Dublin', costOfLiving: 2100 },
-    { name: 'Cork', costOfLiving: 1700 },
-    { name: 'Galway', costOfLiving: 1600 }
-  ]
-};
-
 export default function BudgetCalculator() {
   const [selectedCountryId, setSelectedCountryId] = useState(countries[0].id);
   const [citizenship, setCitizenship] = useState<'eu' | 'noneu'>('eu');
@@ -120,31 +12,28 @@ export default function BudgetCalculator() {
   const [savings, setSavings] = useState(0);
   const [living, setLiving] = useState(0);
   const [tuition, setTuition] = useState(0);
+  const [feeMode, setFeeMode] = useState<'funded' | 'list'>('funded');
   const [other, setOther] = useState(200);
 
   const country = useMemo(() => {
     return countries.find((c) => c.id === selectedCountryId) || countries[0];
   }, [selectedCountryId]);
 
-  // Get available cities for selected country
+  // Living-cost presets: all three come from the sourced range
   const availableCities = useMemo(() => {
-    // The typical figure and the cheap/expensive ends come from the sourced
-    // dataset; the per-city figures below them are rough, unsourced extras.
-    const cities = (CITIES_DATA[selectedCountryId] ?? [])
-      .filter((c) => c.name !== 'National Average')
-      .map((c) => ({ ...c, name: `${c.name} (rough estimate)` }));
     return [
       { name: 'Typical (midpoint)', costOfLiving: country.costOfLiving },
       { name: 'Cheaper university city', costOfLiving: country.costOfLivingLow },
       { name: 'Most expensive university city', costOfLiving: country.costOfLivingHigh },
-      ...cities,
     ];
-  }, [selectedCountryId, country]);
+  }, [country]);
 
   // Load defaults when country or citizenship changes
   useEffect(() => {
     const isEU = citizenship === 'eu';
-    const defaultTuition = isEU ? country.tuitionFeesEU : country.tuitionFeesNonEU;
+    // The pay figure is for a funded position, so start with what a funded candidate pays.
+    const defaultTuition = isEU ? country.fundedFeesEU : country.fundedFeesNonEU;
+    setFeeMode('funded');
 
     setStipend(country.netIncome);
     setPayStep(0);
@@ -187,21 +76,14 @@ export default function BudgetCalculator() {
     return options;
   }, [availableCities, selectedCityName, living]);
 
-  // Custom event listener for external triggers (e.g. from the explorer modal)
-  useEffect(() => {
-    const handleSelectCountry = (e: Event) => {
-      const customEvent = e as CustomEvent<{ id: string }>;
-      if (customEvent.detail && customEvent.detail.id) {
-        setSelectedCountryId(customEvent.detail.id);
-      }
-    };
-    window.addEventListener('select-calc-country', handleSelectCountry);
-    return () => {
-      window.removeEventListener('select-calc-country', handleSelectCountry);
-    };
-  }, []);
-
   // Calculations
+  const listFee = citizenship === 'eu' ? country.tuitionFeesEU : country.tuitionFeesNonEU;
+  const fundedFee = citizenship === 'eu' ? country.fundedFeesEU : country.fundedFeesNonEU;
+  const tuitionMax = Math.max(20000, Math.ceil(listFee / 5000) * 5000);
+  const handleFeeMode = (mode: 'funded' | 'list') => {
+    setFeeMode(mode);
+    setTuition(mode === 'funded' ? fundedFee : listFee);
+  };
   const tuitionMonthly = Math.round(tuition / 12);
   const totalInflow = stipend + savings;
   const totalOutflow = living + tuitionMonthly + other;
@@ -344,7 +226,7 @@ export default function BudgetCalculator() {
 
           {/* City Selection */}
           <div className="form-group">
-            <label htmlFor="calc-city-select" className="control-label">Select City Base</label>
+            <label htmlFor="calc-city-select" className="control-label">City Type</label>
             <select
               id="calc-city-select"
               className="form-select"
@@ -363,7 +245,7 @@ export default function BudgetCalculator() {
                 </option>
               ))}
             </select>
-            <span className="slider-hint">Quickly adjust base living costs to specific academic hubs.</span>
+            <span className="slider-hint">From the sourced range for this country; adjust below for your city.</span>
           </div>
 
           <div className="form-group">
@@ -384,6 +266,22 @@ export default function BudgetCalculator() {
             <span className="slider-hint">Basic local student expenses. Can override manually.</span>
           </div>
 
+          {listFee !== fundedFee && (
+            <div className="form-group">
+              <label htmlFor="calc-fee-mode" className="control-label">Who Pays the Fees?</label>
+              <select
+                id="calc-fee-mode"
+                className="form-select"
+                value={feeMode}
+                onChange={(e) => handleFeeMode(e.target.value as 'funded' | 'list')}
+              >
+                <option value="funded">Funded position (you pay €{fundedFee.toLocaleString()}/yr)</option>
+                <option value="list">You pay the list price (€{listFee.toLocaleString()}/yr)</option>
+              </select>
+              <span className="slider-hint">{country.fundedFeesBasis}</span>
+            </div>
+          )}
+
           <div className="form-group">
             <div className="slider-label-row">
               <label htmlFor="input-tuition" className="control-label">Tuition Fees (Yearly)</label>
@@ -393,7 +291,7 @@ export default function BudgetCalculator() {
               type="range"
               id="input-tuition"
               min="0"
-              max="30000"
+              max={tuitionMax}
               step="250"
               value={tuition}
               onChange={(e) => setTuition(Number(e.target.value))}

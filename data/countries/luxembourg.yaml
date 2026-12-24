@@ -10,10 +10,15 @@ stipend:
     amount: 43445
     currency: EUR
     per: year
-    description: University of Luxembourg doctoral researcher, full-time (2026 job ads)
+    description: University of Luxembourg doctoral researcher, full-time (2026 job ads). The same for everyone; it only rises with the national wage index
+  pay_structure: flat_rate
 tuition_fees:
   eu_students_eur_per_year: 400
   non_eu_students_eur_per_year: 400
+  funded:
+    eu_eur_per_year: 400
+    non_eu_eur_per_year: 400
+    basis: Employed candidates pay the enrolment fee of EUR 200 per semester; it may have doubled for some programmes, so check
 cost_of_living:
   estimated_monthly_expenses_eur: 1600
   low_eur_per_month: 1350
@@ -28,11 +33,12 @@ phd_system:
   typical_duration_years: 3.5
   is_employee_status: true
 visa_and_work_rights:
-  post_study_work_visa_duration_months: 9
+  post_study_work_visa_duration_months: 12
 funding_availability:
   main_sources:
-    - FNR (Luxembourg National Research Fund)
+    - 'FNR (Luxembourg National Research Fund): PRIDE doctoral training units and research projects'
     - University of Luxembourg contracts
+    - FNR AFdoc (PhDs abroad or with companies, with a link to Luxembourg)
 happiness_index: 7.06
 climate:
   average_temperature_summer_c: 19
@@ -41,26 +47,35 @@ contact_portals:
   - title: University of Luxembourg
     url: https://www.uni.lu
 description:
-  overview: Doctoral candidates are employees of the University of Luxembourg or a research institute, often funded by the FNR. 2026 job ads list a yearly gross salary of about EUR 43,400 full-time, indexed to the national salary index. Housing is expensive.
+  overview: 'Doctoral candidates are employees of the University of Luxembourg or a research institute, often funded by the FNR through research projects or doctoral training units (PRIDE). The University pays every doctoral researcher the same: EUR 43,445 gross a year full-time (2026). It does not rise with each year of the PhD, only when the national wage index goes up. The FNR''s old individual AFR grants ended in 2026. Housing is expensive.'
   pros:
-    - High salaries by European standards, with full pension accrual.
-    - Highly international, multilingual research labs.
+    - One of the highest PhD salaries of the countries compared here, with pension and social security.
   cons:
-    - Rents are extremely high and finding housing is difficult.
-    - Limited local student life outside the university town of Belval.
+    - Rooms for researchers start at about EUR 800 a month.
 sources:
   - topic: pay
-    title: 'University of Luxembourg job ad: doctoral researcher positions (yearly gross salary)'
-    url: https://www.uni.lu/en/jobs/doctoral-researcher-positions-in-finance/
-    accessed: '2026-09-29'
+    title: 'Nature Careers: University of Luxembourg, doctoral researcher in Engineering Science (closing 7 Aug 2026)'
+    url: https://www.nature.com/naturecareers/job/12860667/doctoral-researcher-in-engineering-science-/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: pay
+    title: 'Luxembourg government: social parameters from 1 June 2026 (wage index)'
+    url: https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/06-juin/04-parametres-sociaux.html
+    accessed: '2026-12-23'
+  - topic: pay
+    title: 'Chronicle.lu: Luxembourg reforms doctoral support (25 August 2026)'
+    url: https://chronicle.lu/category/education-1/63025-luxembourg-reforms-national-research-fund-doctoral-support-system
+    accessed: '2026-12-23'
+    note: News report.
   - topic: deductions
     title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
     url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
     accessed: '2026-09-29'
-  - topic: visa
-    title: 'EMN Inform: Attracting and retaining international researchers (2022), Table 1'
-    url: https://www.emn.lt/uploads/Products/product_1934/EMN_inform_international_researchers.2022.pdf
-    accessed: '2026-09-29'
+  - topic: tuition
+    title: 'Guichet.lu: enrolling at the University of Luxembourg (doctorate)'
+    url: https://guichet.public.lu/en/citoyens/famille-education/etudes-superieures/inscription-etudes-superieures/inscription-uni-lux.html
+    accessed: '2026-12-23'
+    note: A search result suggested EUR 400 per semester for some programmes; the university page could not be read.
   - topic: living_costs
     title: 'University of Luxembourg: cost of living and budget'
     url: https://www.uni.lu/life-en/financial-support/cost-of-living/
@@ -70,8 +85,28 @@ sources:
     url: https://www.euraxess.lu/luxembourg/information-researchers/accommodation
     accessed: '2026-10-03'
     note: Upper end is an estimate; no official total for private housing.
-  - topic: tuition
-    title: 'University of Luxembourg: doctoral candidates (enrolment fee EUR 200 per semester)'
-    url: https://www.uni.lu/en/admissions/doctoral-candidates/
-    accessed: '2026-10-03'
-    note: Some programmes charge EUR 400 per semester.
+  - topic: visa
+    title: 'Guichet.lu: staying in Luxembourg to find a job or set up a business after studies or research'
+    url: https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/changement-categorie/recherche-emploi-creation.html
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Eurydice: Luxembourg, third-cycle (PhD) programmes'
+    url: https://eurydice.eacea.ec.europa.eu/eurypedia/luxembourg/third-cycle-phd-programmes
+    accessed: '2026-12-23'
+  - topic: phd_system
+    title: 'Nature Careers: University of Luxembourg, doctoral researcher in Engineering Science (closing 7 Aug 2026)'
+    url: https://www.nature.com/naturecareers/job/12860667/doctoral-researcher-in-engineering-science-/
+    accessed: '2026-12-23'
+    note: Job advertisement.
+  - topic: funding
+    title: 'FNR: PRIDE'
+    url: https://www.fnr.lu/funding-instruments/pride/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FNR: AFR'
+    url: https://www.fnr.lu/funding-instruments/afr/
+    accessed: '2026-12-23'
+  - topic: funding
+    title: 'FNR: AFdoc'
+    url: https://www.fnr.lu/funding-instruments/afdoc/
+    accessed: '2026-12-23'
