@@ -10,19 +10,20 @@ universities:
   - name: University of Ljubljana
     url: https://www.uni-lj.si/en/
 rent:
-  kind: estimate
-  low: 200
-  high: 500
+  kind: listings
+  low: 545
+  high: 545
   currency: EUR
   bills: unclear
-  description: Private accommodation; the low end means sharing a bedroom
+  description: 'Average of 244 private rooms on Erasmus Play, December 2026'
+  note: 'A platform for exchange students. Local guides put a single room at €350–450 plus bills'
   source:
-    title: 'University of Ljubljana: accommodation and living costs'
-    url: https://www.uni-lj.si/en/study/international-students/accommodation-transport-and-cost-of-living
+    title: 'Erasmus Play: student housing in Ljubljana'
+    url: https://erasmusplay.com/en/ljubljana.html
     accessed: '2026-12-24'
-  low_eur: 200
-  high_eur: 500
-  eur_per_month: 350
+  low_eur: 545
+  high_eur: 545
+  eur_per_month: 545
 population:
   value: 297575
   year: 2024

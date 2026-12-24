@@ -12,20 +12,20 @@ universities:
   - name: Riga Technical University
     url: https://www.rtu.lv/en
 rent:
-  kind: estimate
-  low: 300
-  high: 600
+  kind: listings
+  low: 366
+  high: 366
   currency: EUR
-  bills: included
-  description: Room in a shared flat
-  note: A commercial housing guide
+  bills: unclear
+  description: 'Average of 155 private rooms on Erasmus Play, December 2026'
+  note: 'A platform for exchange students, so prices can sit above the local market'
   source:
-    title: 'Socials Homes: student housing in Riga, 2026'
-    url: https://www.socials.homes/guides/student-housing-riga-top-5
+    title: 'Erasmus Play: student housing in Riga'
+    url: https://erasmusplay.com/en/riga.html
     accessed: '2026-12-24'
-  low_eur: 300
-  high_eur: 600
-  eur_per_month: 450
+  low_eur: 366
+  high_eur: 366
+  eur_per_month: 366
 population:
   value: 588911
   year: 2026

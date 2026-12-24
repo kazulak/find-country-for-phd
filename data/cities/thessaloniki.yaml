@@ -10,19 +10,20 @@ universities:
   - name: Aristotle University of Thessaloniki
     url: https://www.auth.gr/en/
 rent:
-  kind: estimate
-  low: 250
-  high: 400
+  kind: listings
+  low: 438
+  high: 438
   currency: EUR
-  bills: excluded
-  description: Accommodation, from a shared room up to a small studio
+  bills: unclear
+  description: 'Average of 200 private rooms on Erasmus Play, December 2026'
+  note: 'A platform for exchange students, so prices can sit above the local market'
   source:
-    title: 'Aristotle University: living in Thessaloniki'
-    url: https://cese.auth.gr/admissions/living-in-thessaloniki
+    title: 'Erasmus Play: student housing in Thessaloniki'
+    url: https://erasmusplay.com/en/thessaloniki.html
     accessed: '2026-12-24'
-  low_eur: 250
-  high_eur: 400
-  eur_per_month: 330
+  low_eur: 438
+  high_eur: 438
+  eur_per_month: 438
 population:
   value: 309617
   year: 2021

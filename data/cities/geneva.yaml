@@ -12,19 +12,20 @@ universities:
   - name: Geneva Graduate Institute
     url: https://www.graduateinstitute.ch/
 rent:
-  kind: estimate
-  low: 750
-  high: 1200
+  kind: listings
+  low: 1165
+  high: 1165
   currency: CHF
   bills: unclear
-  description: Room in a shared flat
+  description: 'Median of 38 flatshare rooms on Flatfox in the canton, 24 December 2026; half cost CHF 920–1,250'
+  note: 'A count of the adverts open that day, so it moves with the season'
   source:
-    title: 'College Council: student cities in Switzerland 2026'
-    url: https://college-council.com/en/blog/best-student-cities-in-switzerland
+    title: 'Flatfox public listings feed (our count)'
+    url: https://flatfox.ch/api/v1/public-listing/?object_category=SHARED
     accessed: '2026-12-24'
-  low_eur: 800
-  high_eur: 1280
-  eur_per_month: 1040
+  low_eur: 1240
+  high_eur: 1240
+  eur_per_month: 1240
 population:
   value: 211152
   year: 2025

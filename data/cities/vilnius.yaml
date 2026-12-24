@@ -12,20 +12,20 @@ universities:
   - name: Vilnius Tech
     url: https://vilniustech.lt/index.php?lang=2
 rent:
-  kind: estimate
-  low: 300
-  high: 500
+  kind: listings
+  low: 260
+  high: 260
   currency: EUR
   bills: unclear
-  description: Room in a shared flat
-  note: A commercial housing guide
+  description: 'Median of 38 rooms on Skelbiu.lt, 24 December 2026; half cost €210–315'
+  note: 'A small local site in Lithuanian; rooms advertised to people from abroad cost more'
   source:
-    title: 'Erasmus Play: living in Vilnius 2026–27'
-    url: https://erasmusplay.com/en/vilnius/erasmus-in-vilnius.html
+    title: 'Skelbiu.lt: long-term room adverts (our count)'
+    url: https://www.skelbiu.lt/skelbimai/nekilnojamasis-turtas/nuoma/ilgalaike/kambariu-nuoma/
     accessed: '2026-12-24'
-  low_eur: 300
-  high_eur: 500
-  eur_per_month: 400
+  low_eur: 260
+  high_eur: 260
+  eur_per_month: 260
 population:
   value: 619405
   year: 2026

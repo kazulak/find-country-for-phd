@@ -57,6 +57,14 @@ describe('city model', () => {
     }
   });
 
+  test('a rough guide is never presented as a measured price', () => {
+    for (const c of Object.values(raw)) {
+      const measured = /median|average|paid by/i.test(c.rent.description);
+      assert.ok(!(measured && c.rent.kind === 'estimate') || c.rent.note, c.id);
+      if (c.rent.kind === 'listings') assert.ok(measured || /typical/i.test(c.rent.description), `${c.id}: say what the advertised figure is`);
+    }
+  });
+
   test('daylight on the shortest day matches published almanac values', () => {
     // Berlin 7 h 39 min, Madrid 9 h 17 min, Tromso has polar night
     assert.ok(Math.abs(shortestDayHours(52.52) - 7.65) < 0.1);

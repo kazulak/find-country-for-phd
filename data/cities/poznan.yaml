@@ -14,20 +14,20 @@ universities:
   - name: Poznań University of Medical Sciences
     url: https://ump.edu.pl/en
 rent:
-  kind: estimate
-  low: 1000
-  high: 1500
+  kind: listings
+  low: 1054
+  high: 1054
   currency: PLN
   bills: unclear
-  description: Per person, in a flat shared by four or five
-  note: The same sheet puts a single room in a private dormitory at PLN 2,800–3,500
+  description: 'Average advertised room on Otodom, July 2026'
+  note: 'Bills usually come on top'
   source:
-    title: 'Adam Mickiewicz University: exchange fact sheet, summer 2027'
-    url: https://kokusai.shimane-u.ac.jp/_files/00444682/AMUSummer2027FactSheet.pdf
+    title: 'Rzeczpospolita: student rents in July 2026 (Otodom data)'
+    url: https://www.rp.pl/nieruchomosci/art45013971-pokoj-albo-pol-kawalerki-dla-studenta-ile-to-kosztuje
     accessed: '2026-12-24'
-  low_eur: 240
-  high_eur: 350
-  eur_per_month: 300
+  low_eur: 250
+  high_eur: 250
+  eur_per_month: 250
 population:
   value: 536151
   year: 2024

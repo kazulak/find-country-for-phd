@@ -12,20 +12,20 @@ universities:
   - name: Gdańsk University of Technology
     url: https://pg.edu.pl/en
 rent:
-  kind: estimate
-  low: 1400
-  high: 2300
+  kind: listings
+  low: 1241
+  high: 1241
   currency: PLN
-  bills: included
-  description: Room in a shared flat
-  note: An informal guide
+  bills: unclear
+  description: 'Average advertised room on Otodom, July 2026'
+  note: 'Bills usually come on top'
   source:
-    title: 'Move to Poland: renting in 2026'
-    url: https://movetopoland.wiki/how-to-rent-an-apartment-in-poland/
+    title: 'Rzeczpospolita: student rents in July 2026 (Otodom data)'
+    url: https://www.rp.pl/nieruchomosci/art45013971-pokoj-albo-pol-kawalerki-dla-studenta-ile-to-kosztuje
     accessed: '2026-12-24'
-  low_eur: 330
-  high_eur: 540
-  eur_per_month: 440
+  low_eur: 290
+  high_eur: 290
+  eur_per_month: 290
 population:
   value: 487834
   year: 2024

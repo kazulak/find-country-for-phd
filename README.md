@@ -127,6 +127,7 @@ npm run dev          # compiles the data, then starts the dev server at http://l
 | `npm run test:e2e` | Playwright tests against the built site (run `npm run build` first; first time: `npx playwright install chromium`). |
 | `npm run data:refresh` | Pulls the automated figures (add `-- --dry-run` to preview, `-- --climate` to include temperatures). |
 | `npm run data:refresh-cities` | The same for city figures (same two options). |
+| `npm run data:count-rooms` | Prints the median room advert for cities where nobody publishes one. |
 | `npm run data:check-links` | Checks every cited URL. |
 | `npm run report` | Writes [`reports/data_report.md`](reports/data_report.md). |
 
