@@ -5,7 +5,7 @@
 
 **Live site → [kazulak.github.io/find-country-for-phd](https://kazulak.github.io/find-country-for-phd/)**
 
-A small static website that compares doing a PhD in **30 European countries and 84 cities**: pay, taxes, rent, living costs, tuition, post-PhD visa rules and a bit of weather, all on one map, with a source link for every researched number.
+A small static website that compares doing a PhD in **30 European countries and 104 cities**: pay, taxes, rent, living costs, tuition, post-PhD visa rules and a bit of weather, all on one map, with a source link for every researched number.
 
 ![Screenshot of the home page](docs/screenshot.png)
 
@@ -53,7 +53,7 @@ The compiled dataset is also published as JSON at [`/data/countries.json`](https
 | **PhD students from abroad** | Eurostat, share of all doctoral students | Script |
 | **Climate** | ERA5 reanalysis via Open-Meteo: mean January/July temperature in the capital, last 10 years | Script (occasionally) |
 | **Room prices in cities** | Rent reports, listing sites, university housing pages and guides, one per city. Each city page says which kind it is, because they are not like for like | By hand, yearly |
-| **City residents' views, students** | Eurostat city statistics: the 2023 survey of residents (45 of the 84 cities) and students per 100 residents | Script |
+| **City residents' views, students** | Eurostat city statistics: the 2023 survey of residents (47 of the 104 cities) and students per 100 residents | Script |
 | **City population** | Wikidata or Eurostat, whichever is newer | Script |
 | **City weather and daylight** | ERA5 via Open-Meteo, as above; daylight on the shortest day is worked out from the latitude | Script (occasionally) |
 | **Post-PhD stay** | European Migration Network comparison of national rules, plus national immigration sites | By hand |

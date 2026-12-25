@@ -1,0 +1,39 @@
+id: grenoble
+name: Grenoble
+country: france
+location:
+  lat: 45.172
+  lon: 5.722
+wikidata: Q1289
+eurostat_code: FR012C
+universities:
+  - name: Université Grenoble Alpes
+    url: https://doctorat.univ-grenoble-alpes.fr/english/
+rent:
+  kind: listings
+  low: 450
+  high: 450
+  currency: EUR
+  bills: included
+  description: Median advertised room, 894 adverts in the 12 months to November 2026
+  note: The site blocks our scripts, so we read this in search results
+  source:
+    title: 'La Carte des Colocs: living in Grenoble'
+    url: https://www.lacartedescolocs.fr/guides/logement-grenoble-les-meilleurs-quartiers
+    accessed: '2026-12-25'
+  low_eur: 450
+  high_eur: 450
+  eur_per_month: 450
+population:
+  value: 154014
+  year: 2025
+  source: Wikidata
+students:
+  value: 62211
+  per_100_residents: 17
+  year: 2022
+  area: greater city
+survey: null
+climate:
+  january_c: 4
+  july_c: 23

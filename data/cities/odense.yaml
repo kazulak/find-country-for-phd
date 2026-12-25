@@ -1,0 +1,35 @@
+id: odense
+name: Odense
+country: denmark
+location:
+  lat: 55.396
+  lon: 10.389
+wikidata: Q25331
+eurostat_code: DK003C
+universities:
+  - name: University of Southern Denmark (SDU)
+    url: https://www.sdu.dk/en
+rent:
+  kind: student_housing
+  low: 3750
+  high: 4150
+  currency: DKK
+  bills: included
+  description: Furnished room in a shared flat at Østerbro 1, as given by the university
+  note: Mainly for degree students. We found no typical price for private rooms
+  source:
+    title: 'University of Southern Denmark: housing on Østerbro 1'
+    url: https://www.sdu.dk/en/uddannelse/studenthousing/odense/oesterbro1
+    accessed: '2026-12-25'
+  low_eur: 500
+  high_eur: 560
+  eur_per_month: 530
+population:
+  value: 185480
+  year: 2025
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 3
+  july_c: 17

@@ -1,0 +1,38 @@
+id: espoo
+name: Espoo
+country: finland
+location:
+  lat: 60.206
+  lon: 24.656
+wikidata: Q47034
+eurostat_code: FI005C
+universities:
+  - name: Aalto University
+    url: https://www.aalto.fi/en
+rent:
+  kind: listings
+  low: 538
+  high: 538
+  currency: EUR
+  bills: unclear
+  description: Average of the 34 rooms advertised on Erasmus Play
+  source:
+    title: 'Erasmus Play: student housing in Espoo'
+    url: https://erasmusplay.com/en/espoo.html
+    accessed: '2026-12-25'
+  low_eur: 538
+  high_eur: 538
+  eur_per_month: 538
+population:
+  value: 325716
+  year: 2025
+  source: Wikidata
+students:
+  value: 27896
+  per_100_residents: 9
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: -3
+  july_c: 18

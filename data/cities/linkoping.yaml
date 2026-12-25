@@ -1,0 +1,35 @@
+id: linkoping
+name: Linköping
+country: sweden
+location:
+  lat: 58.416
+  lon: 15.625
+wikidata: Q25413
+eurostat_code: SE007C
+universities:
+  - name: Linköping University
+    url: https://liu.se/en
+rent:
+  kind: student_housing
+  low: 4200
+  high: 4800
+  currency: SEK
+  bills: unclear
+  description: 'Corridor room in student housing, 2026: unfurnished to furnished'
+  note: Usually charged ten months a year
+  source:
+    title: SFS Bostadsrapport 2026 (Swedish National Union of Students)
+    url: https://sfs.se/wp-content/uploads/2026/08/Bostadsrapport-2026.pdf
+    accessed: '2026-12-25'
+  low_eur: 380
+  high_eur: 430
+  eur_per_month: 410
+population:
+  value: 168034
+  year: 2025
+  source: Eurostat
+students: null
+survey: null
+climate:
+  january_c: 0
+  july_c: 18

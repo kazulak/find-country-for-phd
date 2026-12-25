@@ -1,0 +1,45 @@
+id: stuttgart
+name: Stuttgart
+country: germany
+location:
+  lat: 48.778
+  lon: 9.18
+wikidata: Q1022
+eurostat_code: DE007C
+universities:
+  - name: University of Stuttgart
+    url: https://www.uni-stuttgart.de/en/
+  - name: University of Hohenheim
+    url: https://www.uni-hohenheim.de/en
+rent:
+  kind: listings
+  low: 559
+  high: 559
+  currency: EUR
+  bills: unclear
+  description: Typical price of a 20 m² room near a university, modelled from adverts, spring 2026; heating and running costs included
+  note: For Berlin, Cologne, Frankfurt, Hamburg and Munich this report runs about 5% above the median advert used on their pages
+  source:
+    title: MLP Studentenwohnreport 2026, table 5-1 (with the German Economic Institute)
+    url: https://mlp-se.de/redaktion/mlp-se-de/studentenwohnreport-microsite/2026/report/mlp-studentenwohnreport-2026.pdf
+    accessed: '2026-12-25'
+  low_eur: 559
+  high_eur: 559
+  eur_per_month: 559
+population:
+  value: 609365
+  year: 2025
+  source: Wikidata
+students:
+  value: 50621
+  per_100_residents: 8
+  year: 2024
+  area: city
+survey:
+  satisfied: 90
+  housing: 18
+  safe_at_night: 63
+  newcomers: 73
+climate:
+  january_c: 3
+  july_c: 21

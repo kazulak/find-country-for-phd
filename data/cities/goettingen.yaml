@@ -1,0 +1,39 @@
+id: goettingen
+name: Göttingen
+country: germany
+location:
+  lat: 51.534
+  lon: 9.936
+wikidata: Q3033
+eurostat_code: DE020C
+universities:
+  - name: University of Göttingen
+    url: https://www.uni-goettingen.de/en/1.html
+rent:
+  kind: listings
+  low: 419
+  high: 419
+  currency: EUR
+  bills: unclear
+  description: Typical price of a 20 m² room near a university, modelled from adverts, spring 2026; heating and running costs included
+  note: For Berlin, Cologne, Frankfurt, Hamburg and Munich this report runs about 5% above the median advert used on their pages
+  source:
+    title: MLP Studentenwohnreport 2026, table 5-1 (with the German Economic Institute)
+    url: https://mlp-se.de/redaktion/mlp-se-de/studentenwohnreport-microsite/2026/report/mlp-studentenwohnreport-2026.pdf
+    accessed: '2026-12-25'
+  low_eur: 419
+  high_eur: 419
+  eur_per_month: 419
+population:
+  value: 130521
+  year: 2025
+  source: Wikidata
+students:
+  value: 33262
+  per_100_residents: 26
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 2
+  july_c: 19

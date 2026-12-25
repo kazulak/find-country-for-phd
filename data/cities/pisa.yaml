@@ -1,0 +1,42 @@
+id: pisa
+name: Pisa
+country: italy
+location:
+  lat: 43.717
+  lon: 10.4
+wikidata: Q13375
+eurostat_code: IT040C
+universities:
+  - name: University of Pisa
+    url: https://www.unipi.it/en/
+  - name: Scuola Normale Superiore
+    url: https://www.sns.it/en
+  - name: Sant'Anna School of Advanced Studies
+    url: https://www.santannapisa.it/en
+rent:
+  kind: listings
+  low: 364
+  high: 364
+  currency: EUR
+  bills: excluded
+  description: Average single room, August 2026
+  source:
+    title: Immobiliare.it Insights, August 2026, reported by Teleborsa
+    url: https://www.teleborsa.it/DettaglioNews/49_2026-08-11_TLB/Stanze-in-affitto-in-un-anno-i-prezzi-calano-del-62-a-livello-nazionale.html
+    accessed: '2026-12-25'
+  low_eur: 364
+  high_eur: 364
+  eur_per_month: 364
+population:
+  value: 90677
+  year: 2026
+  source: Wikidata
+students:
+  value: 47784
+  per_100_residents: 53
+  year: 2021
+  area: city
+survey: null
+climate:
+  january_c: 7
+  july_c: 25

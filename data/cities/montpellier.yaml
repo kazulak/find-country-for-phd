@@ -1,0 +1,41 @@
+id: montpellier
+name: Montpellier
+country: france
+location:
+  lat: 43.612
+  lon: 3.877
+wikidata: Q6441
+eurostat_code: FR011C
+universities:
+  - name: University of Montpellier
+    url: https://www.umontpellier.fr/en/
+  - name: Paul-Valéry University Montpellier
+    url: https://www.umpv.fr/en
+rent:
+  kind: listings
+  low: 483
+  high: 483
+  currency: EUR
+  bills: included
+  description: Typical advertised room, 2026
+  note: It does not say if this is a median or an average. The site blocks our scripts, so we read this in search results
+  source:
+    title: 'La Carte des Colocs: flatshares in Montpellier'
+    url: https://www.lacartedescolocs.com/conseils/colocation-montpellier
+    accessed: '2026-12-25'
+  low_eur: 483
+  high_eur: 483
+  eur_per_month: 483
+population:
+  value: 314309
+  year: 2025
+  source: Wikidata
+students:
+  value: 83929
+  per_100_residents: 22
+  year: 2022
+  area: greater city
+survey: null
+climate:
+  january_c: 7
+  july_c: 25

@@ -1,0 +1,39 @@
+id: tuebingen
+name: Tübingen
+country: germany
+location:
+  lat: 48.52
+  lon: 9.056
+wikidata: Q3806
+eurostat_code: DE047C
+universities:
+  - name: University of Tübingen
+    url: https://uni-tuebingen.de/en/
+rent:
+  kind: listings
+  low: 466
+  high: 466
+  currency: EUR
+  bills: unclear
+  description: Typical price of a 20 m² room near a university, modelled from adverts, spring 2026; heating and running costs included
+  note: For Berlin, Cologne, Frankfurt, Hamburg and Munich this report runs about 5% above the median advert used on their pages
+  source:
+    title: MLP Studentenwohnreport 2026, table 5-1 (with the German Economic Institute)
+    url: https://mlp-se.de/redaktion/mlp-se-de/studentenwohnreport-microsite/2026/report/mlp-studentenwohnreport-2026.pdf
+    accessed: '2026-12-25'
+  low_eur: 466
+  high_eur: 466
+  eur_per_month: 466
+population:
+  value: 92607
+  year: 2025
+  source: Wikidata
+students:
+  value: 28258
+  per_100_residents: 31
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: 2
+  july_c: 20

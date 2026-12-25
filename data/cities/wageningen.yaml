@@ -1,0 +1,36 @@
+id: wageningen
+name: Wageningen
+country: netherlands
+location:
+  lat: 51.967
+  lon: 5.667
+wikidata: Q1305
+universities:
+  - name: Wageningen University & Research
+    url: https://www.wur.nl/en
+rent:
+  kind: listings
+  low: 475
+  high: 475
+  currency: EUR
+  bills: unclear
+  description: Median advertised room, 378 adverts from January to November 2026, service costs included
+  note: >-
+    Kamernet, used for the other Dutch cities, has no figure for Wageningen. A count of 39 rooms in October 2026 (Buurtje.nl) gave about EUR
+    570
+  source:
+    title: 'RentHunter: student room prices in the Netherlands'
+    url: https://renthunter.nl/student-room-prices-netherlands/
+    accessed: '2026-12-25'
+  low_eur: 475
+  high_eur: 475
+  eur_per_month: 475
+population:
+  value: 39635
+  year: 2021
+  source: Wikidata
+students: null
+survey: null
+climate:
+  january_c: 4
+  july_c: 18

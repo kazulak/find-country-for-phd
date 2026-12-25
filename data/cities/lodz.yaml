@@ -1,0 +1,41 @@
+id: lodz
+name: Łódź
+country: poland
+location:
+  lat: 51.777
+  lon: 19.455
+wikidata: Q580
+eurostat_code: PL002C
+universities:
+  - name: University of Łódź
+    url: https://www.uni.lodz.pl/en/
+  - name: Łódź University of Technology
+    url: https://p.lodz.pl/en
+rent:
+  kind: listings
+  low: 1033
+  high: 1033
+  currency: PLN
+  bills: unclear
+  description: Average advertised room on Otodom, July 2026
+  note: Bills usually come on top
+  source:
+    title: 'Rzeczpospolita: student rents in July 2026 (Otodom data)'
+    url: https://www.rp.pl/nieruchomosci/art45013971-pokoj-albo-pol-kawalerki-dla-studenta-ile-to-kosztuje
+    accessed: '2026-12-25'
+  low_eur: 240
+  high_eur: 240
+  eur_per_month: 240
+population:
+  value: 648711
+  year: 2024
+  source: Wikidata
+students:
+  value: 46702
+  per_100_residents: 7
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: -1
+  july_c: 20
