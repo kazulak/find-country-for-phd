@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClosingDate from '../components/ClosingDate.astro';
+import { apply, ROUTE_LABEL, SUPERVISOR_LABEL, type Route } from '../data/apply';
+import { countries } from '../data/countries';
+import { countryUrl, flagUrl } from '../lib/format';
+
+const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
+const inRoute = (route: Route) => countries.filter((c) => apply.countries[c.id].route === route).sort((a, b) => a.name.localeCompare(b.name));
+const groups = (['job', 'both', 'round'] as Route[]).map((route) => ({ route, list: inRoute(route) }));
+const ABOUT: Record<Route, string> = {
+  job: 'A PhD is advertised like any other job, with its own closing date, at any time of year.',
+  both: 'Some places are advertised as jobs, others are filled in rounds with a fixed date.',
+  round: 'Places or grants are handed out in rounds, often once a year. Miss one and you may wait for the next.',
+};
+const months = apply.calendar.filter((m) => m.dates.length > 0);
+const total = months.reduce((n, m) => n + m.dates.length, 0);
+---
+
+<Layout
+  title="How and when to apply for a PhD in Europe | PhD Europe"
+  description={`Job ad or yearly round, supervisor first or not, and ${total} real closing dates: how PhD applications work in ${countries.length} European countries.`}
+>
+  <div class="page-intro">
+    <h1>How and when to apply</h1>
+    <p>In {inRoute('job').length} of these countries you mostly answer a job ad. In {inRoute('round').length} you apply in a round, so the date matters.</p>
+  </div>
+
+  <section>
+    <h2>When rounds close</h2>
+    <p class="lead">Examples from large universities and funders, not a full list. If a date has passed, the next round is often at a similar time of year, but check the link before you plan around it.</p>
+    <div class="calendar">
+      {months.map((m) => (
+        <section class="month">
+          <h3>{m.month}</h3>
+          <ul class="plain-list">
+            {m.dates.map((d) => (
+              <li>
+                <span class="date num"><ClosingDate date={d.date} text={d.text} /></span>
+                <span>
+                  <a href={d.url} rel="noopener">{d.what}</a>
+                  <span class="hint"><a class="country" href={`${countryUrl(d.country)}#apply`}>{byId[d.country].name}</a>{d.who && ` · for ${d.who}`}{d.note && ` · ${d.note}`}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works in each country</h2>
+    {groups.map(({ route, list }) => (
+      <div class="group">
+        <h3>{ROUTE_LABEL[route]}</h3>
+        <p class="lead">{ABOUT[route]}</p>
+        <table class="routes">
+          <caption class="sr-only">{ROUTE_LABEL[route]}: do you need a supervisor first?</caption>
+          <thead><tr><th scope="col">Country</th><th scope="col">Find a supervisor first?</th></tr></thead>
+          <tbody>
+            {list.map((c) => {
+              const a = apply.countries[c.id];
+              return (
+                <tr>
+                  <th scope="row"><img class="flag" src={flagUrl(c.code)} alt="" width="24" height="16" loading="lazy" /><a href={`${countryUrl(c.id)}#apply`}>{c.name}</a></th>
+                  <td><strong>{SUPERVISOR_LABEL[a.supervisor]}</strong>{a.supervisorNote && <span class="hint">{a.supervisorNote}</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p class="small muted">Rules differ between universities, so each answer describes the ones we read, on {apply.accessed}. Every country page has the details and the sources.</p>
+  </section>
+</Layout>
+
+<style>
+  .page-intro + section { margin-bottom: 64px; }
+  .lead { max-width: 44rem; margin: 10px 0 20px; }
+  .month { display: grid; grid-template-columns: 9rem 1fr; gap: 0 32px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .month h3 { padding-top: 2px; }
+  .month li { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0 20px; padding: 4px 0 12px; }
+  .month li:last-child { padding-bottom: 0; }
+  .date { font-weight: 600; }
+  .date :global(.tag) { display: block; font-size: 0.9rem; }
+  .hint { display: block; }
+  .country { color: inherit; }
+  .group { margin: 28px 0 44px; }
+  .group .lead { margin: 6px 0 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
+  tbody th { width: 15rem; font-weight: 600; }
+  tbody th .flag { margin-right: 10px; vertical-align: -2px; }
+  td strong { font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .month { grid-template-columns: 1fr; gap: 8px; }
+    .month li { grid-template-columns: 1fr; }
+    .date :global(.tag) { display: inline; }
+    tbody th { width: 36%; }
+    tbody th .flag { display: none; }
+  }
+</style>

@@ -33,3 +33,6 @@ playwright-report/
 public/data/countries.json
 public/data/cities.json
 public/data/meta.json
+public/data/fields.json
+public/data/places.json
+public/data/apply.json

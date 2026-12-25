@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ClosingDate from '../../components/ClosingDate.astro';
 import CountryMap from '../../components/CountryMap.astro';
 import PayGap from '../../components/PayGap.astro';
 import { countries, meta, type Source } from '../../data/countries';
 import { citiesIn, people, RENT_KIND } from '../../data/cities';
+import { apply, ROUTE_LABEL, SUPERVISOR_LABEL } from '../../data/apply';
 import { HAS_FIELDS } from '../../data/fields';
 import { base, cityUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../../lib/format';
 import { leftAfterRoom, leftOver } from '../../../lib/score-engine.js';
@@ -18,6 +20,7 @@ export async function getStaticPaths() {
 const { country } = Astro.props;
 
 const towns = citiesIn(country.id);
+const how = apply.countries[country.id];
 const fee = (n: number) => (n === 0 ? 'None' : `${euro(n)} a year`);
 
 const description = `Rough numbers for doing a PhD in ${withThe(country.name)}: about ${euro(country.netIncome)}/month net pay, ${euro(country.costOfLiving)}/month living costs, and a ${country.postStudyVisaMonths}-month post-PhD stay for non-EU graduates.`;
@@ -136,6 +139,22 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
         </div>
       </section>
 
+      <section id="apply">
+        <h2>How to apply</h2>
+        <p>{how.how}</p>
+        <dl class="facts">
+          <div><dt>Usual way in</dt><dd>{ROUTE_LABEL[how.route]}</dd></div>
+          <div><dt>Find a supervisor first?</dt><dd>{SUPERVISOR_LABEL[how.supervisor]}{how.supervisorNote && <span class="hint">{how.supervisorNote}</span>}</dd></div>
+          {how.dates.length > 0 && (
+            <div><dt>Closing dates</dt><dd>
+              <ul class="plain-list dates">{how.dates.map((d) => <li><ClosingDate date={d.date} text={d.text} />: <a href={d.url} rel="noopener">{d.what}</a>{(d.who || d.note) && <span class="hint">{[d.who && `For ${d.who}.`, d.note].filter(Boolean).join(' ')}</span>}</li>)}</ul>
+              <span class="hint">Examples, not a full list.</span>
+            </dd></div>
+          )}
+        </dl>
+        <p class="small muted">Read on {apply.accessed}.{how.sources.length > 0 && <> More sources: {how.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.title}</a>{s.note && ` (${s.note.replace(/\.$/, '')})`}</>)}.</>} <a href={`${base}apply/`}>All countries and dates</a></p>
+      </section>
+
       {country.warnings.length > 0 && (
         <section class="note">
           <h2>Worth knowing</h2>
@@ -212,7 +231,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
       <section>
         <h2>Where to look</h2>
         <ul class="plain-list links">
-          {country.portals.map((portal) => <li><a class="portal-link-item" href={portal.url} rel="noopener">{portal.title}</a></li>)}
+          {[...how.where, ...country.portals].map((portal) => <li><a class="portal-link-item" href={portal.url} rel="noopener">{portal.title}</a></li>)}
         </ul>
         <h3>Main funders</h3>
         <ul>{country.fundingSources.map((f) => <li>{f}</li>)}</ul>
@@ -294,6 +313,8 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
   .facts > div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .facts dt { color: var(--ink-2); }
   .facts dd .hint { display: block; }
+  .facts + p { margin-top: 12px; }
+  #apply .facts { margin-top: 12px; }
 
   aside h3 { margin: 20px 0 8px; }
   .links a { font-weight: 600; }

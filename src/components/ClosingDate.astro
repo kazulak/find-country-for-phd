@@ -1,0 +1,26 @@
+---
+/** A closing date. The script adds "last round" once it has passed; without JavaScript the year still tells. */
+interface Props { date: string; text: string }
+const { date, text } = Astro.props;
+---
+
+<span class="closing"><time datetime={date} data-closes>{text}</time></span>
+
+<style is:global>
+  .closing.passed { color: var(--ink-2); font-weight: 400; }
+  .closing .tag { white-space: nowrap; }
+</style>
+
+<script>
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  document.querySelectorAll<HTMLTimeElement>('time[data-closes]').forEach((time) => {
+    // A month without a day has passed once the next month starts
+    if (time.dateTime >= today.slice(0, time.dateTime.length)) return;
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = ' (last round)';
+    time.after(tag);
+    time.parentElement!.classList.add('passed');
+  });
+</script>
