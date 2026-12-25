@@ -3,7 +3,7 @@ import { BILLS, cities, degrees, hours, people, RENT_KIND, SURVEY, type City } f
 import { countries } from '../data/countries';
 import { cityUrl, euro } from '../lib/format';
 import { kmFrom, kmText, useHome } from '../lib/home';
-import { leftAfterRoom } from '../../lib/score-engine.js';
+import { leftAfterTravel } from '../../lib/score-engine.js';
 import SideBySide, { type Group } from './SideBySide';
 
 const share = (c: City) => Math.round((c.rent / c.netIncome) * 100);
@@ -16,7 +16,8 @@ const GROUPS: Group<City>[] = [
     rows: [
       { label: 'Room in a shared flat', show: (c) => euro(c.rent), value: (c) => c.rent, best: 'low' },
       { label: 'Net PhD pay, first year', show: (c) => euro(c.netIncome), value: (c) => c.netIncome, best: 'high' },
-      { label: 'Left after the room and fees', show: (c, eu) => euro(leftAfterRoom(c, eu)), value: leftAfterRoom, best: 'high' },
+      { label: 'Travel pass', show: (c) => (c.transport ? (c.transport.eur ? euro(c.transport.eur) : 'Free') : 'No data'), value: (c) => c.transport?.eur ?? null, best: 'low' },
+      { label: 'Left after the room, travel pass and fees', show: (c, eu) => (c.transport ? euro(leftAfterTravel(c, eu)) : 'No data'), value: (c, eu) => (c.transport ? leftAfterTravel(c, eu) : null), best: 'high' },
       { label: 'Share of pay on rent', show: (c) => `${share(c)}%`, value: share, best: 'low' },
       { label: 'Where the room price is from', show: (c) => `${RENT_KIND[c.rentKind].label}, ${BILLS[c.rentBills]}` },
     ],
@@ -64,7 +65,7 @@ export default function CompareCities() {
       noun="city"
       url={cityUrl}
       option={(c) => `${c.name}, ${c.countryName}`}
-      note={() => 'Room prices come from different sources, so treat gaps under about €100 as a tie. Each city page links to its source.'}
+      note={() => 'Room prices come from different sources, so treat gaps under about €100 as a tie. Each city page links to its sources.'}
     />
   );
 }

@@ -1,0 +1,583 @@
+# What a month of local public transport costs in each city. See docs/DATA_SOURCES.md, "Travel passes".
+#
+# price      what an adult who lives in the city pays, in `currency`; 0 where it is free
+# days       only for passes that last 7 or 28 days: the site turns them into a month
+# from       the date this price starts, where the source gives one
+# condition  what you must do to get this price
+# reduced    a lower price by age or for students, only where the source states it
+# A city that is not here shows "No data".
+accessed: '2026-12-25'
+passes:
+  - cities: [aachen, berlin, cologne, dresden, frankfurt, freiburg, goettingen, hamburg, heidelberg, karlsruhe, munich, stuttgart, tuebingen]
+    name: Deutschlandticket
+    covers: Local and regional transport in all of Germany
+    price: 66.80
+    currency: EUR
+    from: '2027-01-01'
+    source: { title: 'German government: Deutschlandticket', url: 'https://www.bundesregierung.de/breg-de/aktuelles/deutschlandticket-2134074' }
+
+  - cities: [vienna]
+    name: 31 Tage Wien
+    price: 77.60
+    currency: EUR
+    from: '2027-01-01'
+    source: { title: 'MeinBezirk: Wiener Linien prices from 2027', url: 'https://www.meinbezirk.at/wien/c-wirtschaft/wiener-linien-erhoehen-tarife-jahreskarte-wird-teurer_a8974956' }
+  - cities: [graz]
+    name: Monatskarte, zone 101
+    price: 69
+    currency: EUR
+    from: '2026-07-01'
+    source: { title: 'Inside Graz: fares from 1 July 2026', url: 'https://www.inside-graz.at/mobilitaet/neue-tarife-fuer-strassenbahn-bus-und-sbahn.html' }
+  - cities: [innsbruck]
+    name: Monatsticket Innsbruck
+    price: 71.80
+    currency: EUR
+    source: { title: 'VVT: season tickets', url: 'https://www.vvt.at/tickets/zeitkarten' }
+
+  - cities: [brussels]
+    name: STIB-MIVB monthly pass
+    price: 56
+    currency: EUR
+    source: { title: 'STIB-MIVB: season ticket guide', url: 'https://www.stib-mivb.be/files/live/sites/STIBMIVB/files/Professionals/Season_ticket_guide_B2B_EN.pdf' }
+  - cities: [ghent, leuven]
+    name: Omnipas
+    covers: De Lijn buses and trams in all of Flanders
+    price: 62
+    currency: EUR
+    source: { title: 'De Lijn: Omnipas', url: 'https://www.delijn.be/en/content/vervoerbewijzen/abonnementen/omnipas/' }
+
+  - cities: [sofia]
+    name: Monthly card, all day lines
+    price: 25.50
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'BNT: Sofia fares in euros', url: 'https://bntnews.bg/news/kartite-za-gradskiya-transport-v-sofiya-s-novite-ceni-v-evro-ot-dnes-1368887news.html' }
+  - cities: [zagreb]
+    name: ZET monthly coupon
+    price: 47.78
+    currency: EUR
+    reduced: { price: 13.27, who: students }
+    source: { title: 'ZET: fares in Zagreb', url: 'https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400' }
+  - cities: [nicosia]
+    name: 30-day pass, personal card
+    price: 66.90
+    currency: EUR
+    source: { title: 'Cyprus Public Transport: fares', url: 'https://www.publictransport.com.cy/cms/page/cash-tickets' }
+
+  - cities: [prague]
+    name: Monthly pass, Prague zones
+    price: 550
+    currency: CZK
+    from: '2026-01-01'
+    reduced: { price: 130, who: full-time students aged 18 to 26 }
+    source: { title: 'PID: fares from 2026', url: 'https://pid.cz/neplatvicnezmusis/' }
+  - cities: [brno]
+    name: Monthly pass, zones 100 and 101
+    price: 550
+    currency: CZK
+    source: { title: 'DPMB: travel card', url: 'https://www.dpmb.cz/en/travel-card' }
+
+  - cities: [copenhagen]
+    name: Pendlerkort, 2 zones
+    covers: Two zones; a longer trip to work costs more
+    price: 530
+    currency: DKK
+    from: '2026-01-18'
+    source: { title: 'DOT: fares 2026', url: 'https://dinoffentligetransport.dk/media/wlfdfnbo/dot-takstblad-2026-a.pdf' }
+  - cities: [aarhus]
+    name: Pendlerkort, 1–2 zones
+    price: 435
+    currency: DKK
+    source: { title: 'Midttrafik: adult fares', url: 'https://www.midttrafik.dk/billetter-og-priser/priser/voksen/' }
+  - cities: [odense]
+    name: Pendlerkort, 1–2 zones
+    price: 435
+    currency: DKK
+    source: { title: 'FynBus: fares', url: 'https://fynbus.dk/billetter-priser/priser' }
+
+  - cities: [tallinn]
+    name: Ühiskaart
+    covers: Buses and trams in the city
+    price: 0
+    currency: EUR
+    condition: Free if you are registered as living in Tallinn. Others pay €30
+    source: { title: 'Tallinn: public transport tickets', url: 'https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn' }
+    note: The page blocks scripts, so we read it in search results
+  - cities: [tartu]
+    name: 30-day bus ticket
+    price: 21.30
+    currency: EUR
+    from: '2026-07-01'
+    condition: For people registered in Tartu. Others pay €31.90
+    source: { title: 'Tartu: bus fares', url: 'https://tartu.ee/hinnad-ja-soodustused' }
+    note: Our scripts could not open the price list, so we read it in search results
+
+  - cities: [helsinki, espoo]
+    name: HSL 30-day ticket, zones AB
+    price: 75.30
+    currency: EUR
+    from: '2027-01-01'
+    source: { title: 'HSL: fares for 2027', url: 'https://www.sttinfo.fi/tiedote/72447894/hsl-panostaa-tulevina-vuosina-kasvuun-lippujen-hintoihin-maltillisia-muutoksia-ensi-vuodelle?publisherId=4396&lang=fi' }
+  - cities: [tampere]
+    name: Nysse 30-day ticket, zones AB
+    price: 65
+    currency: EUR
+    from: '2027-01-04'
+    source: { title: 'Nysse: price list 2027', url: 'https://www.nysse.fi/media/pdf-liitteet/hinnasto/hinnasto_2027.pdf' }
+  - cities: [turku]
+    name: Föli 30-day ticket
+    price: 60
+    currency: EUR
+    from: '2027-01-04'
+    source: { title: 'Föli: fares from 4 January 2027', url: 'https://www.foli.fi/fi/uutiset/f%C3%B6lin-lippuhinnat-ja-alennusk%C3%A4yt%C3%A4nn%C3%B6t-uudistuvat-412027' }
+    note: The page blocks scripts, so we read it in search results
+
+  - cities: [paris]
+    name: Navigo Mois, all zones
+    price: 93.40
+    currency: EUR
+    from: '2027-01-01'
+    source: { title: 'Paris Mobilités: fares 2026 and 2027', url: 'https://paris-mobilites.fr/tarifs-de-transport' }
+  - cities: [lyon]
+    name: TCL City Pass
+    price: 75.90
+    currency: EUR
+    from: '2026-09-01'
+    source: { title: 'Lyon Capitale: TCL fares from September 2026', url: 'https://www.lyoncapitale.fr/actualite/metropole-de-lyon-les-abonnements-tcl-augmentent-legerement-au-1er-septembre' }
+  - cities: [bordeaux]
+    name: TBM monthly pass
+    price: 55
+    currency: EUR
+    reduced: { price: 35.10, who: people aged 11 to 27 }
+    source: { title: 'Info Bordeaux: TBM fares', url: 'https://info-bordeaux.fr/tickets-et-tarifs-tbm/' }
+  - cities: [toulouse]
+    name: Tisséo 31 jours
+    price: 59
+    currency: EUR
+    from: '2026-07-01'
+    source: { title: 'Tisséo: 31-day pass', url: 'https://eboutique.tisseo.fr/fr/produits/31-jours-pour-tous-reg' }
+  - cities: [grenoble]
+    name: M réso 30 jours
+    price: 70.30
+    currency: EUR
+    from: '2026-09-01'
+    source: { title: 'M réso: fares', url: 'https://www.reso-m.fr/67-un-tarif-pour-chacun.htm' }
+  - cities: [strasbourg]
+    name: CTS monthly pass
+    price: 56
+    currency: EUR
+    reduced: { price: 28, who: people aged 18 to 25 }
+    source: { title: 'CTS: full price subscription', url: 'https://www.cts-strasbourg.eu/en/buy/our-tickets/regular-tickets/full-price-subscription/' }
+  - cities: [montpellier]
+    name: Pass Gratuité
+    covers: Trams and buses
+    price: 0
+    currency: EUR
+    condition: Free for people who live in the metropolitan area, with a pass you apply for
+    source: { title: 'Montpellier Mobilité: TaM fares 2026', url: 'https://montpellier-mobilite.fr/tarifs-de-transport' }
+
+  - cities: [athens]
+    name: 30-day pass
+    price: 27
+    currency: EUR
+    source: { title: 'Athens Metro guide: tickets', url: 'https://athensmetro.org/en/tickets/' }
+    note: This is a guide, not the operator's own site
+  - cities: [thessaloniki]
+    name: 30-day bus pass
+    covers: Buses only. The metro has its own card
+    price: 16
+    currency: EUR
+    source: { title: 'OSETH: ThessCard for buses', url: 'https://oseth.com.gr/en/thesscard-buses' }
+
+  - cities: [budapest]
+    name: Monthly Budapest-pass
+    price: 8950
+    currency: HUF
+    source: { title: 'BKK: prices', url: 'https://bkk.hu/en/tickets-and-passes/prices/' }
+  - cities: [debrecen]
+    name: DKV monthly pass, electronic
+    price: 9200
+    currency: HUF
+    source: { title: 'DKV: fares', url: 'https://dkv.hu/jegyek-es-berletek/dijszabas' }
+
+  - cities: [dublin]
+    name: Leap card weekly cap
+    covers: All operators in the Dublin City Zone. You pay per trip, up to this much a week
+    price: 27.60
+    currency: EUR
+    days: 7
+    from: '2027-01'
+    reduced: { price: 13.80, who: students and young adults }
+    source: { title: 'National Transport Authority: fares determination 2026', url: 'https://www.nationaltransport.ie/wp-content/uploads/2026/09/260915_NTA_PTC_Fares-Determination_2026_V3.0.pdf' }
+  - cities: [cork]
+    name: Monthly bus ticket, Red Zone
+    price: 78.20
+    currency: EUR
+    from: '2027-01'
+    reduced: { price: 39.10, who: students }
+    source: { title: 'National Transport Authority: fares determination 2026', url: 'https://www.nationaltransport.ie/wp-content/uploads/2026/09/260915_NTA_PTC_Fares-Determination_2026_V3.0.pdf' }
+  - cities: [galway]
+    name: Monthly bus ticket, Red Zone
+    price: 69
+    currency: EUR
+    from: '2027-01'
+    reduced: { price: 34.50, who: students }
+    source: { title: 'National Transport Authority: fares determination 2026', url: 'https://www.nationaltransport.ie/wp-content/uploads/2026/09/260915_NTA_PTC_Fares-Determination_2026_V3.0.pdf' }
+
+  - cities: [rome]
+    name: Personal monthly pass
+    price: 35
+    currency: EUR
+    source: { title: 'ATAC: personal monthly pass', url: 'https://www.atac.roma.it/biglietti-e-abbonamenti/abbonamento-mensile-personale-roma' }
+    note: Read in search results and compared with a second site
+  - cities: [milan]
+    name: ATM monthly pass
+    price: 39
+    currency: EUR
+    reduced: { price: 22, who: students and workers up to 27 }
+    source: { title: 'ATM: season tickets', url: 'https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx' }
+  - cities: [turin]
+    name: Formula U
+    price: 38
+    currency: EUR
+    source: { title: 'GTT: season tickets', url: 'https://www.gtt.to.it/cms/biglietti-abbonamenti/287-abbonamenti-to' }
+  - cities: [bologna]
+    name: Tper monthly pass
+    price: 39
+    currency: EUR
+    source: { title: 'Tper: fares', url: 'https://www.tper.it/tariffe' }
+  - cities: [padua]
+    name: Monthly pass, TU1 zone
+    price: 42.90
+    currency: EUR
+    source: { title: 'Busitalia Veneto: Padua season tickets', url: 'https://www.fsbusitalia.it/it/veneto/titoli-di-viaggio-e-tariffe-veneto/biglietti-e-abbonamenti-urbano-padova/abbonamenti-urbano-padova.html' }
+  - cities: [pisa]
+    name: Monthly city pass
+    price: 42.40
+    currency: EUR
+    from: '2026-08-01'
+    source: { title: 'CityNext: Autolinee Toscane fares from August 2026', url: 'https://citynext.it/2026/08/02/autolinee-toscane-nuovi-prezzi-dal-1-agosto-rincari-su-biglietti-e-abbonamenti/' }
+
+  - cities: [riga]
+    name: Monthly ticket
+    price: 30
+    currency: EUR
+    source: { title: 'Rīgas satiksme: monthly ticket', url: 'https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/menesa-bilete/' }
+    note: Read in search results, as the page blocks scripts. Some news sites say it went up to €35 in October 2026
+  - cities: [vilnius]
+    name: 30-day ticket
+    price: 38
+    currency: EUR
+    source: { title: 'JUDU: tickets and prices', url: 'https://judu.lt/viesojo-transporto-keleiviams/bilietu-rusys-ir-kainos/' }
+  - cities: [kaunas]
+    name: Monthly ticket
+    price: 28
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'Info Kaunas: fares from January 2026', url: 'https://infokaunas.lt/kaune-nuo-sausio-1-dienos-keiciasi-viesojo-transporto-bilietu-kainos/' }
+
+  - cities: [luxembourg_city]
+    name: No ticket needed
+    covers: Buses, trams and second-class trains in the whole country
+    price: 0
+    currency: EUR
+    condition: Free for everyone
+    source: { title: 'Mobilitéit.lu: free public transport', url: 'https://www.mobiliteit.lu/en/tickets/free-public-transport/' }
+  - cities: [valletta]
+    name: Personal tallinja card
+    covers: Buses
+    price: 0
+    currency: EUR
+    condition: Free with a personal card, which residents can register for
+    source: { title: 'Malta Public Transport: tallinja card', url: 'https://www.publictransport.com.mt/tallinja-card/' }
+
+  - cities: [amsterdam]
+    name: GVB monthly pass
+    price: 126
+    currency: EUR
+    from: '2027-01-01'
+    source: { title: 'NH Nieuws: fares from 2027', url: 'https://www.nhnieuws.nl/nieuws/365396/reizen-met-het-ov-vanaf-2027-duurder-gvb-verlaagt-prijs-maandabonnement' }
+  - cities: [rotterdam]
+    name: Regio Vrij, Rotterdam Centrum
+    price: 84
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'EBS: Regio Vrij conditions 2026 (PDF)', url: 'https://ebs-ov.nl/index.php?eID=dumpFile&f=139349&t=f&token=6ca2e16fdfff5e658fb6e3ce88036823175fd588' }
+  - cities: [delft]
+    name: Regio Vrij, Delft Stad
+    covers: Delft only
+    price: 63
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'EBS: Regio Vrij conditions 2026 (PDF)', url: 'https://ebs-ov.nl/index.php?eID=dumpFile&f=139349&t=f&token=6ca2e16fdfff5e658fb6e3ce88036823175fd588' }
+  - cities: [utrecht]
+    name: U-OV season ticket, 1 star
+    covers: One zone. Two stars, which add the zones around it, cost €99.60
+    price: 61.80
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'OV in Nederland Wiki: U-OV Sterabonnement', url: 'https://wiki.ovinnederland.nl/wiki/U-OV_Sterabonnement' }
+  - cities: [groningen]
+    name: Season ticket, 1 star
+    covers: One zone. Two stars, which add the zones around it, cost €80.55
+    price: 49.15
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'Province of Groningen: fares 2026', url: 'https://provinciegroningen.bestuurlijkeinformatie.nl/Document/View/ea095d24-3c79-49d2-b896-4ed15def826a' }
+  - cities: [eindhoven]
+    name: Brabant Altijd Vrij
+    covers: Buses in the whole province. We found no pass for the city alone
+    price: 160
+    currency: EUR
+    source: { title: 'Bravo: Brabant Altijd Vrij Maand', url: 'https://www.bravo.info/vervoerbewijzen/abonnementen/brabant-altijd-vrij-maand' }
+  - cities: [nijmegen, wageningen]
+    name: Voordeel Oost Bus
+    covers: Buses in Gelderland, Overijssel and Flevoland. You pay per trip, up to this much a month
+    price: 105
+    currency: EUR
+    from: '2026-05-01'
+    source: { title: 'OV in Nederland Wiki: Voordeel Oost Bus', url: 'https://wiki.ovinnederland.nl/wiki/Voordeel_Oost_Bus' }
+
+  - cities: [oslo]
+    name: Ruter 30-day ticket, zone 1
+    price: 495
+    currency: NOK
+    from: '2026-11-01'
+    reduced: { price: 293, who: students }
+    source: { title: 'Ruter: cheaper monthly tickets from November', url: 'https://ruter.no/aktuelt/produkter/billigere-maanedskort-november' }
+    note: A state discount keeps this low until April 2027. It was NOK 655 before November
+  - cities: [bergen]
+    name: Skyss 30-day ticket, one zone
+    price: 504
+    currency: NOK
+    from: '2026-11-01'
+    reduced: { price: 302, who: students }
+    source: { title: 'Skyss: bus and light rail prices', url: 'https://www.skyss.no/en/tickets-and-prices/prices/bus-light-rail-and--some-boat-connections/' }
+    note: A state discount keeps this low until the end of April 2027
+  - cities: [trondheim]
+    name: AtB 30-day ticket, one zone
+    price: 857
+    currency: NOK
+    from: '2027-01-01'
+    reduced: { price: 505, who: students }
+    source: { title: 'AtB: 30-day ticket', url: 'https://www.atb.no/billetter/30-dagersbillett/' }
+
+  - cities: [warsaw]
+    name: 30-day ticket for residents, zones 1 and 2
+    price: 98
+    currency: PLN
+    condition: With the city's resident card. Without it, zone 1 costs PLN 110
+    source: { title: 'Łódź+: passes in five cities compared, December 2026', url: 'https://lodzplus.pl/artykul/bilet-miesieczny-lodz-warszawa-krakow-wroclaw-poznan-porownanie-cen' }
+  - cities: [krakow]
+    name: Monthly ticket for residents, zone I
+    price: 109
+    currency: PLN
+    from: '2026-03-02'
+    condition: With the resident card. Without it you pay PLN 193
+    source: { title: 'Kraków: fares from 2 March 2026', url: 'https://krakow.pl/aktualnosci/301273,1912,komunikat,proponowane_zmiany_w_taryfie_biletowej_komunikacji_miejskiej_w_krakowie.html' }
+  - cities: [wroclaw]
+    name: 30-day ticket, all lines
+    price: 90
+    currency: PLN
+    condition: With the Nasz Wrocław resident programme. Without it you pay PLN 110
+    source: { title: 'Wrocław: ticket prices', url: 'https://www.wroclaw.pl/komunikacja/ceny-biletow-mpk-wroclaw' }
+  - cities: [poznan]
+    name: Bilet Metropolitalny, zone A
+    price: 119
+    currency: PLN
+    condition: If you pay your income tax there. Otherwise PLN 199
+    source: { title: 'ZTM Poznań: ticket prices', url: 'https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/' }
+  - cities: [gdansk]
+    name: Monthly ticket
+    covers: Trams, buses and some trains inside the city
+    price: 117
+    currency: PLN
+    condition: With the city's resident card
+    source: { title: 'Gdańsk: one ticket for the whole city', url: 'https://jestemzgdanska.pl/pl/aktualnosci/jeden-bilet,-caly-gdansk-za-3,90-zl-dziennie-163577850' }
+  - cities: [lodz]
+    name: Migawka 30 days, zone 1
+    price: 140
+    currency: PLN
+    condition: With the city's resident card. Without it you pay PLN 168
+    source: { title: 'Łódź+: MPK ticket prices', url: 'https://lodzplus.pl/artykul/ceny-biletow-mpk-lodz-cennik-migawka-ulgi' }
+
+  - cities: [lisbon]
+    name: Navegante Municipal
+    covers: Lisbon only. The whole metropolitan area is €40
+    price: 30
+    currency: EUR
+    source: { title: 'Metro de Lisboa: tickets', url: 'https://www.metrolisboa.pt/en/buy/' }
+  - cities: [porto]
+    name: Andante monthly pass, municipal or 3 zones
+    price: 30
+    currency: EUR
+    source: { title: 'Novo Regional: Porto passes in 2026', url: 'https://www.jornalnovoregional.pt/2026/01/passes-de-transportes-publicos-mantem-precos-em-2026-no-grande-porto/' }
+  - cities: [coimbra]
+    name: MOVE-C monthly pass
+    price: 30
+    currency: EUR
+    from: '2026-01-01'
+    source: { title: 'Coimbra: new MOVE-C pass', url: 'https://www.coimbra.pt/2026/01/novo-passe-intermodal-move-c-ja-esta-em-vigor/' }
+
+  - cities: [bucharest]
+    name: Metropolitan pass, with the metro
+    price: 160
+    currency: RON
+    source: { title: 'B1TV: what public transport costs a month', url: 'https://www.b1tv.ro/eveniment/cat-te-costa-transportul-public-pe-luna-si-ce-varianta-te-ajuta-sa-economisesti-cel-mai-mult-1679410.html' }
+    note: Without the metro it is RON 80. Higher fares have been proposed
+  - cities: [cluj]
+    name: CTP monthly pass, all lines
+    price: 213
+    currency: RON
+    source: { title: 'CTP Cluj-Napoca: fares for companies', url: 'https://ctpcj.ro/index.php/ro/ticketing/informatii-pentru-persoane-juridice' }
+    note: A pass for RON 130 was proposed for 2026. We could not confirm that it started
+
+  - cities: [bratislava]
+    name: 30-day pass, zones 100 and 101
+    price: 40.50
+    currency: EUR
+    from: '2026-07-01'
+    source: { title: 'imhd.sk: fares from July 2026', url: 'https://imhd.sk/ba/doc/sk/21814/21814' }
+  - cities: [ljubljana]
+    name: LPP monthly ticket, zone 1
+    price: 37
+    currency: EUR
+    from: '2026-09-01'
+    source: { title: 'LPP: price list from September 2026', url: 'https://www.lpp.si/wp-content/uploads/2026/08/CENIK-VOZOVNIC-V-MESTNEM-IN-INTEGRIRANEM-POTNISKEM-PROMETU-1.-9.-2026_SLO.pdf' }
+
+  - cities: [madrid]
+    name: Abono transporte, zone A
+    price: 32.70
+    currency: EUR
+    from: '2027-01-01'
+    reduced: { price: 10, who: people up to 25 }
+    source: { title: 'El Independiente: Madrid passes in 2027', url: 'https://www.elindependiente.com/espana/madrid/2026/12/10/precios-abono-transporte-madrid-2027/' }
+    note: Includes a 40% public discount, renewed one year at a time
+  - cities: [barcelona]
+    name: T-usual, 1 zone
+    price: 23.80
+    currency: EUR
+    from: '2027-01'
+    source: { title: 'betevé: fares for 2027', url: 'https://beteve.cat/mobilitat/tarifes-atm-2027-tmb-transport-public-barcelona/' }
+    note: Includes a 50% public discount, renewed one year at a time
+  - cities: [valencia]
+    name: Monthly SUMA, 1 zone
+    price: 35
+    currency: EUR
+    source: { title: 'Metrovalencia: fares', url: 'https://www.metrovalencia.es/en/fares/' }
+    note: The full price. A discount made it €21 until the end of 2026, and we found no decision for 2027
+
+  - cities: [stockholm]
+    name: SL 30-day ticket
+    price: 1060
+    currency: SEK
+    source: { title: 'Finanstid: SL and Västtrafik after the half-price period', url: 'https://finanstid.se/manadskortet-dubblas-december-2026-sl-vasttrafik-sista-dag-halva-priset' }
+  - cities: [gothenburg]
+    name: Västtrafik 30-day ticket, zone A
+    price: 750
+    currency: SEK
+    from: '2026-06-09'
+    condition: If you are registered in Gothenburg and buy it in the app. Otherwise SEK 890
+    source: { title: 'Västtrafik: cheaper tickets for Gothenburg residents', url: 'https://via.tt.se/pressmeddelande/4344231/nu-ar-vasttrafiks-periodbiljetter-billigare-for-goteborgare?publisherId=3072694&lang=sv' }
+  - cities: [uppsala]
+    name: UL 30-day ticket
+    price: 1150
+    currency: SEK
+    from: '2026-01-08'
+    source: { title: 'UL: prices from 8 January 2026', url: 'https://www.gub.se/gub/wp-content/uploads/2025/10/2025-352-Nya-priser.pdf' }
+  - cities: [lund]
+    name: Skånetrafiken 30-day ticket, small zone
+    price: 655
+    currency: SEK
+    from: '2026-01-07'
+    source: { title: 'Färdbevis: Skånetrafiken prices for 2026', url: 'https://fardbevis.se/skane/biljetter-och-priser/skanetrafiken-hojer-periodbiljetter-3-sommarbiljetten-sanks/' }
+  - cities: [linkoping]
+    name: Östgötatrafiken 30-day ticket, city zone
+    price: 795
+    currency: SEK
+    reduced: { price: 556.50, who: students and young people }
+    source: { title: 'Östgötatrafiken: 30-day ticket', url: 'https://www.ostgotatrafiken.se/biljetter/vanliga-biljetter/30-dagarsbiljett/' }
+
+  - cities: [zurich]
+    name: ZVV NetzPass, zone 110
+    price: 91
+    currency: CHF
+    from: '2026-12-13'
+    source: { title: 'ZVV: tickets and prices', url: 'https://www.zvv.ch/content/dam/zvv/publikationen/info/tickets/tickets-und-preise-de.pdf' }
+  - cities: [bern]
+    name: Libero pass, zones 100 and 101
+    price: 82
+    currency: CHF
+    reduced: { price: 62, who: people under 25 }
+    source: { title: 'Libero: pass for Bern', url: 'https://www.mylibero.ch/de/libero-abo/bern' }
+  - cities: [basel]
+    name: U-Abo
+    covers: The whole network around Basel
+    price: 88
+    currency: CHF
+    from: '2026-12-13'
+    condition: If you are registered in the area it covers
+    source: { title: 'TNW: U-Abo', url: 'https://www.tnw.ch/tickets-preise/abonnemente/das-u-abo' }
+  - cities: [geneva]
+    name: unireso Tout Genève
+    price: 70
+    currency: CHF
+    source: { title: 'unireso: tickets', url: 'https://www.unireso.com/titres-de-transport/' }
+  - cities: [lausanne]
+    name: Mobilis pass, zones 11 and 12
+    price: 78
+    currency: CHF
+    source: { title: 'Expat.com: transport in Lausanne', url: 'https://www.expat.com/en/guide/europe/switzerland/lausanne/38995-transportation-in-lausanne.html' }
+    note: From a guide, compared with the operator's shop page in search results
+
+  - cities: [london]
+    name: Travelcard, zones 1–2
+    price: 171.70
+    currency: GBP
+    source: { title: 'Transport for London: adult fares', url: 'https://content.tfl.gov.uk/adult-fares.pdf' }
+  - cities: [edinburgh]
+    name: Ridacard, 4 weeks
+    covers: Lothian buses and city trams
+    price: 80
+    currency: GBP
+    days: 28
+    from: '2026-02-22'
+    reduced: { price: 68, who: students }
+    source: { title: 'Edinburgh Tourism: transport passes', url: 'https://www.edinburghtourism.org/edinburgh-transport-pass/' }
+  - cities: [glasgow]
+    name: First Bus City & Local, 4 weeks
+    covers: First buses only, not the subway
+    price: 88
+    currency: GBP
+    days: 28
+    from: '2026-09'
+    reduced: { price: 75, who: students }
+    source: { title: 'First Bus: Glasgow ticket changes', url: 'https://www.firstbus.co.uk/greater-glasgow/news-and-service-updates/updates/changes-tickets-across-glasgow-and-surrounding' }
+  - cities: [manchester]
+    name: Bee Bus, 28 days
+    covers: Buses only, not trams
+    price: 80
+    currency: GBP
+    days: 28
+    source: { title: 'Bee Network: 28-day Bee Bus ticket', url: 'https://tfgm.com/tickets-and-passes/28-day-bee-bus-adult' }
+    note: The page blocks scripts, so we read it in search results and compared it with a second site
+  - cities: [bristol]
+    name: First Bus month ticket, Bristol zone
+    price: 104.60
+    currency: GBP
+    from: '2027-01-01'
+    source: { title: 'First Bus: fares from 1 January 2027', url: 'https://www.firstbus.co.uk/bristol-bath-and-west/news-and-service-updates/updates/new-fares-1st-january-2027' }
+  - cities: [leeds]
+    name: MCard month ticket
+    covers: Buses in all of West Yorkshire
+    price: 93
+    currency: GBP
+    source: { title: 'West Yorkshire Metro: adult MCard tickets', url: 'https://www.wymetro.com/tickets-and-passes/mcard-adult-tickets/' }
+    note: The page blocks scripts, so we read it in search results. A cut to £84 is planned for 2027
+  - cities: [cambridge]
+    name: Stagecoach megarider, 28 days
+    price: 90
+    currency: GBP
+    days: 28
+    source: { title: 'Stagecoach: Cambridge tickets', url: 'https://www.stagecoachbus.com/regionaltickets/east/cambridge-city/busandboat' }
+    note: The page blocks scripts, so we read it in search results

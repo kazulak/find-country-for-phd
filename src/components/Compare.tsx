@@ -37,6 +37,7 @@ const GROUPS: Group<Country>[] = [
     rows: [
       { label: 'Stay after the PhD (non-EU)', show: (c) => `${c.postStudyVisaMonths} months`, value: (c) => c.postStudyVisaMonths, best: 'high' },
       { label: 'Prices (EU average is 100)', show: (c) => c.priceIndex, value: (c) => c.priceIndex, best: 'low' },
+      { label: 'Food prices (EU average is 100)', show: (c) => `${c.foodIndex}${c.foodIndexYear < 2022 ? ` (${c.foodIndexYear})` : ''}`, value: (c) => c.foodIndex, best: 'low' },
       { label: 'Life satisfaction (0–10)', show: (c) => c.happinessIndex ?? 'No data', value: (c) => c.happinessIndex, best: 'high' },
       { label: 'Can hold a conversation in English', show: (c) => (c.englishPercent === null ? 'No data' : `${c.englishPercent}%`), value: (c) => c.englishPercent, best: 'high' },
       { label: 'PhD students from abroad', show: (c) => (c.phdFromAbroad ? `${c.phdFromAbroad.percent}%` : 'No data') },

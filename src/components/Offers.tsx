@@ -3,7 +3,7 @@ import { countries, meta } from '../data/countries';
 import { cities, citiesIn } from '../data/cities';
 import { taxRules } from '../data/tax';
 import { HAS_FIELDS } from '../data/fields';
-import { base, cityUrl, countryUrl, euro, flagUrl, withThe } from '../lib/format';
+import { base, cityUrl, countryUrl, euro, flagUrl, foodPrices, withThe } from '../lib/format';
 import { usePassport } from '../lib/passport';
 import { offerResult, typicalPay, type Offer } from '../../lib/offers.js';
 import Amount from './Amount';
@@ -16,7 +16,7 @@ const KEY = 'offers';
 const rates = meta.automated_sources.exchange_rates!.rates!;
 const byName = [...countries].sort((a, b) => a.name.localeCompare(b.name));
 
-const blank = (place: string): Offer => ({ place, pay: null, currency: 'EUR', beforeTax: false, months: null, room: null, other: 0, fees: null });
+const blank = (place: string): Offer => ({ place, pay: null, currency: 'EUR', beforeTax: false, months: null, room: null, transport: null, other: 0, fees: null });
 const START = [blank('munich'), blank('delft')];
 
 /** A place is a city id, or "in:germany" for a city that is not on the list. */
@@ -33,8 +33,9 @@ function load(): Offer[] | null {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     if (!Array.isArray(saved)) return null;
     const usable = saved.filter((o) => o && typeof o.place === 'string' && placeOf(o.place) && (o.currency === 'EUR' || o.currency === placeOf(o.place)!.country.currency)
-      && [o.pay, o.months, o.room, o.fees].every(isAmount) && typeof o.other === 'number' && isAmount(o.other)).slice(0, MAX)
-      .map((o) => ({ ...blank(o.place), ...o, beforeTax: o.beforeTax === true }));
+      && [o.pay, o.months, o.room, o.fees, o.transport ?? null].every(isAmount) && typeof o.other === 'number' && isAmount(o.other)).slice(0, MAX)
+      // Before the travel pass had its own field, people counted it in "other"
+      .map((o) => ({ ...blank(o.place), ...(o.other > 0 ? { transport: 0 } : {}), ...o, beforeTax: o.beforeTax === true }));
     return usable.length ? usable : null;
   } catch { return null; }
 }
@@ -75,6 +76,7 @@ export default function Offers() {
     { label: 'Pay after tax', show: (r) => euro(r.net), value: (r) => r.net },
     { label: 'Compared with typical pay there', show: (r) => (Math.abs(r.net - r.typicalNet) < 10 ? 'About the same' : `${euro(Math.abs(r.net - r.typicalNet))} ${r.net > r.typicalNet ? 'more' : 'less'}`) },
     { label: 'Room', show: (r) => (r.room ? `${euro(r.room)}${r.roomShare ? `, ${r.roomShare}% of pay` : ''}` : 'Not filled in'), value: (r) => r.room || null, low: true },
+    { label: 'Travel pass', show: (r) => (r.transport ? euro(r.transport) : r.offer.transport === 0 ? 'None' : r.city?.transport ? 'Free' : 'No data'), value: (r) => (r.city?.transport || r.offer.transport !== null ? r.transport : null), low: true },
     { label: 'University fees', show: (r) => (r.fees ? euro(r.fees / 12) : 'None') },
     ...(anyOther ? [{ label: 'Your other costs', show: (r: Result) => (r.offer.other ? euro(r.offer.other) : 'Not filled in') }] : []),
     { label: anyOther ? 'Left each month' : 'Left for food and everything else', show: (r) => euro(r.left), value: (r) => r.left },
@@ -132,7 +134,8 @@ export default function Offers() {
                 )}
               </div>
               <Amount id={id('room')} label="Room" value={r.room} onChange={(room) => change(i, { room })} hint={city ? (offer.room === null ? `A room in a shared flat in ${city.name}.` : undefined) : 'We have no price for this place, so fill in your own.'} />
-              <Amount id={id('other')} label="Food, transport and the rest" value={offer.other} onChange={(other) => change(i, { other })} hint={`With rent, living costs in ${withThe(country.name)} are put at ${euro(country.costOfLivingLow)}–${country.costOfLivingHigh.toLocaleString('en-GB')}.`} />
+              <Amount id={id('transport')} label="Travel pass" value={r.transport} onChange={(transport) => change(i, { transport })} hint={city?.transport ? <><a href={`${cityUrl(city.id)}#travel-pass`}>What it covers</a>. Set it to 0 if you walk or cycle.</> : 'We have no price for this place, so fill in your own.'} />
+              <Amount id={id('other')} label="Food and the rest" value={offer.other} onChange={(other) => change(i, { other })} hint={`${foodPrices(country)} With rent and transport, living costs in ${withThe(country.name)} are put at ${euro(country.costOfLivingLow)}–${country.costOfLivingHigh.toLocaleString('en-GB')}.`} />
               <Amount id={id('fees')} label="University fees" per="a year" value={r.fees} onChange={(fees) => change(i, { fees })} />
               <Amount id={id('months')} label="Contract length" currency="" per="months" step={1} value={r.months} onChange={(months) => change(i, { months })} />
               {offers.length > 1 && <button type="button" className="remove" onClick={() => save(offers.filter((_, j) => j !== i))}>Remove<span className="sr-only"> offer {i + 1}, {r.name}</span></button>}
@@ -166,7 +169,7 @@ export default function Offers() {
           </table>
         </div>
         {roomMissing.length > 0 && <p><strong>{roomMissing.map((r) => r.name).join(' and ')}: add the room price</strong>, or the result looks better than it is.</p>}
-        <p className="small muted">Euros a month unless it says otherwise. Bold with a blue bar marks the best figure in a row. The whole contract assumes the same pay, room and costs all the way through; most salaries and rents go up. EU-average prices use the Eurostat price level of the country, not the city.</p>
+        <p className="small muted">Euros a month unless it says otherwise. Bold with a blue bar marks the best figure in a row. The whole contract assumes the same pay, room and costs all the way through; most salaries and rents go up. The travel pass is what a resident pays for a month. EU-average prices use the Eurostat price level of the country, not the city.</p>
       </section>
     </div>
   );

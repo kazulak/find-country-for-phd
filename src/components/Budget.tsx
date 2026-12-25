@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { countries, type Country } from '../data/countries';
 import { cities, citiesIn, type City } from '../data/cities';
 import { fieldPay } from '../data/fields';
-import { base, cityUrl, countryUrl, euro, withThe } from '../lib/format';
+import { base, cityUrl, countryUrl, euro, foodPrices, withThe } from '../lib/format';
 import { usePassport, type Passport } from '../lib/passport';
 import Amount from './Amount';
 import './Budget.css';
@@ -19,7 +19,8 @@ export default function Budget() {
   const [field, setField] = useState(''); // only where pay depends on it
   const [city, setCity] = useState<City | null>(null); // null = living costs for the country as a whole
   const [room, setRoom] = useState(0);
-  const [other, setOther] = useState(0); // food, transport and the rest, when a city is picked
+  const [transport, setTransport] = useState(0);
+  const [other, setOther] = useState(0); // food and the rest, when a city is picked
   const [living, setLiving] = useState(country.costOfLiving);
   const [ownFees, setFees] = useState<number | null>(null); // null = the funded fee for this country and passport
   const [extraIn, setExtraIn] = useState(0);
@@ -30,6 +31,7 @@ export default function Budget() {
     setCountry(next);
     setCity(town);
     setRoom(town?.rent ?? 0);
+    setTransport(town?.transport?.eur ?? 0);
     setField('');
     setStep(level);
     setPay(next.payScale[level].netMonthly);
@@ -56,14 +58,14 @@ export default function Budget() {
 
   const fees = ownFees ?? fundedFee(country, passport);
   const feesMonthly = Math.round(fees / 12);
-  const basics = city ? room + other : living;
+  const basics = city ? room + transport + other : living;
   const left = pay + extraIn - basics - feesMonthly - extraOut;
-  // Without food and transport the result is not what is left at the end of the month, so don't call it that
+  // Without food the result is not what is left at the end of the month, so don't call it that
   const unfinished = city !== null && other === 0;
   const income = pay + extraIn;
   const spent = [
     ...(city
-      ? [{ key: 'living', label: 'Room', amount: room }, { key: 'other', label: 'Food, transport and the rest', amount: other }]
+      ? [{ key: 'living', label: 'Room', amount: room }, { key: 'transport', label: 'Travel pass', amount: transport }, { key: 'other', label: 'Food and the rest', amount: other }]
       : [{ key: 'living', label: 'Living costs', amount: living }]),
     { key: 'fees', label: 'University fees', amount: feesMonthly },
     { key: 'extra', label: 'Your extra costs', amount: extraOut },
@@ -147,7 +149,8 @@ export default function Budget() {
           {city ? (
             <>
               <Amount id="budget-room" label="Room" value={room} onChange={setRoom} hint={<>A room in a shared flat. <a href={cityUrl(city.id)}>Where the {city.name} price comes from</a></>} />
-              <Amount id="budget-other" label="Food, transport and the rest" value={other} onChange={setOther} hint={`Fill in your own. With rent, living costs in ${withThe(country.name)} are put at ${euro(country.costOfLivingLow)}–${country.costOfLivingHigh.toLocaleString('en-GB')}.`} />
+              <Amount id="budget-transport" label="Travel pass" value={transport} onChange={setTransport} hint={city.transport ? <><a href={`${cityUrl(city.id)}#travel-pass`}>What it covers in {city.name}</a>. Set it to 0 if you walk or cycle.</> : 'We have no price for this city, so fill in your own.'} />
+              <Amount id="budget-other" label="Food and the rest" value={other} onChange={setOther} hint={`Fill in your own. ${foodPrices(country)} With rent and transport, living costs in ${withThe(country.name)} are put at ${euro(country.costOfLivingLow)}–${country.costOfLivingHigh.toLocaleString('en-GB')}.`} />
             </>
           ) : (
             <>
@@ -178,7 +181,7 @@ export default function Budget() {
       <section id="outcome" className="outcome" tabIndex={-1} aria-labelledby="outcome-title">
         <h2 id="outcome-title">{left < 0 ? 'Short each month' : unfinished ? 'Left for food and everything else' : 'Left each month'}</h2>
         <p id="budget-left" className="big num" role="status">{euro(Math.abs(left))}</p>
-        <p className="muted">{left >= 0 ? (unfinished ? 'Add food, transport and the rest to see what really stays with you.' : `About ${euro(left * 12)} over a year.`) : `You would need ${euro(-left * 12)} a year from somewhere else.`}</p>
+        <p className="muted">{left >= 0 ? (unfinished ? 'Add food and the rest to see what really stays with you.' : `About ${euro(left * 12)} over a year.`) : `You would need ${euro(-left * 12)} a year from somewhere else.`}</p>
 
         {income > 0 && (
           <div className="split" aria-hidden="true">

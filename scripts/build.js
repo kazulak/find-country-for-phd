@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../lib/country-model.js';
 import { toFlatCity } from '../lib/city-model.js';
+import { toPasses } from '../lib/transport-model.js';
 import { toFieldPay } from '../lib/field-pay.js';
 import { taxProblems } from '../lib/tax.js';
 import { toApply } from '../lib/apply-model.js';
@@ -49,10 +50,12 @@ function runBuild() {
   fs.writeFileSync(path.join(publicDataDir, 'tax.json'), JSON.stringify(tax, null, 2) + '\n', 'utf8');
 
   const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
+  const rates = yaml.load(fs.readFileSync(metaPath, 'utf8')).automated_sources.exchange_rates.rates;
+  const passes = toPasses(yaml.load(fs.readFileSync(path.join(__dirname, '../data/transport.yaml'), 'utf8')), rates);
   const cities = fs.readdirSync(citiesDir).filter((f) => f.endsWith('.yaml')).map((file) => {
     try {
       const data = yaml.load(fs.readFileSync(path.join(citiesDir, file), 'utf8'));
-      return toFlatCity(data, byId[data.country]);
+      return toFlatCity(data, byId[data.country], passes[data.id]);
     } catch (e) {
       console.error(`Error loading ${file}:`, e.message);
       process.exit(1);

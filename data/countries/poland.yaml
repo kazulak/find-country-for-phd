@@ -33,6 +33,8 @@ cost_of_living:
   low_eur_per_month: 590
   high_eur_per_month: 1180
   index_relative_to_eu_average: 70
+  food_index: 87
+  food_index_year: 2024
   local:
     low: 2500
     high: 5000

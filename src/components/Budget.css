@@ -18,6 +18,7 @@
 .split span { flex-basis: 0; min-width: 2px; }
 .split span:last-child { border-radius: 0 4px 4px 0; }
 .part-living { background: var(--range); }
+.part-transport { background: var(--step-2); }
 .part-fees { background: var(--line-strong); }
 .part-other { background: var(--step-3); }
 .part-extra { background: var(--ink-2); }

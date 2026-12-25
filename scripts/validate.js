@@ -7,6 +7,7 @@ import addFormats from 'ajv-formats';
 import { rentEur } from '../lib/city-model.js';
 import { TAXED_COUNTRIES, taxProblems } from '../lib/tax.js';
 import { applyProblems } from '../lib/apply-model.js';
+import { transportProblems } from '../lib/transport-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(__dirname, '../schemas/country.schema.json');
@@ -167,6 +168,13 @@ function validate() {
   // Tax rules
   const tax = yaml.load(fs.readFileSync(path.join(__dirname, '../data/tax.yaml'), 'utf8'));
   for (const problem of taxProblems(tax)) { hasErrors = true; console.error(`[ERROR] tax.yaml: ${problem}.`); }
+
+  // Travel passes
+  const transport = yaml.load(fs.readFileSync(path.join(__dirname, '../data/transport.yaml'), 'utf8'));
+  for (const problem of transportProblems(transport, cityFiles.map((f) => path.basename(f, '.yaml')), rates)) {
+    hasErrors = true;
+    console.error(`[ERROR] transport.yaml: ${problem}.`);
+  }
 
   // How to apply
   const apply = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));

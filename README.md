@@ -26,7 +26,7 @@ This project was built with heavy use of AI coding assistants, including [Claude
 ## What you can do with it
 
 - **Explore the map:** colour Europe by money left over, net pay, life satisfaction, January weather or how many people speak English. Pick a country to zoom in on its cities and what a room costs in each.
-- **Compare cities:** what is left of a PhD salary after paying for a room in Munich, London, Delft or Poznań, what residents say about living there (where Eurostat surveyed them), and how short the winter days get. Every city has its own page (e.g. [`/cities/poznan/`](https://kazulak.github.io/find-country-for-phd/cities/poznan/)).
+- **Compare cities:** what is left of a PhD salary after paying for a room and a travel pass in Munich, London, Delft or Poznań, what residents say about living there (where Eurostat surveyed them), and how short the winter days get. Every city has its own page (e.g. [`/cities/poznan/`](https://kazulak.github.io/find-country-for-phd/cities/poznan/)).
 - **See every country at once:** one table with net pay drawn against living costs on a shared euro axis, so you can see where money is left over and where it runs short. Sort it, filter it, tick a few countries to compare.
 - **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
 - **See how far from home it is:** pick your home city and sort the cities by distance.
@@ -102,6 +102,7 @@ npm run build && npm run test:e2e
 ```text
 data/countries/*.yaml      ← the canonical dataset (edit these)
 data/cities/*.yaml         ← one file per city: rent and its source, universities, figures
+data/transport.yaml        ← travel pass prices, by city
 data/map.json              ← country outlines (made once by scripts/make-map.js)
 data/apply.yaml            ← how to apply and closing dates, by country
 data/fields.yaml           ← pay by field, where it is published

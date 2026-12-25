@@ -201,6 +201,8 @@
         "low_eur_per_month",
         "high_eur_per_month",
         "index_relative_to_eu_average",
+        "food_index",
+        "food_index_year",
         "local"
       ],
       "additionalProperties": false,
@@ -216,6 +218,16 @@
             "null"
           ],
           "minimum": 0
+        },
+        "food_index": {
+          "description": "Eurostat price level for food and non-alcoholic drinks, EU average = 100 (written by npm run data:refresh).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "food_index_year": {
+          "description": "Latest year Eurostat has the food figure for this country.",
+          "type": "integer",
+          "minimum": 2020
         },
         "low_eur_per_month": {
           "description": "Cheaper university city, EUR/month (computed from local).",

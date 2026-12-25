@@ -26,7 +26,7 @@ export interface AutomatedSource {
 export interface DataMeta {
   refreshed: string | null;
   cities: Record<'population' | 'students' | 'survey' | 'climate', AutomatedSource> & { refreshed: string };
-  automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'phd_from_abroad' | 'climate' | 'exchange_rates', AutomatedSource>>;
+  automated_sources: Partial<Record<'price_level_index' | 'food_price_level' | 'life_satisfaction' | 'phd_from_abroad' | 'climate' | 'exchange_rates', AutomatedSource>>;
 }
 
 export interface PayStep {
@@ -69,6 +69,8 @@ export interface Country {
   costOfLivingHigh: number; // EUR per month, most expensive university city
   costBasis: string | null; // what the range is, as published
   priceIndex: number; // EU average = 100
+  foodIndex: number; // food and non-alcoholic drinks, EU average = 100
+  foodIndexYear: number;
   priceLevel: 'Very low' | 'Low' | 'Average' | 'High' | 'Very high';
   fundingSources: string[];
   postStudyVisaMonths: number;

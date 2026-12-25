@@ -131,7 +131,7 @@ test.describe('cities', () => {
       const c = cities.find((x) => x.id === id);
       await page.goto(`${BASE}cities/${id}/`);
       const figures = await page.locator('.figures dd.num:visible').allInnerTexts();
-      expect(figures.slice(0, 3).map(amount)).toEqual([c.rent, c.netIncome, Math.round(c.netIncome - c.rent - c.fundedFeesEU / 12)]);
+      expect(figures.map(amount)).toEqual([c.rent, c.transport.eur, c.netIncome, Math.round(c.netIncome - c.rent - c.fundedFeesEU / 12) - c.transport.eur]);
       await expect(page.locator('.rent-source a')).toHaveAttribute('href', c.rentSource.url);
       if (!c.survey) await expect(page.getByText('No data. Eurostat')).toBeVisible();
     }
@@ -374,14 +374,37 @@ test.describe('budget', () => {
     await expect(page.locator('#budget-city')).toHaveValue('london');
     await expect(page.locator('#budget-room')).toHaveValue(String(london.rent));
     await expect(page.locator('#budget-pay')).toHaveValue(String(london.netIncome));
+    await expect(page.locator('#budget-transport')).toHaveValue(String(london.transport.eur));
     await expect(page.locator('#outcome-title')).toHaveText('Left for food and everything else');
     await page.locator('#budget-other').fill('300');
     await expect(page.locator('#outcome-title')).toHaveText('Left each month');
     await expect.poll(async () => amount(await page.locator('#budget-left').innerText()))
-      .toBe(Math.abs(Math.round(london.netIncome - london.rent - 300 - Math.round(london.fundedFeesEU / 12))));
+      .toBe(Math.abs(Math.round(london.netIncome - london.rent - london.transport.eur - 300 - Math.round(london.fundedFeesEU / 12))));
     await page.locator('#budget-city').selectOption('');
     await expect(page.locator('#budget-living')).toHaveValue(String(byId.united_kingdom.costOfLiving));
     await expect(page).toHaveURL(/c=united_kingdom$/);
+  });
+});
+
+test.describe('travel passes', () => {
+  test('a city page counts the pass and names its source', async ({ page }) => {
+    const zurich = cities.find((c) => c.id === 'zurich');
+    await page.goto(`${BASE}cities/zurich/`);
+    const figure = (name) => page.locator('.figures > div', { hasText: name }).filter({ visible: true }).locator('.num');
+    expect(amount(await figure('Monthly travel pass').innerText())).toBe(zurich.transport.eur);
+    expect(amount(await figure('Left after both').innerText())).toBe(Math.round(zurich.netIncome - zurich.rent - zurich.fundedFeesEU / 12) - zurich.transport.eur);
+    await expect(page.locator('#travel-pass a')).toHaveAttribute('href', zurich.transport.source.url);
+    await expect(page.locator('#travel-pass')).toContainText(zurich.transport.published);
+  });
+
+  test('a free pass and a missing one are not mixed up', async ({ page }) => {
+    const pass = page.locator('.figures > div', { hasText: 'Monthly travel pass' }).locator('.num');
+    await page.goto(`${BASE}cities/tallinn/`);
+    await expect(pass).toHaveText('Free');
+    const without = cities.find((c) => !c.transport);
+    await page.goto(`${BASE}cities/${without.id}/`);
+    await expect(pass).toHaveText('No data');
+    await expect(page.locator('.figures')).toContainText('For food, transport and everything else');
   });
 });
 
@@ -396,7 +419,9 @@ test.describe('offers', () => {
     await page.locator('#offer-1-room').fill('500');
     await page.locator('#offer-1-fees').fill('0');
     await page.locator('#offer-1-months').fill('36');
-    await page.locator('#offer-1-other').fill('400');
+    await expect(page.locator('#offer-1-transport')).toHaveValue(String(munich.transport.eur));
+    await page.locator('#offer-1-transport').fill('50');
+    await page.locator('#offer-1-other').fill('350');
     expect(amount(await cell(page, 'Left each month', 0).innerText())).toBe(1100);
     expect(amount(await cell(page, 'Left over the whole contract', 0).innerText().then((t) => t.split('(')[0]))).toBe(39600);
   });
@@ -415,6 +440,13 @@ test.describe('offers', () => {
     await page.getByRole('button', { name: /Remove offer 3/ }).click();
     await page.getByRole('button', { name: 'Clear my offers' }).click();
     await expect(page.locator('#offer-2-place')).toHaveValue('delft');
+  });
+
+  test('does not count travel twice in offers saved before it had its own field', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('offers', '[{"place":"munich","pay":2000,"currency":"EUR","months":36,"room":500,"other":400,"fees":0}]'));
+    await open(page, 'budget/offers/');
+    await expect(page.locator('#offer-1-pay')).toHaveValue('2000');
+    expect(amount(await cell(page, 'Left each month', 0).innerText())).toBe(1100);
   });
 
   test('works out tax at the pay that is typed in', async ({ page }) => {
