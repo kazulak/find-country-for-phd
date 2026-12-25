@@ -10,6 +10,7 @@ Welcome, Agent. You are tasked with contributing code, data, or tests to the **E
   * Canonical country data is maintained in YAML format under [data/countries/](data/countries/).
   * At build time, `scripts/build.js` compiles the YAML files (via `lib/country-model.js`) into `public/data/countries.json`, which Astro bundles and also publishes to `dist/data/`. Every derived label (pros, cons, price level) must be traceable to a YAML field.
   * Cities work the same way: `data/cities/*.yaml` → `lib/city-model.js` → `public/data/cities.json` → `/cities/[id]/`. A city figure without a source is left out and shown as "No data". Country outlines are in `data/map.json` (made by `scripts/make-map.js`).
+  * Travel pass prices are in `data/transport.yaml` (`lib/transport-model.js`), one entry per pass. A price needs a source, and who can get it goes in `condition`.
   * Take-home pay comes from the tax rules in `data/tax.yaml`, applied by `lib/tax.js` at build time and in the browser on the offers page. Never put a tax number in the code, and check a changed rule against a published payslip or official table (`tests/unit/tax.test.js`).
   * The map on the home page is SVG made of plain links (`#germany` panels, city pages). Zooming and colouring are extras on top; it must keep working without JavaScript.
   * Dynamic, serverless country detail routes are generated statically at `/find-country-for-phd/countries/[id]/` using Astro pages.

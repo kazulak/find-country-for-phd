@@ -2,16 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import HomeCity from '../../components/HomeCity.astro';
 import RoomBar from '../../components/RoomBar.astro';
-import { meta } from '../../data/countries';
+import { countries, meta } from '../../data/countries';
 import { BILLS, cities, citiesIn, degrees, hours, people, RENT_KIND, SURVEY } from '../../data/cities';
-import { base, cityUrl, countryUrl, euro, flagUrl, withThe } from '../../lib/format';
-import { leftAfterRoom } from '../../../lib/score-engine.js';
+import { base, cityUrl, countryUrl, euro, flagUrl, longDate, vsEu, withThe } from '../../lib/format';
+import { leftAfterRoom, leftAfterTravel } from '../../../lib/score-engine.js';
 
 export async function getStaticPaths() {
   return cities.map((city) => ({ params: { id: city.id }, props: { city } }));
 }
 
 const { city } = Astro.props;
+const pass = city.transport;
+const country = countries.find((c) => c.id === city.countryId)!;
 const kind = RENT_KIND[city.rentKind];
 const share = Math.round((city.rent / city.netIncome) * 100);
 const cheaper = cities.filter((c) => c.rent < city.rent).length;
@@ -39,7 +41,7 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
 
 <Layout
   title={`Living in ${city.name} on PhD pay: rent and city life | PhD Europe`}
-  description={`A room in a shared flat in ${city.name} costs about ${euro(city.rent)} a month, ${share}% of typical PhD net pay in ${withThe(city.countryName)}. Universities, residents' survey and weather, with sources.`}
+  description={`A room in a shared flat in ${city.name} costs about ${euro(city.rent)} a month, ${share}% of typical PhD net pay in ${withThe(city.countryName)}. Travel pass, universities, residents' survey and weather, with sources.`}
 >
   <p class="crumbs"><a href={`${base}cities/`}>All cities</a> <a href={countryUrl(city.countryId)}><img class="flag" src={flagUrl(city.code)} alt="" width="27" height="18" />{city.countryName}</a></p>
 
@@ -54,7 +56,12 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
       <div>
         <dt>Room in a shared flat</dt>
         <dd class="num">{euro(city.rent)}</dd>
-        <dd class="hint">{city.rentHigh > city.rentLow ? `Middle of ${euro(city.rentLow)}–${city.rentHigh.toLocaleString('en-GB')}, ${BILLS[city.rentBills]}` : BILLS[city.rentBills].replace('bills', 'Bills')}</dd>
+        <dd class="hint">{city.rentHigh > city.rentLow ? `Middle of ${euro(city.rentLow)}–${city.rentHigh.toLocaleString('en-GB')}, ${BILLS[city.rentBills]}` : BILLS[city.rentBills].replace('bills', 'Bills')}. {share}% of typical PhD pay</dd>
+      </div>
+      <div>
+        <dt>Monthly travel pass</dt>
+        <dd class="num">{!pass ? 'No data' : pass.eur ? euro(pass.eur) : 'Free'}</dd>
+        <dd class="hint">{pass ? <a href="#travel-pass">{pass.name}</a> : 'We found no price we trust'}</dd>
       </div>
       <div>
         <dt>Net PhD pay</dt>
@@ -62,21 +69,16 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
         <dd class="hint">{city.payStep ?? `First year, typical for ${withThe(city.countryName)}`}</dd>
       </div>
       {[true, false].map((isEu) => {
-        const left = leftAfterRoom(city, isEu);
+        const left = leftAfterTravel(city, isEu);
         const fees = isEu ? city.fundedFeesEU : city.fundedFeesNonEU;
         return (
           <div class={isEu ? 'only-eu' : 'only-noneu'}>
-            <dt>{left >= 0 ? 'Left after the room' : 'Falls short by'}</dt>
+            <dt>{left < 0 ? 'Falls short by' : pass ? 'Left after both' : 'Left after the room'}</dt>
             <dd class="num">{euro(Math.abs(left))}</dd>
-            <dd class="hint">{fees > 0 ? `After ${euro(fees)} a year in fees too. ` : ''}For food, transport and everything else</dd>
+            <dd class="hint">{fees > 0 ? `After ${euro(fees)} a year in fees too. ` : ''}{pass ? 'For food and everything else' : 'For food, transport and everything else'}</dd>
           </div>
         );
       })}
-      <div>
-        <dt>Share of pay on rent</dt>
-        <dd class="num">{share}%</dd>
-        <dd class="hint">{position}</dd>
-      </div>
     </dl>
 
     <div class="strip" aria-hidden="true">
@@ -86,7 +88,7 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
       </div>
       <div class="axis small muted">{rentTicks.map((t) => <span style={`left:${(t / rentMax) * 100}%`}>{euro(t)}</span>)}</div>
     </div>
-    <p class="small muted">Each dot is a city's room price, from <a href={cityUrl(cheapest.id)}>{cheapest.name}</a> at {euro(cheapest.rent)} to <a href={cityUrl(dearest.id)}>{dearest.name}</a> at {euro(dearest.rent)}.</p>
+    <p class="small muted">{position} Each dot is a city's room price, from <a href={cityUrl(cheapest.id)}>{cheapest.name}</a> at {euro(cheapest.rent)} to <a href={cityUrl(dearest.id)}>{dearest.name}</a> at {euro(dearest.rent)}.</p>
     <p class="actions">
       <a class="btn btn-primary" href={`${base}compare/cities/?c=${[city.id, ...others].join(',')}`}>Compare {city.name} with other cities</a>
       <a class="btn" href={`${base}budget/?c=${city.countryId}&city=${city.id}`}>Work out a budget</a>
@@ -138,7 +140,7 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
         <section>
           <h2>Cities in {withThe(city.countryName)}</h2>
           <table>
-            <thead><tr><th scope="col">City</th><th scope="col" class="plot"><span class="sr-only">Chart</span></th><th scope="col" class="r">Room</th><th scope="col" class="r">Left after it</th></tr></thead>
+            <thead><tr><th scope="col">City</th><th scope="col" class="plot"><span class="sr-only">Chart</span></th><th scope="col" class="r">Room</th><th scope="col" class="r">Left after the room</th></tr></thead>
             <tbody>
               {siblings.map((c) => (
                 <tr>
@@ -166,6 +168,23 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
         <p><strong>{kind.label}.</strong> {kind.hint}.</p>
         <p>{city.rentDescription}: {city.rentPublished}.{city.rentNote ? ` ${city.rentNote}.` : ''}</p>
         <p><a href={city.rentSource.url} rel="noopener">{city.rentSource.title}</a> <span class="hint">Opened {city.rentSource.accessed}.</span></p>
+      </section>
+
+      <section id="travel-pass" class="pass-source">
+        <h2>About the travel pass</h2>
+        {pass ? (
+          <>
+            <p><strong>{pass.name}.</strong> {pass.covers && `${pass.covers}. `}{pass.published && `Price: ${pass.published}${pass.from ? `, from ${longDate(pass.from)}` : ''}. `}{pass.condition && `${pass.condition}.`}</p>
+            {pass.reduced && <p>{pass.reduced.published} for {pass.reduced.who}. Check that a PhD counts.</p>}
+            {pass.note && <p>{pass.note}.</p>}
+            <p><a href={pass.source.url} rel="noopener">{pass.source.title}</a> <span class="hint">Opened {pass.source.accessed}.</span></p>
+          </>
+        ) : <p>No data. The prices we found for {city.name} were unclear or did not agree.</p>}
+      </section>
+
+      <section class="method">
+        <h2>Food prices</h2>
+        <p>Food in {withThe(city.countryName)} costs {vsEu(country.foodIndex)}. This is for the whole country in {country.foodIndexYear}, from <a href={meta.automated_sources.food_price_level!.url} rel="noopener">Eurostat</a>. There is no reliable figure for {city.name} alone.</p>
       </section>
 
       <section class="method">
@@ -247,8 +266,8 @@ const others = ['munich', 'london', 'delft', 'poznan'].filter((id) => id !== cit
   .links li { padding: 4px 0; }
   .links a { font-weight: 600; }
   .links + p { margin-top: 8px; }
-  .rent-source p + p, .method p + p { margin-top: 8px; }
-  .rent-source a { overflow-wrap: anywhere; }
+  .rent-source p + p, .pass-source p + p, .method p + p { margin-top: 8px; }
+  .rent-source a, .pass-source a { overflow-wrap: anywhere; }
   .method { font-size: 0.95rem; color: var(--ink-2); }
   .method h2 { font-size: 1.15rem; color: var(--ink); }
 

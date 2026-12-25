@@ -14,7 +14,7 @@ const country = {
 };
 const city = { rent: 700, netIncome: 3000, payStep: null };
 const rates = { CHF: 0.9 };
-const offer = { place: 'x', pay: null, currency: 'EUR', beforeTax: false, months: null, room: null, other: 0, fees: null };
+const offer = { place: 'x', pay: null, currency: 'EUR', beforeTax: false, months: null, room: null, transport: null, other: 0, fees: null };
 const at = (part, extra) => offerResult({ ...offer, ...part }, { country, city, isEu: true, rates, ...extra });
 
 describe('offers', () => {
@@ -28,6 +28,13 @@ describe('offers', () => {
   test('typed-in numbers win, including zero', () => {
     const r = at({ pay: 2000, room: 0, fees: 0, other: 500, months: 36 });
     assert.deepEqual([r.left, r.total, r.roomShare], [1500, 54000, null]);
+  });
+
+  test('the travel pass is counted unless it is set to zero', () => {
+    const withPass = { city: { ...city, transport: { eur: 60 } } };
+    assert.equal(at({}, withPass).left, 2190);
+    assert.equal(at({ transport: 0 }, withPass).left, 2250);
+    assert.equal(at({ transport: 25 }).left, 2225);
   });
 
   test('before-tax pay in another currency is converted and taxed', () => {

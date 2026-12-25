@@ -50,6 +50,10 @@ for (const [id, t] of Object.entries(taxBy)) {
     urls.get(url).push(`${id}, tax`);
   }
 }
+for (const { cities, source } of yaml.load(fs.readFileSync(path.join(__dirname, '../data/transport.yaml'), 'utf8')).passes) {
+  if (!urls.has(source.url)) urls.set(source.url, []);
+  urls.get(source.url).push(`${cities[0]}, transport`);
+}
 const { accessed, ...applyBy } = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));
 for (const [id, a] of Object.entries(applyBy)) {
   for (const { url } of [...(a.where || []), ...(a.dates || []), ...(a.sources || [])]) {

@@ -84,6 +84,24 @@ async function fetchPriceLevels(isoCodes) {
   throw new Error('Eurostat: no recent year with a price level index for every country');
 }
 
+/** Price level of food and non-alcoholic drinks: latest year Eurostat has for each country (UK: 2020). */
+async function fetchFoodPrices(isoCodes) {
+  const data = await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind'
+    + '?format=JSON&lang=EN&na_item=PLI_EU27_2020&ppp_cat=A0101&sinceTimePeriod=2020');
+  const [geo, time] = ['geo', 'time'].map((d) => data.dimension[d].category.index);
+  const nTime = data.size[data.id.indexOf('time')];
+  if (data.id.at(-1) !== 'time' || data.id.at(-2) !== 'geo') throw new Error('Eurostat prc_ppp_ind: unexpected layout');
+  const values = {};
+  for (const iso of isoCodes) {
+    const found = Object.entries(time).sort((a, b) => b[1] - a[1])
+      .map(([year, t]) => ({ year: Number(year), index: data.value[geo[EUROSTAT_GEO[iso] || iso] * nTime + t] }))
+      .find((v) => typeof v.index === 'number');
+    if (!found) throw new Error(`Eurostat: no food price level for ${iso}`);
+    values[iso] = { index: Math.round(found.index), year: found.year };
+  }
+  return { values, url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table' };
+}
+
 /** Latest World Happiness Report ladder score per country (Our World in Data mirror). */
 async function fetchLifeSatisfaction(isoCodes) {
   const csv = await getText('https://ourworldindata.org/grapher/happiness-cantril-ladder.csv?v=1&csvType=full&useColumnShortNames=true');
@@ -185,15 +203,19 @@ async function main() {
 
   console.log('Fetching Eurostat price levels ...');
   const pli = await fetchPriceLevels(isoCodes);
+  const food = await fetchFoodPrices(isoCodes);
   console.log('Fetching World Happiness Report scores ...');
   const whr = await fetchLifeSatisfaction(isoCodes);
   console.log('Fetching Eurostat PhD students from abroad ...');
   const abroad = await fetchPhdsFromAbroad(isoCodes);
   const currencies = [...new Set(profiles.flatMap(p => [p.data.stipend.local?.currency, p.data.cost_of_living.local?.currency]).filter(Boolean))];
-  console.log(`Fetching ECB exchange rates (${currencies.join(', ') || 'none needed'}) ...`);
-  const fx = await fetchExchangeRates(currencies);
-
   const previousMeta = fs.existsSync(metaPath) ? yaml.load(fs.readFileSync(metaPath, 'utf8')) : null;
+  const saved = previousMeta?.automated_sources?.exchange_rates;
+  // The average of a finished year does not change, so only download it once
+  const haveRates = saved?.year === lastFullYear && currencies.every(c => c === 'EUR' || saved.rates[c]);
+  console.log(haveRates ? `Using the saved ${lastFullYear} ECB exchange rates.` : `Fetching ECB exchange rates (${currencies.join(', ') || 'none needed'}) ...`);
+  const fx = haveRates ? saved : await fetchExchangeRates(currencies);
+
   const changes = [];
   let climatePeriod = previousMeta?.automated_sources?.climate?.period ?? 'not refreshed yet';
   for (const p of profiles) {
@@ -202,6 +224,8 @@ async function main() {
 
     const updates = [
       ['index_relative_to_eu_average', p.data.cost_of_living.index_relative_to_eu_average, pli.values[iso]],
+      ['food_index', p.data.cost_of_living.food_index, food.values[iso].index],
+      ['food_index_year', p.data.cost_of_living.food_index_year, food.values[iso].year],
       ['happiness_index', p.data.happiness_index, whr.values[iso]],
       ['phd_from_abroad_percent', p.data.phd_from_abroad_percent, abroad.values[iso].percent],
       ['phd_from_abroad_year', p.data.phd_from_abroad_year, abroad.values[iso].year],
@@ -251,6 +275,11 @@ async function main() {
         source: 'Eurostat, prc_ppp_ind: price level index, household final consumption (EU27_2020 = 100)',
         year: pli.year,
         url: pli.url,
+      },
+      food_price_level: {
+        source: 'Eurostat, prc_ppp_ind: price level index, food and non-alcoholic beverages (EU27_2020 = 100)',
+        year: 'latest per country',
+        url: food.url,
       },
       life_satisfaction: {
         source: 'World Happiness Report (Cantril ladder, 0-10), via Our World in Data',

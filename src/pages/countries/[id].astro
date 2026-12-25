@@ -8,7 +8,7 @@ import { citiesIn, people, RENT_KIND } from '../../data/cities';
 import { apply, ROUTE_LABEL, SUPERVISOR_LABEL } from '../../data/apply';
 import { taxRules } from '../../data/tax';
 import { HAS_FIELDS } from '../../data/fields';
-import { base, cityUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../../lib/format';
+import { base, cityUrl, euro, flagUrl, STATUS_LABEL, vsEu, withThe } from '../../lib/format';
 import { leftAfterRoom, leftOver } from '../../../lib/score-engine.js';
 
 export async function getStaticPaths() {
@@ -215,6 +215,7 @@ const topics = Object.entries(TOPIC_LABELS)
         <dl class="facts">
           <div><dt>Living costs</dt><dd>{costBasis}. These are student-style budgets for one person; a flat of your own usually costs more.</dd></div>
           <div><dt>Prices</dt><dd>{country.priceIndex}, where the EU average is 100</dd></div>
+          <div><dt>Food prices</dt><dd>{country.foodIndex}, or {vsEu(country.foodIndex)}<span class="hint"><a href={auto.food_price_level!.url} rel="noopener">Eurostat</a>, {country.foodIndexYear}{country.foodIndexYear < 2022 ? ', the last year it has for this country' : ''}.</span></dd></div>
           <div><dt>Life satisfaction</dt><dd>{country.happinessIndex === null ? 'No data' : `${country.happinessIndex} out of 10`}</dd></div>
           <div><dt>English</dt><dd>{country.englishPercent === null ? 'No comparable figure' : `${country.englishPercent}% of people say they can hold a conversation in it`}.{country.englishNote && <span class="hint">{country.englishNote}.</span>}</dd></div>
           <div><dt>PhD students from abroad</dt><dd>{country.phdFromAbroad ? `${country.phdFromAbroad.percent}% (${country.phdFromAbroad.year})` : 'No data'}<span class="hint">A hint of how international the labs are. It does not tell you which language yours works in, so ask.</span></dd></div>

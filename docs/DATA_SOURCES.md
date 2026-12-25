@@ -13,6 +13,7 @@ The canonical data lives in [`data/countries/*.yaml`](../data/countries/) (one f
 | Tax and contributions on salaries (`data/tax.yaml`) | Official rates, or PwC Tax Summaries where they are clearer, listed per country in the file | **Manual**, every January |
 | Contributions on untaxed stipends (`stipend.deductions_percent`) | Funder or social-insurance rules (topic `deductions`) | **Manual** |
 | Price level (`cost_of_living.index_relative_to_eu_average`) | [Eurostat `prc_ppp_ind`](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table): price level index, household final consumption, EU27 = 100 | Automatic |
+| Food prices (`cost_of_living.food_index`, `food_index_year`) | [Eurostat `prc_ppp_ind`](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table): price level index, food and non-alcoholic drinks (`A0101`), EU27 = 100, latest year per country (UK 2020) | Automatic |
 | Life satisfaction (`happiness_index`) | [World Happiness Report](https://worldhappiness.report/) Cantril ladder, via [Our World in Data](https://ourworldindata.org/grapher/happiness-cantril-ladder) | Automatic |
 | English (`english_speakers_percent`) | [Special Eurobarometer 540](https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141), annex table `D48.alllang`: mother tongue or able to have a conversation, by people's own account (2023). UK from the 2021 census. `null` for Norway and Switzerland, which the survey does not cover; EF's test scores are not used as a figure because people choose to take the test | **Manual**, about every ten years |
 | PhD students from abroad (`phd_from_abroad_percent`, `_year`) | [Eurostat `educ_uoe_mobs03`](https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_mobs03/default/table), ISCED 8, latest year per country (UK 2019, Netherlands 2021) | Automatic |
@@ -69,6 +70,7 @@ Checked for 2026 against published payslips, calculators or tables (`tests/unit/
 | --- | --- | --- |
 | Room price (`rent`) | One source per city, cited in `rent.source` | **Manual**, yearly |
 | Room price in EUR (`rent.low_eur`, `high_eur`, `eur_per_month` = midpoint) | Computed with the same ECB rate as pay | Automatic |
+| Travel pass (`data/transport.yaml`) | The operator's or city's price page where we could read it, otherwise a news report or guide, cited per pass | **Manual**, every January |
 | Population | [Wikidata](https://www.wikidata.org/) (`wikidata` id) or [Eurostat `urb_cpop1`](https://ec.europa.eu/eurostat/databrowser/view/urb_cpop1/default/table), whichever is newer | Automatic |
 | Students per 100 residents | [Eurostat `urb_ceduc`](https://ec.europa.eu/eurostat/databrowser/view/urb_ceduc/default/table) (`eurostat_code`) | Automatic |
 | What residents say (`survey`) | [Eurostat `urb_percep`](https://ec.europa.eu/eurostat/databrowser/view/urb_percep/default/table), 2023: share who agree, among those asked | Automatic; the survey runs every few years and covers about half of the cities |
@@ -88,7 +90,20 @@ Checked for 2026 against published payslips, calculators or tables (`tests/unit/
 
 Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --climate` for temperatures, about 9 minutes because of the free rate limit; a new city gets its temperatures without it).
 
-**Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
+**Travel passes.** `data/transport.yaml` has one entry per pass, with the cities it covers.
+
+1. The price is what an **adult who lives in the city** pays for a month of local public transport. If you must register, pay tax there or hold a card to get it, say so in `condition`, with the price for everyone else.
+2. Use the pass that covers the city itself. If the smallest one covers more (Germany, Eindhoven), use it and say so in `covers`.
+3. Weekly and 28-day prices get `days`; the site turns them into a month of 365 / 12 days.
+4. If a new price has been decided, use it and give its start date in `from`.
+5. A public discount that ends is part of the price while it runs. Say when it ends in `note` (Oslo, Bergen, Madrid, Barcelona).
+6. `reduced` is only for a lower price the source states with who gets it. The page tells readers to check that a PhD counts.
+7. If sources do not agree and none is clearly right, leave the city out. That is why Leiden and Oxford have no figure.
+8. **Every January:** go through all of them, as most fares change then. In 2027 also look in March (London) and May (Oslo and Bergen).
+
+**Food prices** are a price level for the whole country, not a grocery bill. Nobody publishes a comparable figure per city, so we do not show one. Crowd-sourced sites are not used.
+
+**Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, add the city to `data/transport.yaml`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
 
 **Pay by field.** `data/fields.yaml` holds the two places where we found a published split. Germany: the government's answer to the Bundestag (paper 20/9939, 2022) counts DFG-funded PhD positions by contract size and field; the pay comes from Germany's own pay steps. ETH Zurich: the 2026 rate table and each department's doctoral rules. Check both yearly: DFG form 55.02 and ETH's salary page. Add another country only with a published figure, not a rule of thumb.
 
@@ -126,7 +141,7 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 
    **Every year or two:** recheck the `living_costs` and `tuition` sources the same way (update `cost_of_living.local` and `tuition_fees`, then `npm run data:refresh`).
 
-5. **Rents, city by city.** Open `rent.source` in each file in `data/cities/`, update the figures, the `description` and the `accessed` date, then run `npm run data:refresh-cities`. Several cities share one report (WG-Gesucht for Germany, Kamernet for the Netherlands, SpareRoom for the UK), so this goes faster than the number of files suggests.
+5. **Rents and travel passes, city by city.** Go through `data/transport.yaml` in January. For rents, open `rent.source` in each file in `data/cities/`, update the figures, the `description` and the `accessed` date, then run `npm run data:refresh-cities`. Several cities share one report (WG-Gesucht for Germany, Kamernet for the Netherlands, SpareRoom for the UK), so this goes faster than the number of files suggests.
 
 6. **See what's left**
 
@@ -181,6 +196,7 @@ Honest list of what is **not** properly sourced yet:
 
 - **Living costs are student-style budgets.** Official portals budget for a student (often shared housing or a dormitory). An employed PhD renting their own flat usually spends more (Aarhus University: about EUR 1,950/month for an employed single PhD vs EUR 1,000 for a student). Sources also differ in what they include, and some ends are derived from listed component costs rather than stated totals (both ends for Bulgaria; the upper end for Estonia, Greece, Romania and Luxembourg); their source notes say so.
 - **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate` (Bratislava, Bucharest, Cluj-Napoca, Copenhagen, Tallinn, Tartu and Valletta). Student housing prices (Linköping, Odense, Tampere and Turku, for example) are below what a private room costs, and employed PhD candidates may not be eligible.
+- **Travel passes from second-hand sources.** Some operators' pages block scripts, so a few prices were read in search results, news reports or guides (Turku, Tallinn, Tartu, Riga, Rome, Athens, Lausanne, Leeds, Manchester, Cambridge and Edinburgh, for example). The city page names the source and says so. Riga may be out of date: some news sites report €35.
 - **No survey for about half of the cities**, including Delft and Poznań.
 - **Typical duration is not time to completion.** Real averages are longer and were only found for Germany (5.1 years).
 - **Funded fees depend on the case.** UK universities and Irish funders may leave international candidates to pay the difference, and Malta's scholarships cover no fees; `funded.basis` says so.

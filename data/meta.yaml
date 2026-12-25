@@ -1,10 +1,14 @@
 # Written by `npm run data:refresh`. Do not edit by hand.
 # Manually researched figures (pay, fees, visas) are documented in docs/DATA_SOURCES.md.
-refreshed: '2026-10-03'
+refreshed: '2026-12-25'
 automated_sources:
   price_level_index:
     source: 'Eurostat, prc_ppp_ind: price level index, household final consumption (EU27_2020 = 100)'
     year: 2024
+    url: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table
+  food_price_level:
+    source: 'Eurostat, prc_ppp_ind: price level index, food and non-alcoholic beverages (EU27_2020 = 100)'
+    year: latest per country
     url: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table
   life_satisfaction:
     source: World Happiness Report (Cantril ladder, 0-10), via Our World in Data
