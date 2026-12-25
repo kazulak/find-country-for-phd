@@ -18,12 +18,6 @@ automated_sources:
     source: 'Open-Meteo historical weather API (ERA5 reanalysis): mean daily temperature in the capital, January and July'
     period: 2016–2025
     url: https://open-meteo.com/en/docs/historical-weather-api
-  pay_deductions:
-    source: >-
-      OECD Taxing Wages: income tax + employee social security contributions, % of gross wage, single person without
-      children at 67% of the average wage (taxed salaries only)
-    year: 2025
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
   exchange_rates:
     source: European Central Bank euro reference rates, annual average (units per 1 EUR)
     year: 2025

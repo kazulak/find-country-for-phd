@@ -75,7 +75,7 @@ test.describe('map', () => {
     const malta = byId.malta;
     expect(malta.fundedFeesEU).not.toBe(malta.fundedFeesNonEU);
     await land(page, 'Finland').locator('path').hover(); // no city dot in the middle of it
-    await expect(page.locator('.tip')).toHaveText(/Finland €\d+ left/);
+    await expect(page.locator('.tip')).toHaveText(/Finland €[\d,]+ left/);
     const eu = await land(page, 'Malta').getAttribute('data-left-eu');
     expect(await land(page, 'Malta').getAttribute('data-left-noneu')).not.toBe(eu);
   });
@@ -248,6 +248,10 @@ test.describe('country pages', () => {
     await expect(page.getByText(/65% of TV-L E13 step 1/)).toBeVisible();
     await expect(page.getByText(/gross minus about \d+(\.\d)?% income tax/)).toBeVisible();
     await expect(page.locator('.figures')).toContainText('€992–1,500');
+    await expect(page.getByText(/Net is worked out for each row with the 20\d\d tax rules/)).toBeVisible();
+    await expect(page.getByText(/Tax class I, average public health insurance/)).toBeVisible();
+    await page.goto(`${BASE}countries/cyprus/`);
+    await expect(page.getByText(/Scholarships are not taxed. Net for the taxed jobs/)).toBeVisible();
   });
 
   test('show how pay changes by year and contract', async ({ page }) => {
@@ -411,6 +415,22 @@ test.describe('offers', () => {
     await page.getByRole('button', { name: /Remove offer 3/ }).click();
     await page.getByRole('button', { name: 'Clear my offers' }).click();
     await expect(page.locator('#offer-2-place')).toHaveValue('delft');
+  });
+
+  test('works out tax at the pay that is typed in', async ({ page }) => {
+    await open(page, 'budget/offers/');
+    const rate = async (pay) => {
+      await page.locator('#offer-1-pay').fill(String(pay));
+      const text = await page.locator('.offer').first().getByText(/Tax and contributions take about/).innerText();
+      return Number(text.match(/about ([\d.]+)%/)[1]);
+    };
+    await page.locator('#offer-1-tax').selectOption('before');
+    const [low, high] = [await rate(2000), await rate(5000)];
+    expect(high).toBeGreaterThan(low + 8);
+    await expect.poll(async () => amount(await cell(page, 'Pay after tax', 0).innerText())).toBeLessThan(3200);
+    await page.locator('#offer-1-place').selectOption('in:cyprus');
+    await page.locator('#offer-1-tax').selectOption('before');
+    await expect(page.getByText(/PhD stipends here are not taxed/)).toBeVisible();
   });
 
   test('says so when a place has no room price, and survives broken saved data', async ({ page }) => {

@@ -5,8 +5,6 @@ stipend:
   amount_eur_per_year: 9700
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 16
-  deductions_manual: true
   local:
     amount: 809.13
     currency: EUR
@@ -70,11 +68,6 @@ sources:
     title: 'Research Latvia: regulation on doctoral student employment and remuneration'
     url: https://www.researchlatvia.gov.lv/en/regulation-doctoral-student-employment-and-remuneration-comes-force
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'Law on State Social Insurance: contribution rates'
-    url: https://likumi.lv/ta/id/45466-par-valsts-socialo-apdrosinasanu
-    accessed: '2026-12-23'
-    note: The 16% rate is our calculation for this pay level (10.5% contributions plus income tax above the allowance). The OECD rate is for much higher salaries.
   - topic: tuition
     title: 'University of Latvia: doctoral tuition fees 2026/27 (PDF)'
     url: https://doktorantura.lu.lv/fileadmin/user_upload/lu_portal/doktorantura.lu.lv/Uznemsana_DOK/Tuition_fee_2026_2027.pdf

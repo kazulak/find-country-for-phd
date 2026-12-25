@@ -5,13 +5,11 @@
  *   life satisfaction   World Happiness Report (Cantril ladder), via Our World in Data
  *   PhDs from abroad     Eurostat educ_uoe_mobs03 (mobile students, ISCED 8, % of all PhD students)
  *   climate             Open-Meteo historical API (ERA5 reanalysis), capital city, 10 full years
- *   pay deductions      OECD Taxing Wages (income tax + employee SSC at 67% of the average wage)
- *                       -> stipend.deductions_percent, for taxed salaries in OECD countries
  *   exchange rates      ECB euro reference rates, annual average of the last full year
  *                       -> recomputes stipend.amount_eur_per_year from `stipend.local` and the
  *                          living-cost range (cost_of_living.*_eur_per_month) from `cost_of_living.local`
  *
- * Pay amounts, fees, visa rules and living costs are researched by hand. See docs/DATA_SOURCES.md.
+ * Pay amounts, tax rules (data/tax.yaml), fees, visa rules and living costs are researched by hand. See docs/DATA_SOURCES.md.
  *
  * City figures have their own script, scripts/refresh-cities.js; run it afterwards.
  *
@@ -44,9 +42,6 @@ const ISO3 = {
   LT: 'LTU', LU: 'LUX', MT: 'MLT', NL: 'NLD', NO: 'NOR', PL: 'POL', PT: 'PRT', RO: 'ROU',
   SK: 'SVK', SI: 'SVN', ES: 'ESP', SE: 'SWE', CH: 'CHE', GB: 'GBR'
 };
-
-// Not OECD members, so absent from Taxing Wages (their deductions are researched by hand).
-const NON_OECD = new Set(['BGR', 'HRV', 'CYP', 'MLT', 'ROU']);
 
 // Coordinates of each profile's `capital` (climate reference point).
 const CAPITAL_COORDS = {
@@ -147,38 +142,6 @@ async function fetchExchangeRates(currencies) {
   return { year: lastFullYear, rates, url: 'https://data.ecb.europa.eu/data/datasets/EXR' };
 }
 
-/**
- * OECD Taxing Wages: income tax + employee social security contributions as % of gross
- * wage, single person without children at 67% of the average wage (close to typical PhD pay).
- */
-async function fetchDeductions(iso3Codes) {
-  const url = 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,/'
-    + `${iso3Codes.join('+')}.AV_RITEESSC..S_C0.AW67...?startPeriod=${lastFullYear - 2}&format=csvfilewithlabels`;
-  const csv = await getText(url);
-  const parse = (line) => {
-    const out = [];
-    let cell = '';
-    let quoted = false;
-    for (const ch of line) {
-      if (ch === '"') quoted = !quoted;
-      else if (ch === ',' && !quoted) { out.push(cell); cell = ''; }
-      else cell += ch;
-    }
-    out.push(cell);
-    return out;
-  };
-  const [header, ...rows] = csv.trim().split('\n').map(parse);
-  const [area, year, value] = ['REF_AREA', 'TIME_PERIOD', 'OBS_VALUE'].map(c => header.indexOf(c));
-  const latest = {};
-  for (const r of rows) {
-    if (r[value] === '') continue;
-    if (!latest[r[area]] || Number(r[year]) > latest[r[area]].year) latest[r[area]] = { year: Number(r[year]), rate: Number(r[value]) };
-  }
-  const years = [...new Set(Object.values(latest).map(v => v.year))].sort();
-  const values = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, Math.round(v.rate * 10) / 10]));
-  return { years, values, url: 'https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP' };
-}
-
 /** Mean daily temperature in January and July over the last 10 full years. */
 async function fetchClimate(id) {
   const [lat, lon] = CAPITAL_COORDS[id];
@@ -229,14 +192,6 @@ async function main() {
   const currencies = [...new Set(profiles.flatMap(p => [p.data.stipend.local?.currency, p.data.cost_of_living.local?.currency]).filter(Boolean))];
   console.log(`Fetching ECB exchange rates (${currencies.join(', ') || 'none needed'}) ...`);
   const fx = await fetchExchangeRates(currencies);
-  console.log('Fetching OECD Taxing Wages deduction rates ...');
-  // The OECD API is flaky; if it is down, keep the current rates rather than abort everything.
-  let taxes = null;
-  try {
-    taxes = await fetchDeductions(profiles.filter(p => p.data.stipend.is_taxable).map(p => ISO3[isoOf(p)]).filter(c => !NON_OECD.has(c)));
-  } catch (err) {
-    console.warn(`  WARNING: OECD Taxing Wages unavailable (${err.message}). Keeping existing deductions_percent values; re-run later to refresh them.`);
-  }
 
   const previousMeta = fs.existsSync(metaPath) ? yaml.load(fs.readFileSync(metaPath, 'utf8')) : null;
   const changes = [];
@@ -261,14 +216,6 @@ async function main() {
         ['average_temperature_summer_c', p.data.climate.average_temperature_summer_c, climate.summer],
         ['average_temperature_winter_c', p.data.climate.average_temperature_winter_c, climate.winter],
       );
-    }
-
-    // Taxed salaries use the OECD rate; untaxed stipends and non-OECD countries keep their
-    // hand-researched deductions_percent (documented in the profile's `sources`), and so do
-    // profiles marked deductions_manual, whose rate was worked out for the exact salary.
-    const oecdRate = p.data.stipend.is_taxable && !p.data.stipend.deductions_manual && taxes ? taxes.values[ISO3[iso]] : undefined;
-    if (oecdRate !== undefined) {
-      updates.push(['deductions_percent', p.data.stipend.deductions_percent, oecdRate]);
     }
 
     const local = p.data.stipend.local;
@@ -320,11 +267,6 @@ async function main() {
         period: climatePeriod,
         url: 'https://open-meteo.com/en/docs/historical-weather-api',
       },
-      pay_deductions: taxes ? {
-        source: 'OECD Taxing Wages: income tax + employee social security contributions, % of gross wage, single person without children at 67% of the average wage (taxed salaries only)',
-        year: taxes.years.length === 1 ? taxes.years[0] : taxes.years.join(', '),
-        url: taxes.url,
-      } : previousMeta?.automated_sources?.pay_deductions,
       exchange_rates: {
         source: 'European Central Bank euro reference rates, annual average (units per 1 EUR)',
         year: fx.year,

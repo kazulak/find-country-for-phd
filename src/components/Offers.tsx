@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { countries, meta } from '../data/countries';
 import { cities, citiesIn } from '../data/cities';
+import { taxRules } from '../data/tax';
 import { HAS_FIELDS } from '../data/fields';
 import { base, cityUrl, countryUrl, euro, flagUrl, withThe } from '../lib/format';
 import { usePassport } from '../lib/passport';
@@ -38,6 +39,13 @@ function load(): Offer[] | null {
   } catch { return null; }
 }
 
+/** What happens to the pay that was typed in. */
+function payHint({ offer, country, deducted }: { offer: Offer; country: (typeof countries)[number]; deducted: number }) {
+  if (!offer.beforeTax) return offer.pay === null ? 'Typical first-year pay there. Replace it with your offer.' : undefined;
+  if (!country.isTaxable) return `${deducted ? `Contributions take ${deducted}%.` : 'We take nothing off, as PhD stipends here are not taxed.'} If yours is a taxed job, enter the pay after tax.`;
+  return `Tax and contributions take about ${deducted}% of this in ${taxRules.year}.${country.taxCovers ? ` ${country.taxCovers}` : ''}`;
+}
+
 export default function Offers() {
   const isEu = usePassport() === 'eu';
   const [offers, setOffers] = useState<Offer[]>(START);
@@ -58,7 +66,7 @@ export default function Offers() {
 
   const rows = offers.map((offer) => {
     const place = placeOf(offer.place)!;
-    return { offer, ...place, ...offerResult(offer, { ...place, isEu, rates }) };
+    return { offer, ...place, ...offerResult(offer, { ...place, isEu, rates, taxRules }) };
   });
   type Result = (typeof rows)[number];
   const roomMissing = rows.filter((r) => r.room === 0);
@@ -102,7 +110,7 @@ export default function Offers() {
               </div>
               <Amount
                 id={id('pay')} label="Pay" currency={offer.currency} value={offer.pay ?? typicalPay(offer, { country, city, rates })} onChange={(pay) => change(i, { pay })}
-                hint={offer.pay === null ? 'Typical first-year pay there. Replace it with your offer.' : offer.beforeTax && country.deductionsPercent > 0 ? `Tax and contributions estimated at ${country.deductionsPercent}%.` : undefined}
+                hint={payHint(r)}
               />
               {HAS_FIELDS.includes(country.id) && <p className="hint">Pay here can depend on your field. <a href={`${base}fields/`}>See how much</a></p>}
               <div className="choices">

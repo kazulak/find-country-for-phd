@@ -10,7 +10,8 @@ The canonical data lives in [`data/countries/*.yaml`](../data/countries/) (one f
 | --- | --- | --- |
 | Pay as published (`stipend.local`) | Official pay table, collective agreement or funder rules (per country, see below) | **Manual**, yearly |
 | Pay in EUR (`stipend.amount_eur_per_year`) | Computed from `stipend.local` with the ECB annual average exchange rate | Automatic |
-| Tax and contributions on salaries (`stipend.deductions_percent`) | [OECD Taxing Wages](https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP): income tax + employee social contributions, single person without children at 67% of the average wage | Automatic for taxed salaries in OECD countries; **manual** for untaxed stipends, for Croatia, and where `deductions_manual: true` (Austria, Germany, Latvia) |
+| Tax and contributions on salaries (`data/tax.yaml`) | Official rates, or PwC Tax Summaries where they are clearer, listed per country in the file | **Manual**, every January |
+| Contributions on untaxed stipends (`stipend.deductions_percent`) | Funder or social-insurance rules (topic `deductions`) | **Manual** |
 | Price level (`cost_of_living.index_relative_to_eu_average`) | [Eurostat `prc_ppp_ind`](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table): price level index, household final consumption, EU27 = 100 | Automatic |
 | Life satisfaction (`happiness_index`) | [World Happiness Report](https://worldhappiness.report/) Cantril ladder, via [Our World in Data](https://ourworldindata.org/grapher/happiness-cantril-ladder) | Automatic |
 | English (`english_speakers_percent`) | [Special Eurobarometer 540](https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92141), annex table `D48.alllang`: mother tongue or able to have a conversation, by people's own account (2023). UK from the 2021 census. `null` for Norway and Switzerland, which the survey does not cover; EF's test scores are not used as a figure because people choose to take the test | **Manual**, about every ten years |
@@ -37,7 +38,7 @@ So that countries are comparable, every `stipend.local` follows the same rules:
 6. `description` must say what the number is: scheme, step and effective date. It is shown under the pay figure on the country page.
 7. **Pay steps.** Where pay changes with the year of the PhD, a tier (Poland's mid-term evaluation) or a common contract variant (German 50/65/75/100% positions), list them in `stipend.steps` (`label`, `amount`, optional `note`). Use the same currency, period and `payments_per_year` as `stipend.local`; the **first step must be the headline figure** (validation checks this). The site converts each step proportionally to the EUR headline and shows them as the "Pay during the PhD" table, the net ranges in the country and comparison tables, and the pay-level picker on the budget page. When refreshing, update every step, not just the headline.
 8. **Say how pay is set** in `stipend.pay_structure`: `steps` (rises by year or stage, or differs by contract), `flat_rate` (one national amount every year), `minimum_only` (a legal minimum employers can exceed) or `set_per_position` (no national rate). The country page words its explanation from this field.
-9. **Tax is progressive**, so one rate overstates net pay on higher steps. Give a step its own `deductions_percent` when a payroll calculator or official rates allow it. If the headline rate was worked out the same way, add `deductions_manual: true` so `npm run data:refresh` does not overwrite it with the OECD average-wage rate, and cite it with `topic: deductions`.
+9. **Taxed pay has no rate in the profile.** `lib/tax.js` works out tax and contributions for every step from `data/tax.yaml`. In a country whose headline is an untaxed scholarship, mark a taxed job with `is_taxable: true` on its step (Cyprus, Malta).
 
 **Fees.** Everything that says "left over" (country table, shortlist, budget, comparison) uses the funded fee. The list price is shown next to it on the country and comparison pages, and the budget page can switch to it. If it is unclear who pays, say so in `funded.basis`.
 
@@ -48,6 +49,17 @@ So that countries are comparable, every `stipend.local` follows the same rules:
 If the pay doesn't cover the living-cost estimate, that is reported, not "fixed". The site automatically adds a plain warning to the country page and shows the shortfall in the country table, shortlist and budget. Never nudge a figure to make a country look liveable; if you know more (typical top-ups, side jobs), say so in `description`.
 
 **Weaker sources are fine; hiding them is not.** A best-fit figure from a news report or a job ad beats no figure, as long as the `sources` entry says exactly where it comes from (and `note:` says what to double-check). Notes are shown on the country page.
+
+## Tax rules
+
+`data/tax.yaml` holds the numbers for one tax year and `lib/tax.js` one short function per country that applies them.
+
+1. The person is **single, without children or church tax, and works the whole year**. What a country assumes beyond that (which city's tax, which pension fund) goes in `covers`, which the site shows.
+2. Take off what an employee cannot avoid: income tax, social contributions, and the workplace pension where the job requires it (Germany, France, Netherlands, Norway, Switzerland). Private health insurance is a living cost, not a deduction.
+3. Leave out reliefs that depend on the person (age, moving from abroad, commuting) and name the big ones in `covers`.
+4. **Every January:** update the numbers and `year`, then check against a payroll calculator or official table. The published examples in `tests/unit/tax.test.js` say what was compared; replace them with the new year's.
+
+Checked for 2026 against published payslips, calculators or tables (`tests/unit/tax.test.js`): Austria, Croatia, Estonia, Finland, Germany, Luxembourg, the Netherlands, Norway, Spain, Sweden and Switzerland. For Denmark only the higher tax bands were compared. Cyprus, France, Latvia, Malta and Slovenia rest on the rules alone: we found no published 2026 example to compare them with.
 
 ## Cities
 

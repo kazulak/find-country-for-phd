@@ -138,7 +138,7 @@ export default function Budget() {
               </select>
             </div>
           )}
-          <Amount id="budget-pay" label="Net pay" value={pay} onChange={setPay} hint={country.deductionsPercent > 0 ? 'After estimated tax and contributions.' : 'Nothing is deducted from this stipend.'} />
+          <Amount id="budget-pay" label="Net pay" value={pay} onChange={setPay} hint={(country.payScale[step]?.percent ?? country.deductionsPercent) > 0 ? 'After estimated tax and contributions.' : 'Nothing is deducted from this stipend.'} />
           <Amount id="budget-extra-in" label="Other income" value={extraIn} onChange={setExtraIn} hint="Teaching, savings or family support." />
         </fieldset>
 

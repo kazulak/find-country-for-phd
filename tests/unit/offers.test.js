@@ -4,9 +4,11 @@ import fs from 'fs';
 import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../../lib/country-model.js';
 import { toFieldPay } from '../../lib/field-pay.js';
+import { takeHome } from '../../lib/tax.js';
 import { offerResult, typicalPay } from '../../lib/offers.js';
 
 const country = {
+  id: 'x', isTaxable: false, currency: 'CHF',
   payScale: [{ label: 'First year', grossMonthly: 4000, netMonthly: 3000 }, { label: 'Capital', grossMonthly: 4400, netMonthly: 3300 }],
   netIncome: 3000, deductionsPercent: 25, fundedFeesEU: 600, fundedFeesNonEU: 1200, durationYears: 4, priceIndex: 125,
 };
@@ -33,6 +35,17 @@ describe('offers', () => {
     assert.equal(typicalPay({ ...offer, currency: 'CHF', beforeTax: true }, { country, city, rates }), 3600);
   });
 
+  test('before-tax pay is taxed at that pay, not at the average', () => {
+    const taxRules = yaml.load(fs.readFileSync(new URL('../../data/tax.yaml', import.meta.url), 'utf8'));
+    const germany = { ...country, id: 'germany', isTaxable: true, currency: 'EUR' };
+    const [low, high] = [2000, 5000].map((pay) => at({ pay, beforeTax: true }, { country: germany, taxRules }));
+    assert.ok(high.deducted > low.deducted + 8, `${low.deducted}% and ${high.deducted}%`);
+    assert.equal(high.net, Math.round(takeHome('germany', 60000, taxRules).net / 12));
+    const swiss = { ...country, id: 'switzerland', isTaxable: true };
+    assert.equal(at({ pay: 4500, currency: 'CHF', beforeTax: true }, { country: swiss, taxRules }).net, at({ pay: 5000, beforeTax: true }, { country: swiss, taxRules }).net);
+    assert.equal(at({ pay: 5000 }, { country: germany, taxRules }).deducted, 0);
+  });
+
   test('non-EU fees and a shortfall are shown as they are', () => {
     assert.equal(at({}, { isEu: false }).left, 2200);
     assert.equal(at({ pay: 500, months: 10 }).total, -2500);
@@ -45,7 +58,7 @@ describe('offers', () => {
 
 describe('pay by field', () => {
   const read = (file) => yaml.load(fs.readFileSync(new URL(`../../data/${file}`, import.meta.url), 'utf8'));
-  const pay = toFieldPay(read('fields.yaml'), { germany: toFlatCountry(read('countries/germany.yaml')) });
+  const pay = toFieldPay(read('fields.yaml'), { germany: toFlatCountry(read('countries/germany.yaml'), read('tax.yaml')) });
   const field = (id) => pay.germany.fields.find((f) => f.id === id);
 
   test('shares match the published table', () => {

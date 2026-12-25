@@ -10,47 +10,48 @@ Last refreshed with `npm run data:refresh` on **2026-10-03**.
 |---|---|---|
 | price level index | [Eurostat, prc_ppp_ind: price level index, household final consumption (EU27_2020 = 100)](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table) | 2024 |
 | life satisfaction | [World Happiness Report (Cantril ladder, 0-10), via Our World in Data](https://ourworldindata.org/grapher/happiness-cantril-ladder) | 2025 |
+| phd from abroad | [Eurostat, educ_uoe_mobs03: mobile students from abroad, % of all doctoral students (ISCED 8)](https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_mobs03/default/table) | latest per country |
 | climate | [Open-Meteo historical weather API (ERA5 reanalysis): mean daily temperature in the capital, January and July](https://open-meteo.com/en/docs/historical-weather-api) | 2016–2025 |
-| pay deductions | [OECD Taxing Wages: income tax + employee social security contributions, % of gross wage, single person without children at 67% of the average wage (taxed salaries only)](https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP) | 2025 |
 | exchange rates | [European Central Bank euro reference rates, annual average (units per 1 EUR)](https://data.ecb.europa.eu/data/datasets/EXR) | 2025 |
 
 ## Source coverage (manual research)
 
 | Country | Sources | Oldest access date | Not sourced yet |
 |---|---|---|---|
-| Austria | 14 | 2026-12-23 | none |
-| Belgium | 14 | 2026-12-23 | none |
-| Bulgaria | 13 | 2026-10-03 | none |
+| Austria | 12 | 2026-12-23 | none |
+| Belgium | 15 | 2026-12-23 | none |
+| Bulgaria | 14 | 2026-10-03 | none |
 | Croatia | 14 | 2026-12-23 | none |
-| Cyprus | 17 | 2026-10-03 | none |
-| Czech Republic | 22 | 2026-12-23 | none |
+| Cyprus | 16 | 2026-10-03 | none |
+| Czech Republic | 23 | 2026-12-23 | none |
 | Denmark | 16 | 2026-09-29 | none |
-| Estonia | 12 | 2026-09-29 | none |
-| Finland | 15 | 2026-09-29 | none |
-| France | 17 | 2026-09-29 | none |
-| Germany | 21 | 2026-09-29 | none |
-| Greece | 16 | 2026-12-23 | none |
-| Hungary | 17 | 2026-12-23 | none |
-| Ireland | 14 | 2026-12-23 | none |
-| Italy | 16 | 2026-12-23 | none |
+| Estonia | 11 | 2026-12-23 | none |
+| Finland | 15 | 2026-12-23 | none |
+| France | 17 | 2026-12-23 | none |
+| Germany | 20 | 2026-09-29 | none |
+| Greece | 17 | 2026-12-23 | none |
+| Hungary | 18 | 2026-12-23 | none |
+| Ireland | 15 | 2026-12-23 | none |
+| Italy | 17 | 2026-12-23 | none |
 | Latvia | 10 | 2026-12-23 | none |
-| Lithuania | 17 | 2026-12-23 | none |
-| Luxembourg | 13 | 2026-09-29 | none |
-| Malta | 14 | 2026-12-23 | none |
-| Netherlands | 13 | 2026-09-29 | none |
-| Norway | 15 | 2026-09-29 | none |
-| Poland | 14 | 2026-12-23 | none |
-| Portugal | 17 | 2026-10-03 | none |
-| Romania | 12 | 2026-12-23 | none |
-| Slovakia | 19 | 2026-12-23 | none |
-| Slovenia | 14 | 2026-09-29 | none |
-| Spain | 17 | 2026-09-29 | none |
-| Sweden | 12 | 2026-09-29 | none |
-| Switzerland | 14 | 2026-09-29 | none |
-| United Kingdom | 20 | 2026-12-23 | none |
+| Lithuania | 18 | 2026-12-23 | none |
+| Luxembourg | 13 | 2026-10-03 | none |
+| Malta | 13 | 2026-12-23 | none |
+| Netherlands | 10 | 2026-12-23 | none |
+| Norway | 15 | 2026-12-23 | none |
+| Poland | 15 | 2026-12-23 | none |
+| Portugal | 18 | 2026-10-03 | none |
+| Romania | 13 | 2026-12-23 | none |
+| Slovakia | 20 | 2026-12-23 | none |
+| Slovenia | 14 | 2026-12-23 | none |
+| Spain | 17 | 2026-12-23 | none |
+| Sweden | 12 | 2026-12-23 | none |
+| Switzerland | 14 | 2026-12-23 | none |
+| United Kingdom | 21 | 2026-12-23 | none |
 
 Still unsourced across the dataset: nothing.
 
 ## Empty fields
 
-No empty fields.
+- **Norway**: `english_speakers_percent`
+- **Switzerland**: `english_speakers_percent`

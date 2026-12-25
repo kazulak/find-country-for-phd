@@ -5,6 +5,7 @@ import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../lib/country-model.js';
 import { toFlatCity } from '../lib/city-model.js';
 import { toFieldPay } from '../lib/field-pay.js';
+import { taxProblems } from '../lib/tax.js';
 import { toApply } from '../lib/apply-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,10 +23,17 @@ function runBuild() {
     process.exit(1);
   }
 
+  const tax = yaml.load(fs.readFileSync(path.join(__dirname, '../data/tax.yaml'), 'utf8'));
+  const problems = taxProblems(tax);
+  if (problems.length) {
+    console.error(`Error in tax.yaml: ${problems.join('; ')}`);
+    process.exit(1);
+  }
+
   const files = fs.readdirSync(countriesDir).filter(file => file.endsWith('.yaml') || file.endsWith('.yml'));
   const countries = files.map(file => {
     try {
-      return toFlatCountry(yaml.load(fs.readFileSync(path.join(countriesDir, file), 'utf8')));
+      return toFlatCountry(yaml.load(fs.readFileSync(path.join(countriesDir, file), 'utf8')), tax);
     } catch (e) {
       console.error(`Error loading ${file}:`, e.message);
       process.exit(1);
@@ -36,6 +44,9 @@ function runBuild() {
   const outPath = path.join(publicDataDir, 'countries.json');
   fs.writeFileSync(outPath, JSON.stringify(countries, null, 2) + '\n', 'utf8');
   console.log(`Compiled ${countries.length} countries to ${path.relative(process.cwd(), outPath)}`);
+
+  // The offers page works out tax in the browser, so it needs the rules too
+  fs.writeFileSync(path.join(publicDataDir, 'tax.json'), JSON.stringify(tax, null, 2) + '\n', 'utf8');
 
   const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
   const cities = fs.readdirSync(citiesDir).filter((f) => f.endsWith('.yaml')).map((file) => {

@@ -5,8 +5,6 @@ stipend:
   amount_eur_per_year: 38600
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 34.7
-  deductions_manual: true
   local:
     amount: 3093.59
     currency: EUR
@@ -21,27 +19,20 @@ stipend:
     - label: 50% contract, year 1
       amount: 2379.69
       note: Still common in the humanities
-      deductions_percent: 31.3
     - label: 75% contract, year 1
       amount: 3569.53
       note: Usual DFG level in physics
-      deductions_percent: 36.4
     - label: 100% contract, year 1
       amount: 4759.37
       note: Usual in engineering and computer science
-      deductions_percent: 39.8
     - label: 65% contract, years 2-3 (step 2)
       amount: 3318.96
-      deductions_percent: 35.6
     - label: 100% contract, years 2-3 (step 2)
       amount: 5106.09
-      deductions_percent: 40.6
     - label: 65% contract, from year 4 (step 3)
       amount: 3488.48
-      deductions_percent: 36.2
     - label: 100% contract, from year 4 (step 3)
       amount: 5366.89
-      deductions_percent: 41.2
 tuition_fees:
   eu_students_eur_per_year: 500
   non_eu_students_eur_per_year: 500
@@ -117,15 +108,6 @@ sources:
     title: 'TV-L Jahressonderzahlung (E12-E13: 46.47%)'
     url: https://oeffentlicher-dienst.info/tv-l/allg/jahressonderzahlung.html
     accessed: '2026-09-29'
-  - topic: deductions
-    title: 'oeffentlicher-dienst.info: TV-L calculator 2026, E13 step 1, 100%'
-    url: https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026&z=100
-    accessed: '2026-12-23'
-    note: Tax class I, no children, no church tax. Includes the 1.81% occupational pension contribution.
-  - topic: deductions
-    title: 'oeffentlicher-dienst.info: TV-L calculator 2026, E13 step 2, 100%'
-    url: https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026&s=2
-    accessed: '2026-12-23'
   - topic: tuition
     title: 'HHU Düsseldorf (HeRA): financing your doctorate, scholarships and fees'
     url: https://www.hera.hhu.de/en/informationen-fuer/doctoral-researchers/financing-your-doctorate-scholarships-and-fees

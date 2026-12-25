@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 51200
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 32.5
   local:
     amount: 31845
     currency: DKK
@@ -81,10 +80,6 @@ sources:
     title: 'Djøf: pay overview (PDF)'
     url: https://www.djoef.dk/loenoversigt
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'Study in Denmark: PhD and research'
     url: https://studyindenmark.dk/study-options/what-can-i-study/phd-and-research

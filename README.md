@@ -46,7 +46,7 @@ The compiled dataset is also published as JSON at [`/data/countries.json`](https
 | --- | --- | --- |
 | **Pay** | Official pay tables and funder rules, one per country (e.g. TV-L E13, the Dutch university CAO, UKRI, SNSF, FCT). First-year gross, including guaranteed extras such as a 13th/14th month, plus the later steps, contract variants or real offers where pay changes. Each country says whether pay is a flat national rate, a legal minimum, a step scale or set per position. | By hand, yearly |
 | **Currency conversion** | ECB euro reference rates, annual average | Script |
-| **Tax & contributions** | OECD *Taxing Wages*: income tax + employee social contributions for a single person at 67% of the average wage. Untaxed stipends subtract only documented contributions (e.g. Polish pension contributions). | Script (by hand where the OECD rate does not fit the salary or does not exist) |
+| **Tax & contributions** | The 2026 income tax and employee contribution rules of the 17 countries where a PhD can be a taxed job, worked out for each salary (single person, no children). Rules and sources are in `data/tax.yaml`. Untaxed stipends subtract only documented contributions (e.g. Polish pension contributions). | By hand, yearly |
 | **Price level** | Eurostat price level index, EU average = 100 | Script |
 | **Life satisfaction** | World Happiness Report (0–10), via Our World in Data | Script |
 | **English** | Special Eurobarometer 540 (2023): people who say they can hold a conversation in English. UK: 2021 census. No comparable figure for Norway and Switzerland | By hand, when a new survey comes out |
@@ -82,7 +82,7 @@ The full method, the per-country source list and a step-by-step refresh checklis
 Once a year (ideally in October, after most pay rounds):
 
 ```bash
-npm run data:refresh        # Eurostat, OECD, ECB, World Happiness Report → YAML + data/meta.yaml
+npm run data:refresh        # Eurostat, ECB, World Happiness Report → YAML + data/meta.yaml
 npm run data:refresh-cities # Eurostat and Wikidata city figures, rents → EUR
 npm run data:check-links    # are all cited pages still up?
 # update the hand-researched pay figures (see docs/DATA_SOURCES.md), then:
