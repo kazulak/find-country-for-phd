@@ -83,9 +83,10 @@ Checked for 2026 against published payslips, calculators or tables (`tests/unit/
 4. `low` and `high` are equal for a single median or average. A single-number `estimate` needs a `note`.
 5. **Counting adverts.** Where nobody publishes an average, `npm run data:count-rooms` prints the median of the adverts open that day (Geneva and Lausanne from Flatfox, Vilnius and Kaunas from Skelbiu.lt). At least 20 adverts, or the city stays an `estimate`. Only use sites that allow scripts; BoligPortal and kv.ee refuse them.
 6. **Check a platform before trusting it.** Erasmus Play's averages are plausible where other evidence agrees (Riga, Thessaloniki, Helsinki, Ljubljana, Nicosia) and plainly wrong elsewhere (€1,730 for a room in Graz).
-7. Pay on a city page is the country's headline figure. `pay_step` points at another step where a city has its own rate (only the London weighting so far).
+7. **Reports measure different things.** The MLP report (Aachen, Freiburg, Göttingen, Karlsruhe, Stuttgart, Tübingen) prices a model 20 m² room; for the five cities that also have a WG-Gesucht median it is about 5% higher. La Carte des Colocs (Grenoble, Montpellier, Strasbourg) blocks scripts, so its medians were read in search results; open the pages by hand. Tampere is the middle half of the shared-flat rents on TOAS's house pages.
+8. Pay on a city page is the country's headline figure. `pay_step` points at another step where a city has its own rate (only the London weighting so far).
 
-Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --climate` for temperatures, about 7 minutes because of the free rate limit).
+Refresh with `npm run data:refresh-cities` (`-- --dry-run` to preview, `-- --climate` for temperatures, about 9 minutes because of the free rate limit; a new city gets its temperatures without it).
 
 **Adding a city.** Copy a file, set `location`, `wikidata`, `universities` and `rent`, and run the refresh, `npm run validate` and the build. The page, the map dot and the comparison follow from the file.
 
@@ -179,11 +180,11 @@ Do this once a year, ideally in **October**. Most pay tables change between Janu
 Honest list of what is **not** properly sourced yet:
 
 - **Living costs are student-style budgets.** Official portals budget for a student (often shared housing or a dormitory). An employed PhD renting their own flat usually spends more (Aarhus University: about EUR 1,950/month for an employed single PhD vs EUR 1,000 for a student). Sources also differ in what they include, and some ends are derived from listed component costs rather than stated totals (both ends for Bulgaria; the upper end for Estonia, Greece, Romania and Luxembourg); their source notes say so.
-- **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate` (Bratislava, Bucharest, Cluj-Napoca, Copenhagen, Tallinn, Tartu and Valletta).
+- **Room prices are not like for like.** Rent reports, listing sites, student housing and guide ranges measure different things. The weakest are the ones marked `estimate` (Bratislava, Bucharest, Cluj-Napoca, Copenhagen, Tallinn, Tartu and Valletta). Student housing prices (Linköping, Odense, Tampere and Turku, for example) are below what a private room costs, and employed PhD candidates may not be eligible.
 - **No survey for about half of the cities**, including Delft and Poznań.
 - **Typical duration is not time to completion.** Real averages are longer and were only found for Germany (5.1 years).
 - **Funded fees depend on the case.** UK universities and Irish funders may leave international candidates to pay the difference, and Malta's scholarships cover no fees; `funded.basis` says so.
-- **Our own calculations.** Net rates for Dutch years 2-4, Latvia and the salaried posts in Cyprus and Malta, Latvia's gross pay, Belgian pay in years 2-4 and Finnish pay after the first level are derived, and say so.
+- **Our own calculations.** Latvia's gross pay, Belgian pay in years 2-4 and Finnish pay after the first level are derived, and say so. Net pay is worked out from the tax rules, see above.
 - **Pages that block scripts.** Some sources (Romania's 2026 scholarship order, the Danish and Belgian immigration sites, the University of Cyprus, uni.lu) could not be reopened automatically in December 2026. Check them by hand.
 - **DAAD sites were offline** in December 2026 after a cyberattack; recheck the German portal links.
 - **Changes to watch:** Bulgaria's scholarship (tied to the minimum wage), Poland's draft 2027 base salary, Austria's 2027 pay table, Italy's 2027 minimum.

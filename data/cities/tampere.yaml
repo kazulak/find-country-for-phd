@@ -1,0 +1,39 @@
+id: tampere
+name: Tampere
+country: finland
+location:
+  lat: 61.498
+  lon: 23.76
+wikidata: Q40840
+eurostat_code: FI002C
+universities:
+  - name: Tampere University
+    url: https://www.tuni.fi/en
+rent:
+  kind: student_housing
+  low: 310
+  high: 420
+  currency: EUR
+  bills: unclear
+  description: 'Rooms in shared student flats: the middle half of 34 TOAS houses (our count)'
+  note: Mostly for degree students. We found too few private adverts for a typical price
+  source:
+    title: 'TOAS (Tampere Student Housing Foundation): rents of each house'
+    url: https://toas.fi/en/find-your-apartment/
+    accessed: '2026-12-25'
+  low_eur: 310
+  high_eur: 420
+  eur_per_month: 370
+population:
+  value: 260180
+  year: 2025
+  source: Eurostat
+students:
+  value: 35324
+  per_100_residents: 14
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: -5
+  july_c: 18

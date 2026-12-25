@@ -1,0 +1,41 @@
+id: turku
+name: Turku
+country: finland
+location:
+  lat: 60.452
+  lon: 22.267
+wikidata: Q38511
+eurostat_code: FI003C
+universities:
+  - name: University of Turku
+    url: https://www.utu.fi/en
+  - name: Åbo Akademi University
+    url: https://www.abo.fi/en/
+rent:
+  kind: student_housing
+  low: 334
+  high: 358
+  currency: EUR
+  bills: unclear
+  description: Furnished room in a shared student flat, 2026 (three or two people)
+  note: This is the price for exchange students. We found no typical price for private rooms
+  source:
+    title: 'TYS (Turku Student Village Foundation): shared flats in Iltakajo'
+    url: https://tys.fi/exchange-students/shared-apartment-in-iltakajo
+    accessed: '2026-12-25'
+  low_eur: 334
+  high_eur: 358
+  eur_per_month: 350
+population:
+  value: 209633
+  year: 2025
+  source: Wikidata
+students:
+  value: 35127
+  per_100_residents: 17
+  year: 2024
+  area: city
+survey: null
+climate:
+  january_c: -3
+  july_c: 18

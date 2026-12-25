@@ -1,0 +1,40 @@
+id: leeds
+name: Leeds
+country: united_kingdom
+location:
+  lat: 53.798
+  lon: -1.544
+wikidata: Q39121
+eurostat_code: UK003C
+universities:
+  - name: University of Leeds
+    url: https://www.leeds.ac.uk/
+  - name: Leeds Beckett University
+    url: https://www.leedsbeckett.ac.uk/
+rent:
+  kind: listings
+  low: 578
+  high: 578
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-25'
+  low_eur: 670
+  high_eur: 670
+  eur_per_month: 670
+population:
+  value: 536280
+  year: 2021
+  source: Wikidata
+students:
+  value: 62965
+  per_100_residents: 8
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 4
+  july_c: 17

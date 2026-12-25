@@ -1,0 +1,40 @@
+id: bristol
+name: Bristol
+country: united_kingdom
+location:
+  lat: 51.454
+  lon: -2.598
+wikidata: Q23154
+eurostat_code: UK011C
+universities:
+  - name: University of Bristol
+    url: https://www.bristol.ac.uk/
+  - name: UWE Bristol
+    url: https://www.uwe.ac.uk/
+rent:
+  kind: listings
+  low: 746
+  high: 746
+  currency: GBP
+  bills: included
+  description: Average room advertised on SpareRoom, Q3 2026
+  source:
+    title: SpareRoom UK Rental Index, Q3 2026
+    url: https://www.spareroom.co.uk/statistics/uk-quarterly-rental-index-q3-2026
+    accessed: '2026-12-25'
+  low_eur: 870
+  high_eur: 870
+  eur_per_month: 870
+population:
+  value: 472465
+  year: 2021
+  source: Wikidata
+students:
+  value: 24850
+  per_100_residents: 5
+  year: 2018
+  area: city
+survey: null
+climate:
+  january_c: 5
+  july_c: 18

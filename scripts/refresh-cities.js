@@ -6,12 +6,13 @@
  *   students         Eurostat urb_ceduc (TE1026V, students in higher education) and urb_cpop1
  *                    for the same area and year, so the share compares like with like
  *   survey           Eurostat urb_percep, the 2023 survey of residents (share who agree)
- *   climate          Open-Meteo ERA5, mean January and July temperature over 10 full years
+ *   climate          Open-Meteo ERA5, mean January and July temperature over 10 full years;
+ *                    a new city gets its temperatures without the option below
  *   rent in euros    ECB rates already saved in data/meta.yaml by `npm run data:refresh`
  *
  * Usage: npm run data:refresh-cities
  *        npm run data:refresh-cities -- --dry-run    (show what would change, write nothing)
- *        npm run data:refresh-cities -- --climate    (also refresh temperatures, about 8 minutes)
+ *        npm run data:refresh-cities -- --climate    (also refresh temperatures, about 9 minutes)
  */
 import fs from 'fs';
 import path from 'path';
@@ -86,7 +87,7 @@ async function fetchClimate(cities) {
         await sleep(4600); // 20 cities x 31 days counts as about 45 of the 600 calls a minute
       }
     }
-    const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
+    const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length) + 0; // + 0 turns -0 into 0
     batch.forEach((c, n) => { result[c.id] = { january_c: mean(days[n]['01']), july_c: mean(days[n]['07']) }; });
     console.log(`  climate: ${Math.min(i + 20, cities.length)} of ${cities.length} cities`);
   }
@@ -107,7 +108,7 @@ async function main() {
     getJson(`${EUROSTAT}/urb_ceduc?format=JSON&lang=EN&indic_ur=TE1026V&sinceTimePeriod=2018`).then(reader),
     getJson(`${EUROSTAT}/urb_percep?format=JSON&lang=EN&time=${SURVEY_YEAR}${surveyCodes}`).then(reader),
   ]);
-  const climate = withClimate ? await fetchClimate(cities) : {};
+  const climate = await fetchClimate(withClimate ? cities : cities.filter((c) => !c.climate));
 
   let changed = 0;
   cities.forEach((city, i) => {

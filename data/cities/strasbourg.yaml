@@ -1,0 +1,43 @@
+id: strasbourg
+name: Strasbourg
+country: france
+location:
+  lat: 48.583
+  lon: 7.746
+wikidata: Q6602
+eurostat_code: FR009C
+universities:
+  - name: University of Strasbourg
+    url: https://en.unistra.fr/
+rent:
+  kind: listings
+  low: 510
+  high: 510
+  currency: EUR
+  bills: included
+  description: Median advertised room, autumn 2026; half of them cost EUR 465-560
+  note: The site blocks our scripts, so we read this in search results
+  source:
+    title: 'La Carte des Colocs: living in Strasbourg'
+    url: https://www.lacartedescolocs.com/villes/strasbourg
+    accessed: '2026-12-25'
+  low_eur: 510
+  high_eur: 510
+  eur_per_month: 510
+population:
+  value: 295211
+  year: 2025
+  source: Wikidata
+students:
+  value: 68277
+  per_100_residents: 16
+  year: 2022
+  area: greater city
+survey:
+  satisfied: 92
+  housing: 30
+  safe_at_night: 74
+  newcomers: 55
+climate:
+  january_c: 3
+  july_c: 21

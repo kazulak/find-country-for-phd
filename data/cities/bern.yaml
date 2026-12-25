@@ -1,0 +1,38 @@
+id: bern
+name: Bern
+country: switzerland
+location:
+  lat: 46.948
+  lon: 7.448
+wikidata: Q70
+eurostat_code: CH001C
+universities:
+- name: University of Bern
+  url: https://www.unibe.ch/index_eng.html
+rent:
+  kind: listings
+  low: 800
+  high: 800
+  currency: CHF
+  bills: unclear
+  description: Median flatshare room on meinWgZimmer.ch, December 2026; half cost CHF 660–940
+  source:
+    title: 'meinWgZimmer.ch: rooms in Bern'
+    url: https://www.meinwgzimmer.ch/wg/search/Bern
+    accessed: '2026-12-25'
+  low_eur: 850
+  high_eur: 850
+  eur_per_month: 850
+population:
+  value: 138562
+  year: 2025
+  source: Wikidata
+students:
+  value: 35014
+  per_100_residents: 15
+  year: 2024
+  area: greater city
+survey: null
+climate:
+  january_c: 1
+  july_c: 19

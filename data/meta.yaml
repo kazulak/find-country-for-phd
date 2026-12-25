@@ -33,7 +33,7 @@ automated_sources:
       RON: 5.0424
       SEK: 11.0663
 cities:
-  refreshed: '2026-12-24'
+  refreshed: '2026-12-25'
   population:
     source: Wikidata or Eurostat (urb_cpop1), whichever is newer
     url: https://ec.europa.eu/eurostat/databrowser/view/urb_cpop1/default/table
