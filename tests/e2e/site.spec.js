@@ -5,6 +5,7 @@ const BASE = '/find-country-for-phd/';
 const countries = JSON.parse(fs.readFileSync('public/data/countries.json', 'utf8'));
 const cities = JSON.parse(fs.readFileSync('public/data/cities.json', 'utf8'));
 const byId = Object.fromEntries(countries.map((c) => [c.id, c]));
+const applyBy = JSON.parse(fs.readFileSync('public/data/apply.json', 'utf8')).countries;
 
 // React tools are usable once their island has hydrated.
 async function open(page, path) {
@@ -231,8 +232,10 @@ test.describe('country pages', () => {
   test('list the portals and visa rules from the dataset', async ({ page }) => {
     await page.goto(`${BASE}countries/germany/`);
     const portals = page.locator('.portal-link-item');
-    await expect(portals).toHaveCount(2);
-    await expect(portals.first()).toHaveAttribute('href', 'https://www.research-in-germany.org');
+    // Job sites from data/apply.yaml first, then the country's own portals
+    const expected = [...applyBy.germany.where, ...byId.germany.portals].map((p) => p.url);
+    expect(expected).toContain('https://www.research-in-germany.org');
+    expect(await portals.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(expected);
     await expect(page.locator('.overview-text')).not.toBeEmpty();
     await expect(page.getByText('Up to 18 months to stay and look for work')).toBeVisible();
   });
@@ -455,7 +458,7 @@ test.describe('navigation', () => {
     page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push(msg.text()); });
     page.on('pageerror', (err) => problems.push(String(err)));
     page.on('request', (r) => { if (!/^(http:\/\/localhost|data:|blob:)/.test(r.url())) problems.push(`external request: ${r.url()}`); });
-    for (const path of ['', 'shortlist/', 'budget/', 'budget/offers/', 'fields/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
+    for (const path of ['', 'shortlist/', 'budget/', 'budget/offers/', 'fields/', 'apply/', 'compare/', 'countries/spain/', 'cities/', 'cities/poznan/', 'compare/cities/']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
     }
     expect(problems).toEqual([]);
@@ -506,4 +509,23 @@ test('pay by field leads from the table to a budget', async ({ page }) => {
   await expect(page.locator('#budget-pay')).toHaveValue(String(byId.germany.netIncome));
   await page.locator('#budget-country').selectOption('spain');
   await expect(page.locator('#budget-field')).toHaveCount(0);
+});
+
+test('the apply page leads from a deadline to the country, and back', async ({ page }) => {
+  await page.goto(BASE);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Apply' }).click();
+  await expect(page.locator('.routes tbody tr')).toHaveCount(Object.keys(byId).length);
+  const february = page.locator('.month', { hasText: 'FWO' });
+  await february.getByRole('link', { name: 'Belgium' }).first().click();
+  await expect(page).toHaveURL(/countries\/belgium\/#apply$/);
+  await expect(page.locator('#apply')).toContainText('1 March 2027');
+  await page.locator('#apply').getByRole('link', { name: 'All countries and dates' }).click();
+  await expect(page).toHaveURL(/\/apply\/$/);
+});
+
+test('closing dates that have passed are marked, future ones are not', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-02-20T12:00:00'));
+  await page.goto(`${BASE}countries/belgium/`);
+  await expect(page.locator('#apply li', { hasText: 'FNRS' })).toContainText('16 February 2027 (last round)');
+  await expect(page.locator('#apply li', { hasText: 'FWO PhD' })).not.toContainText('last round');
 });

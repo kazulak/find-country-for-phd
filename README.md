@@ -31,6 +31,7 @@ This project was built with heavy use of AI coding assistants, including [Claude
 - **Build a shortlist:** set must-haves (they rule countries out, with the reason) and priorities (they only change the order). The ranking updates as you go, shows the real figure behind every bar, and says so when the top countries are too close to call.
 - **See how far from home it is:** pick your home city and sort the cities by distance.
 - **Check whether your field matters:** in Germany, a computer science PhD is usually a full-time contract and a biology one 65%.
+- **See how and when to apply:** job ad or yearly round, supervisor first or not, and real closing dates for every country.
 - **Work out a budget:** start from the sourced figures for a country or a city, then replace them with your own.
 - **Compare your offers:** up to three side by side, each month and over the whole contract. They stay in your browser.
 - **Compare side by side:** up to four countries, or four cities, in one table.
@@ -102,6 +103,7 @@ npm run build && npm run test:e2e
 data/countries/*.yaml      ← the canonical dataset (edit these)
 data/cities/*.yaml         ← one file per city: rent and its source, universities, figures
 data/map.json              ← country outlines (made once by scripts/make-map.js)
+data/apply.yaml            ← how to apply and closing dates, by country
 data/fields.yaml           ← pay by field, where it is published
 data/places.json           ← cities to pick as home (made once by scripts/make-places.js)
 data/meta.yaml             ← provenance of the automated figures (written by data:refresh)

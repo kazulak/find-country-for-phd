@@ -1,0 +1,299 @@
+# Everything here was read on the date in `accessed`.
+# How to apply for a PhD in each country. Shown on /apply/ and on the country pages.
+# route: job (answer a job ad), round (apply in a yearly or regular round) or both
+# supervisor: do you need one before you apply? yes, helps, no, varies (by university) or unknown (we found no source)
+# dates: real published closing dates, with their year. Never write an expected date.
+accessed: '2026-12-25'
+austria:
+  route: job
+  supervisor: varies
+  supervisor_note: Not for an advertised job. To be admitted as a doctoral candidate, TU Graz asks for a supervisor's written confirmation.
+  how: Most paid PhDs are university assistant (prae doc) jobs. You answer a specific ad; the University of Vienna does not accept unsolicited applications. It also runs its own calls for several positions at once.
+  where:
+    - { title: University of Vienna jobs, url: 'https://jobs.univie.ac.at/' }
+  dates:
+    - { date: '2026-10', what: 'University of Vienna, autumn prae doc call', url: 'https://careers.univie.ac.at/en/praedoc' }
+  sources:
+    - { title: 'University of Vienna: how to apply', url: 'https://careers.univie.ac.at/en/how-to-apply' }
+    - { title: 'TU Graz: doctoral programmes', url: 'https://www.tugraz.at/en/studying-and-teaching/degree-and-certificate-programmes/doctoral-programmes' }
+belgium:
+  route: both
+  supervisor: "yes"
+  supervisor_note: For the national fellowships, a professor at the host university has to back your project.
+  how: Apply for an advertised position, or write a project with a professor and enter it for a national fellowship. FWO covers Flanders and F.R.S.-FNRS French-speaking Belgium. For FWO, your Master's degree can be at most two years old on the closing date.
+  where:
+    - { title: EURAXESS Belgium jobs, url: 'https://www.euraxess.be/jobs/search' }
+  dates:
+    - { date: '2027-02-16', what: 'F.R.S.-FNRS Research Fellow (Aspirant)', url: 'https://www.frs-fnrs.be/en/fundings/research-fellow-aspiranteaspirant-asp-2027' }
+    - { date: '2027-03-01', what: 'FWO PhD fellowship', url: 'https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-fundamental-research/' }
+bulgaria:
+  route: round
+  supervisor: unknown
+  how: State-funded places are announced once a year in the State Gazette and on each university's site, and you compete for one in an entrance exam. The usual window is about two months, in late summer and autumn.
+  dates:
+    - { date: '2026-10-13', what: 'Bulgarian Academy of Sciences, Institute of Biophysics and Biomedical Engineering', url: 'https://biomed.bas.bg/bg/procedures/concourses-phd-2026-2027/' }
+    - { date: '2026-10-31', what: 'Sofia University, state-funded places', url: 'https://www.uni-sofia.bg/index.php/bul/obrazovanie/doktoranturi/b_lgarski_grazhdani_i_grazhdani_na_strani_chlenki_na_es/priem_za_uchebnata_2026_2027_g/srokove_za_podavane_na_dokumenti_i_taksi_za_kandidatstvane/po_d_rzhavna_por_chka', who: Bulgarian and EU citizens }
+  sources:
+    - { title: 'Sofia University, Faculty of Slavic Studies: admission in doctoral programmes', url: 'https://slav.uni-sofia.bg/?p=12335' }
+croatia:
+  route: job
+  supervisor: "no"
+  supervisor_note: The mentor is already chosen when the job is advertised.
+  how: In the national programme (HRZZ), a mentor wins the money first. Their university or institute then has to advertise the PhD job, and you apply for that. HRZZ itself does not take applications from students.
+  where:
+    - { title: EURAXESS Croatia jobs, url: 'https://www.euraxess.hr/jobs/search' }
+  sources:
+    - { title: "HRZZ: Young Researchers' Career Development", url: 'https://hrzz.hr/en/young-researchers/young-researchers-career-development/' }
+cyprus:
+  route: both
+  supervisor: helps
+  supervisor_note: The Cyprus Institute encourages you to contact possible supervisors while you apply.
+  how: Universities open a round for each semester. Research centres such as KIOS advertise paid PhD scholarships separately; you then also have to be admitted to the university's PhD programme.
+  where:
+    - { title: KIOS open positions, url: 'https://www.kios.ucy.ac.cy/open_positions/phd-student-scholarships-16/' }
+  dates:
+    - { date: '2026-10-30', what: 'University of Cyprus, start in January', url: 'https://www.ucy.ac.cy/graduateschool/studies/postgraduate-programmes-places/?lang=en', note: We could not open the page itself; the date comes from search results. }
+    - { date: '2027-02-05', what: 'KIOS (University of Cyprus), PhD scholarships', url: 'https://www.kios.ucy.ac.cy/open_positions/phd-student-scholarships-16/' }
+  sources:
+    - { title: 'The Cyprus Institute: PhD admissions', url: 'https://www.cyi.ac.cy/index.php/education/phd-programs/computational-sciences/phd-admissions.html' }
+czech_republic:
+  route: round
+  supervisor: varies
+  supervisor_note: At Charles University, mathematics and physics needs a supervisor's signed consent; social sciences only recommends talking to one.
+  how: Each faculty runs its own yearly admission, usually with an entrance exam or interview in early summer. Pick a topic or supervisor from the faculty's list.
+  dates:
+    - { date: '2027-03-31', what: 'Charles University, Faculty of Education', url: 'https://pedf.cuni.cz/PEDFEN-319.html' }
+    - { date: '2027-04-30', what: 'Charles University, law and social sciences', url: 'https://study.fsv.cuni.cz/how-to-apply/phd-admissions' }
+  sources:
+    - { title: 'Charles University, Faculty of Law: PhD admission', url: 'https://prf.cuni.cz/en/node/5391' }
+    - { title: 'Charles University, Mathematics and Physics: PhD admission', url: 'https://www.mff.cuni.cz/en/admissions/admission-procedure-in-phd-programmes' }
+denmark:
+  route: both
+  supervisor: varies
+  supervisor_note: Not for a listed project, which works like a job ad.
+  how: Apply for a listed project like a job, or send your own project to an open call. Universities advertise on their own job pages; Aarhus also has fixed rounds through the year.
+  where:
+    - { title: University of Copenhagen PhD positions, url: 'https://employment.ku.dk/phd/' }
+  dates:
+    - { date: '2027-01-01', what: 'Aarhus University, arts', url: 'https://phd.arts.au.dk/applicants/open-and-specific-calls/deadline' }
+    - { date: '2027-02-01', what: 'Aarhus University, natural sciences', url: 'https://phd.nat.au.dk/for-supervisors/announce-a-phd-project' }
+    - { date: '2027-04-01', what: 'Aarhus University, arts', url: 'https://phd.arts.au.dk/applicants/open-and-specific-calls/deadline' }
+    - { date: '2027-05-01', what: 'Aarhus University, natural sciences', url: 'https://phd.nat.au.dk/for-supervisors/announce-a-phd-project' }
+    - { date: '2027-08-01', what: 'Aarhus University, natural sciences', url: 'https://phd.nat.au.dk/for-supervisors/announce-a-phd-project' }
+    - { date: '2027-11-01', what: 'Aarhus University, natural sciences', url: 'https://phd.nat.au.dk/for-supervisors/announce-a-phd-project' }
+  sources:
+    - { title: 'University of Southern Denmark: PhD', url: 'https://www.sdu.dk/en/forskning/phd' }
+estonia:
+  route: round
+  supervisor: helps
+  supervisor_note: Not compulsory for most programmes at Tartu, but advised.
+  how: Universities publish a list of funded topics and you apply for one; in science and technology at Tartu you cannot bring your own topic. TalTech has a separate deadline for each position. Being admitted normally comes with a job as a junior research fellow.
+  where:
+    - { title: University of Tartu open PhD calls, url: 'https://ut.ee/en/content/phd-open-calls' }
+  dates:
+    - { date: '2026-05-15', what: 'University of Tartu, main round', url: 'https://ut.ee/en/content/phd-open-calls' }
+  sources:
+    - { title: 'University of Tartu: admission to doctoral studies', url: 'https://ut.ee/en/content/phd-admissions' }
+    - { title: 'TalTech: PhD admission', url: 'https://taltech.ee/en/phd-admission' }
+finland:
+  route: both
+  supervisor: "yes"
+  supervisor_note: At Helsinki you cannot apply for a study right unless someone has agreed to supervise you.
+  how: Two separate things. The right to study for a PhD comes from an admission round, usually twice a year. Pay comes from a job on a project, a foundation grant, or the University of Helsinki's own yearly call for salaried positions.
+  where:
+    - { title: University of Helsinki open positions, url: 'https://www.helsinki.fi/en/about-us/careers/open-positions' }
+  dates:
+    - { date: '2027-04-15', what: 'University of Helsinki, study right in humanities', url: 'https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-humanities/admissions-doctoral-studies' }
+    - { date: '2026-09-07', what: 'University of Helsinki, salaried positions', url: 'https://www.helsinki.fi/en/research/doctoral-school/university-funded-doctoral-researcher-positions' }
+france:
+  route: round
+  supervisor: "yes"
+  supervisor_note: Your application has to include the agreement of the thesis director.
+  how: Find a thesis director first, then apply to their doctoral school for a contrat doctoral. Every doctoral school sets its own dates, so ask the one your lab belongs to. For example, PSL's life sciences school holds its contest from 30 June to 2 July 2027.
+  where:
+    - { title: ADUM thesis offers, url: 'https://adum.fr/' }
+  sources:
+    - { title: 'Université Paris Cité: the doctoral contract', url: 'https://u-paris.fr/doctorat/le-contrat-doctoral/' }
+    - { title: 'PSL: life sciences doctoral contest 2027', url: 'https://www.psl.eu/article/concours-edsdv-psl-2027/' }
+germany:
+  route: job
+  supervisor: "yes"
+  supervisor_note: Unless you apply for an advertised position or topic.
+  how: There is no national round. Either answer a job ad, or write to a professor whose work fits yours; the university admits you once a professor agrees to supervise you. Graduate schools such as the Max Planck IMPRS take applications for a whole programme instead.
+  where:
+    - { title: academics.com jobs, url: 'https://www.academics.com/jobs' }
+    - { title: Max Planck research schools (IMPRS), url: 'https://www.mpg.de/en/imprs' }
+  sources:
+    - { title: 'TUM Graduate School: requirements', url: 'https://www.gs.tum.de/en/gs/path-to-a-doctorate/application/requirements/' }
+    - { title: 'University of Potsdam: individual doctorates', url: 'https://www.uni-potsdam.de/en/studium/what-to-study/doctorates/individual-doctorates' }
+greece:
+  route: round
+  supervisor: unknown
+  how: Getting accepted and getting paid are two steps. First a university department accepts you as a doctoral candidate. Then you apply for money, for example the HFRI scholarship, which is only for people who are already doctoral candidates.
+  dates:
+    - { date: '2027-01-29', what: 'HFRI (ELIDEK) scholarship, 6th call', url: 'https://ntua.gr/el/news/announcements/item/5715-elidek-6i-prokiryksi-ypotrofion-el-id-e-k-gia-ypopsifious-es-didaktores', who: people already accepted as doctoral candidates }
+hungary:
+  route: round
+  supervisor: "yes"
+  supervisor_note: At ELTE science, the supervisor signs your research plan.
+  how: Agree on a topic with a supervisor, then apply to the doctoral school in spring. Citizens of partner countries can also apply for the Stipendium Hungaricum scholarship, which closes months earlier.
+  dates:
+    - { date: '2027-02-01', what: Stipendium Hungaricum, url: 'https://elte.hu/en/current-students/stipendium-hungaricum/before', who: citizens of partner countries, note: 'Extended from 15 January, according to ELTE.' }
+    - { date: '2026-05-31', what: 'ELTE, Faculty of Science', url: 'https://ttk.elte.hu/en/doctoral-admission?m=290' }
+  sources:
+    - { title: 'ELTE: Doctoral School of Physics', url: 'https://apply.elte.hu/courses/course/206-phd-doctoral-school-physics' }
+ireland:
+  route: round
+  supervisor: "yes"
+  supervisor_note: At Trinity you apply together with a supervisor who works there.
+  how: The national scholarship no longer has one central call. The money now goes to the universities (Research Ireland's Empower programme), and each one runs its own competition for a September start.
+  dates:
+    - { date: '2027-01-29', what: 'Trinity College Dublin, EMPOWER scholarships', url: 'https://www.tcd.ie/swsp/courses/postgraduate/structured-phd-programme/swsp-phd-fees-funding--scholarships/trinity-empower-government-of-ireland-phd-scholarships-2027/' }
+  sources:
+    - { title: 'Research Ireland: Government of Ireland Postgraduate Scholarship', url: 'https://www.researchireland.ie/funding/government-ireland-postgraduate/' }
+italy:
+  route: round
+  supervisor: unknown
+  how: Every PhD place is filled by a public competition (bando). The main ones come out in spring for a start in autumn, and some universities add more later; the Polytechnic of Milan plans up to four a year. Read the bando closely, because a missing document can rule you out.
+  where:
+    - { title: 'Ministry list of PhD calls (Italian)', url: 'https://bandi.mur.gov.it/doctorate.php/public/cercaFellowship' }
+  dates:
+    - { date: '2026-05-20', what: University of Padua, url: 'https://www.unipd.it/dottorati-42-ciclo' }
+  sources:
+    - { title: 'Polytechnic of Milan: when to apply', url: 'https://www.polimi.it/dottorato/futuri-dottorandi/ammissione/quando-fare-domanda' }
+latvia:
+  route: round
+  supervisor: unknown
+  how: Universities admit once a year, in late summer, with an interview or exam about your thesis idea. The August dates below are for people who already live in Latvia; if you apply from abroad, ask for your own, earlier date.
+  dates:
+    - { date: '2026-08-28', what: University of Latvia, url: 'https://www.lu.lv/notikumi/diena/notikums/e/admission-to-doctoral-studies-2026/', who: people living in Latvia }
+lithuania:
+  route: round
+  supervisor: "yes"
+  supervisor_note: Vilnius Tech and chemistry at Vilnius University ask for a recommendation from the topic's supervisor.
+  how: You can only apply for topics on the list each university publishes every year. Talk to the supervisor of the topic first, because you need their recommendation. Leftover places go into a second round in September.
+  dates:
+    - { date: '2026-05-18', what: Vilnius University, url: 'https://www.vu.lt/en/admissions/doctoral-studies', who: people with a degree from outside Lithuania, note: We could not open the page itself; the date comes from search results. }
+    - { date: '2026-06-25', what: Vilnius University, url: 'https://www.vu.lt/en/admissions/doctoral-studies', who: people with a Lithuanian degree, note: We could not open the page itself; the date comes from search results. }
+    - { date: '2026-09-16', what: 'Vilnius Tech, second round', url: 'https://vilniustech.lt/en/research-and-innovation/doctoral-studies/admission-information/' }
+  sources:
+    - { title: 'Vilnius University, chemistry: doctoral admission', url: 'https://www.chgf.vu.lt/en/studies/admission/doctoral-studies' }
+luxembourg:
+  route: job
+  supervisor: "no"
+  how: The University of Luxembourg says the easiest way in is to find a vacant position and apply online. The research institutes LIST, LIH and LISER also hire PhD candidates, who are enrolled at the university.
+  sources:
+    - { title: 'University of Luxembourg: doctoral candidates', url: 'https://www.uni.lu/en/?p=5967', note: we could not open the page itself, only its text in search results }
+malta:
+  route: round
+  supervisor: "yes"
+  supervisor_note: You write the research proposal with a university academic before you apply.
+  how: The University of Malta accepts applications all year, for a start in October or February. Scholarships are separate and are advertised one by one, so check that there is money before you apply.
+  dates:
+    - { date: '2027-01-29', what: 'University of Malta, start in February', url: 'https://www.um.edu.mt/study/datesdeadlines/' }
+    - { date: '2027-07-01', what: 'University of Malta, start in October', url: 'https://www.um.edu.mt/study/datesdeadlines/', who: non-EU citizens who need a visa }
+    - { date: '2027-07-21', what: 'University of Malta, start in October', url: 'https://www.um.edu.mt/study/datesdeadlines/' }
+  sources:
+    - { title: 'University of Malta: apply for your doctoral studies', url: 'https://www.um.edu.mt/doctoralschool/applyforyourdoctoralstudies/' }
+netherlands:
+  route: job
+  supervisor: "no"
+  supervisor_note: The supervisor is named in the ad. Writing to a professor can still work if you know their research.
+  how: A PhD is a job, so you apply for a vacancy with a CV and a letter. Each ad has its own closing date, all year round. Some English ads are only in the Dutch section of AcademicTransfer, so search both.
+  sources:
+    - { title: 'AcademicTransfer: how to apply for a PhD position', url: 'https://academictransfer.com/nl/blog/how-to-apply-for-a-phd-position-in-the-netherlands' }
+    - { title: 'Maastricht University: paid PhD positions', url: 'https://www.maastrichtuniversity.nl/research/phd/paid-phd-positions' }
+norway:
+  route: job
+  supervisor: "no"
+  supervisor_note: The economics department in Oslo says you do not need to contact anyone first.
+  how: Universities hire PhD candidates through job ads; the University of Oslo takes applications on Jobbnorge only. Expect to send a project proposal. Some departments, such as economics in Oslo, advertise once a year.
+  where:
+    - { title: Jobbnorge, url: 'https://www.jobbnorge.no/en' }
+  dates:
+    - { date: '2027-01-15', what: 'University of Oslo, economics', url: 'https://www.sv.uio.no/econ/english/about/vacancies/faq-on-phd-amission.html' }
+poland:
+  route: round
+  supervisor: varies
+  supervisor_note: The University of Warsaw asks for a declaration from the planned supervisor. Check your school's rules.
+  how: You apply to a doctoral school, not to a professor, and are ranked on your record, project and interview. Schools recruit once a year, mostly between May and September, for a start in October.
+  dates:
+    - { date: '2026-06-30', what: Poznań University of Technology, url: 'https://phdschool.put.poznan.pl/sites/default/files/SzD/rekrutacja/26-27/!_Harmonogram_JMR_PL.pdf' }
+    - { date: '2026-08-14', what: 'Adam Mickiewicz University, humanities', url: 'https://amu.edu.pl/__data/assets/pdf_file/0032/637619/US_132_2025_2026_Zal_1-Harmonogram-rekrutacji_EN.pdf' }
+  sources:
+    - { title: 'University of Warsaw doctoral schools: admission', url: 'https://szkolydoktorskie.uw.edu.pl/en/admission/' }
+portugal:
+  route: round
+  supervisor: unknown
+  how: Most people apply for one of the national FCT grants, once a year. You are scored on your record (30%), your work plan (40%) and the host institution (30%), and the host has to confirm your application. If your degree is foreign, start getting it recognised early.
+  dates:
+    - { date: '2026-03-31', what: FCT PhD studentships, url: 'https://www.fct.pt/en/concursos/concurso-bolsas-de-doutoramento-2026-linha-de-candidatura-geral' }
+romania:
+  route: round
+  supervisor: "yes"
+  supervisor_note: Babeș-Bolyai University needs a supervisor's preliminary agreement before you can apply.
+  how: Find a supervisor with a free place first. Universities then hold entrance exams, often one session in July and one in September. Non-EU citizens have to send their documents weeks earlier.
+  dates:
+    - { date: '2026-06-15', what: 'Babeș-Bolyai University, both sessions', url: 'https://doctorat.ubbcluj.ro/eng/important-dates/', who: non-EU citizens }
+    - { date: '2026-07-17', what: 'Babeș-Bolyai University, July session', url: 'https://doctorat.ubbcluj.ro/wp-content/uploads/2026/02/Calendar-admitere-romana.pdf', who: EU citizens }
+    - { date: '2026-09-09', what: 'Babeș-Bolyai University, September session', url: 'https://doctorat.ubbcluj.ro/wp-content/uploads/2026/02/Calendar-admitere-romana.pdf', who: EU citizens }
+slovakia:
+  route: round
+  supervisor: helps
+  supervisor_note: The Academy's philosophy institute asks you to write to the person responsible for the topic.
+  how: Faculties and institutes of the Slovak Academy of Sciences publish a list of topics each year. Choose one, apply, and take the entrance interview in early summer. Comenius University advises non-EU applicants to use the first round, because visas take time.
+  dates:
+    - { date: '2027-04-30', what: 'Comenius University, social and economic sciences', url: 'https://fses.uniba.sk/en/applicant/' }
+    - { date: '2026-05-31', what: 'Slovak Academy of Sciences, Institute of Philosophy', url: 'https://fiu.sav.sk/en/doctoral-studies-in-philosophy-2026-2027/' }
+slovenia:
+  route: round
+  supervisor: "no"
+  supervisor_note: The University of Ljubljana says you can contact a mentor, but do not have to.
+  how: For the paid young researcher posts, choose a mentor from the published list and apply for the job. You also have to apply separately for a place in the doctoral programme. Posts left over go into a second call.
+  dates:
+    - { date: '2026-05-08', what: 'University of Ljubljana, young researchers', url: 'https://www.uni-lj.si/en/research/young-researchers' }
+    - { date: '2026-09-10', what: 'University of Ljubljana, young researchers, second call', url: 'https://www.uni-lj.si/en/research/young-researchers' }
+spain:
+  route: round
+  supervisor: "yes"
+  supervisor_note: The FPU contest also scores the thesis director's record.
+  how: The national FPU contest is once a year, and the date moves, so watch the ministry's page. Contracts tied to a research project (FPI) are advertised by each university instead, after the project wins its money.
+  dates:
+    - { date: '2026-11-12', what: FPU contracts, url: 'https://www.ciencia.gob.es/Convocatorias/2026/FPU2026.html' }
+  sources:
+    - { title: 'Universitat Autònoma de Barcelona: predoctoral contracts 2026', url: 'https://igop.uab.cat/wp-content/uploads/2026/10/Convocatoria-ES-2026.pdf' }
+sweden:
+  route: job
+  supervisor: "no"
+  supervisor_note: Ask the contact person named in the ad.
+  how: Universities advertise each position on their own site, and you can only be admitted to an advertised one. KTH announces positions nine times a year, in every month except January, July and August.
+  where:
+    - { title: Study in Sweden PhD page, url: 'https://studyinsweden.se/plan-your-studies/degree-programmes/phd-programmes/' }
+  sources:
+    - { title: 'KTH: how to apply', url: 'https://www.kth.se/en/studies/phd/become-a-phd-student/how-to-apply-1.520089' }
+    - { title: 'University of Gothenburg: applications and admission', url: 'https://www.gu.se/en/doctoral-studies/applications-and-admission' }
+switzerland:
+  route: both
+  supervisor: varies
+  supervisor_note: Yes at ETH Zurich. At EPFL computer science a committee decides, and you need no contact first.
+  how: At ETH Zurich each professor hires their own PhD students, so answer an ad or write to them directly, at any time. EPFL has doctoral programmes with fixed rounds, and you still need a professor to take you on.
+  where:
+    - { title: ETH Zurich jobs, url: 'https://jobs.ethz.ch/' }
+  dates:
+    - { date: '2027-04-15', what: 'EPFL, computer science and mathematics', url: 'https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/edic-computer-and-communication-sciences/edic-how-to-apply/' }
+    - { date: '2027-09-15', what: 'EPFL, mathematics', url: 'https://www.epfl.ch/education/phd/edma-mathematics/edma-how-to-apply/' }
+    - { date: '2026-12-01', what: 'EPFL, computer science (main round) and mathematics', url: 'https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/edic-computer-and-communication-sciences/edic-how-to-apply/' }
+  sources:
+    - { title: 'ETH Zurich: finding a doctoral position', url: 'https://ethz.ch/en/doctorate/finding-a-place.html' }
+united_kingdom:
+  route: round
+  supervisor: "yes"
+  supervisor_note: Contact them before you apply, even for a listed project.
+  how: You apply to a university, not to UKRI. Funded places come from training partnerships with their own deadlines; the ones we checked close between November and January, for a start the next autumn. You may need a place at the university by an earlier date than the funding deadline.
+  where:
+    - { title: jobs.ac.uk PhDs, url: 'https://www.jobs.ac.uk/phd' }
+  dates:
+    - { date: '2027-01-12', what: 'Midlands Graduate School, social sciences (ESRC)', url: 'https://warwick.ac.uk/fac/cross_fac/mgsdtp/studentships/howtoapply', note: 'You also had to apply to the university by 1 December 2026.' }
+    - { date: '2026-11-16', what: 'University of Manchester, engineering and physical sciences (EPSRC)', url: 'https://www.bmh.manchester.ac.uk/study/research/funding-fees/funded-programmes/epsrc-dtp/' }
+  sources:
+    - { title: 'UBEL doctoral training partnership: ESRC studentships', url: 'https://ubel-dtp.ac.uk/esrc-studentships/' }

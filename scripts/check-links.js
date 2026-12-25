@@ -43,6 +43,14 @@ for (const file of fs.readdirSync(citiesDir).filter(f => f.endsWith('.yaml'))) {
   }
 }
 
+const { accessed, ...applyBy } = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));
+for (const [id, a] of Object.entries(applyBy)) {
+  for (const { url } of [...(a.where || []), ...(a.dates || []), ...(a.sources || [])]) {
+    if (!urls.has(url)) urls.set(url, []);
+    urls.get(url).push(`${id}, apply`);
+  }
+}
+
 console.log(`Checking ${urls.size} unique URLs ...`);
 // A few dozen at a time: opening every connection at once makes healthy sites time out
 const queue = [...urls.keys()];

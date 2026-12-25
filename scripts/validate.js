@@ -5,6 +5,7 @@ import * as yaml from 'js-yaml';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { rentEur } from '../lib/city-model.js';
+import { applyProblems } from '../lib/apply-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(__dirname, '../schemas/country.schema.json');
@@ -158,6 +159,10 @@ function validate() {
     if (!covered.has(id)) { hasErrors = true; console.error(`[ERROR] No city in data/cities/ for ${id}.`); }
   }
   if (!hasErrors) console.log(`[OK] ${cityFiles.length} cities are valid.`);
+
+  // How to apply
+  const apply = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));
+  for (const problem of applyProblems(apply, [...countryIds])) { hasErrors = true; console.error(`[ERROR] apply.yaml: ${problem}.`); }
 
   if (hasErrors) {
     console.error('\nValidation failed! Please fix the errors listed above.');

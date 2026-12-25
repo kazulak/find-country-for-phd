@@ -5,6 +5,7 @@ import * as yaml from 'js-yaml';
 import { toFlatCountry } from '../lib/country-model.js';
 import { toFlatCity } from '../lib/city-model.js';
 import { toFieldPay } from '../lib/field-pay.js';
+import { toApply } from '../lib/apply-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const countriesDir = path.join(__dirname, '../data/countries');
@@ -51,6 +52,9 @@ function runBuild() {
 
   const fields = toFieldPay(yaml.load(fs.readFileSync(path.join(__dirname, '../data/fields.yaml'), 'utf8')), byId);
   fs.writeFileSync(path.join(publicDataDir, 'fields.json'), JSON.stringify(fields, null, 2) + '\n', 'utf8');
+
+  const apply = toApply(yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8')), Object.keys(byId));
+  fs.writeFileSync(path.join(publicDataDir, 'apply.json'), JSON.stringify(apply, null, 2) + '\n', 'utf8');
 
   // Home cities for the distance figures, downloaded only when someone picks one
   fs.copyFileSync(path.join(__dirname, '../data/places.json'), path.join(publicDataDir, 'places.json'));
