@@ -14,7 +14,8 @@ import { FULL_VIEW, placeLabels, spreadOut, viewFor } from '../../lib/map-view.j
 const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data');
 const load = (dir) => fs.readdirSync(path.join(dataDir, dir)).filter((f) => f.endsWith('.yaml'))
   .map((f) => yaml.load(fs.readFileSync(path.join(dataDir, dir, f), 'utf8')));
-const countries = Object.fromEntries(load('countries').map((d) => [d.id, toFlatCountry(d)]));
+const tax = yaml.load(fs.readFileSync(new URL('../../data/tax.yaml', import.meta.url), 'utf8'));
+const countries = Object.fromEntries(load('countries').map((d) => [d.id, toFlatCountry(d, tax)]));
 const raw = Object.fromEntries(load('cities').map((d) => [d.id, d]));
 const cities = Object.fromEntries(Object.values(raw).map((d) => [d.id, toFlatCity(d, countries[d.country])]));
 const map = JSON.parse(fs.readFileSync(path.join(dataDir, 'map.json'), 'utf8'));

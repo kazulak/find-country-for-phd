@@ -5,8 +5,6 @@ stipend:
   amount_eur_per_year: 39600
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 25.9
-  deductions_manual: true
   local:
     amount: 2832.08
     currency: EUR
@@ -20,11 +18,9 @@ stipend:
     - label: From year 4, 30 h/week (75%)
       amount: 3357.38
       note: Earlier if relevant experience is credited
-      deductions_percent: 28
     - label: Full-time (100%), years 1-3
       amount: 3776.1
       note: 'Not the norm: FWF pays for at most 30 h/week'
-      deductions_percent: 29.4
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 1453
@@ -79,19 +75,6 @@ sources:
   - topic: pay
     title: 'finanz.at: gross-net calculator (contribution rates 2026)'
     url: https://www.finanz.at/steuern/brutto-netto-rechner/
-    accessed: '2026-12-23'
-  - topic: deductions
-    title: 'finanz.at: gross-net calculator, EUR 2,832.08'
-    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=2832.08
-    accessed: '2026-12-23'
-    note: Private calculator. Net is for a single person, with 14 salaries.
-  - topic: deductions
-    title: 'finanz.at: gross-net calculator, EUR 3,357.38'
-    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=3357.38
-    accessed: '2026-12-23'
-  - topic: deductions
-    title: 'finanz.at: gross-net calculator, EUR 3,776.10'
-    url: https://www.finanz.at/steuern/brutto-netto-rechner/?brutto=3776.1
     accessed: '2026-12-23'
   - topic: tuition
     title: 'oesterreich.gv.at: university fees'

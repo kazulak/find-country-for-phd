@@ -22,7 +22,7 @@ stipend:
     - label: Salaried project post (Research Support Officer II)
       amount: 31076
       note: A Master-level research job, taxed and insured. None of the ads we read was a PhD post
-      deductions_percent: 23.4
+      is_taxable: true
 tuition_fees:
   eu_students_eur_per_year: 600
   non_eu_students_eur_per_year: 11000
@@ -88,15 +88,6 @@ sources:
   - topic: pay
     title: 'University of Malta: Hili Ventures PhD scholarship (2026)'
     url: https://www.um.edu.mt/newspoint/noticesopportunities/2026/callforapplicationsthehiliventuresresearchfundphdscholarshipinhealthandwellbeingofchildrenandtheirfamilies.html
-    accessed: '2026-12-23'
-  - topic: deductions
-    title: 'PwC Tax Summaries: Malta, other taxes'
-    url: https://taxsummaries.pwc.com/malta/individual/other-taxes
-    accessed: '2026-12-23'
-    note: The 23.4% rate for the project post is our calculation from the 2026 tax and social security rates.
-  - topic: deductions
-    title: 'PwC Tax Summaries: Malta, taxes on personal income (reviewed 30 Sep 2026)'
-    url: https://taxsummaries.pwc.com/malta/individual/taxes-on-personal-income
     accessed: '2026-12-23'
   - topic: tuition
     title: 'University of Malta: fees and funding'

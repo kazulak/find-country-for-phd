@@ -6,6 +6,7 @@ import PayGap from '../../components/PayGap.astro';
 import { countries, meta, type Source } from '../../data/countries';
 import { citiesIn, people, RENT_KIND } from '../../data/cities';
 import { apply, ROUTE_LABEL, SUPERVISOR_LABEL } from '../../data/apply';
+import { taxRules } from '../../data/tax';
 import { HAS_FIELDS } from '../../data/fields';
 import { base, cityUrl, euro, flagUrl, STATUS_LABEL, withThe } from '../../lib/format';
 import { leftAfterRoom, leftOver } from '../../../lib/score-engine.js';
@@ -45,16 +46,12 @@ const payIntro = {
     ? 'There is no national rate: pay is set for each position. The first row is the figure used everywhere else on this site; the other rows are real offers or scales.'
     : 'There is no national rate: pay is set for each position. This is a typical advertised figure.',
 }[country.payStructure];
-const stepRates = country.payScale.slice(1).map((s) => s.ownRate);
-const netNote = country.payScale.length === 1 || country.deductionsPercent === 0
-  ? ''
-  : stepRates.every(Boolean)
-    ? 'Net uses a deduction rate worked out for each row, for a single person without children.'
-    : stepRates.some(Boolean)
-      ? 'Net uses a deduction rate worked out for the row where we have one, and the headline rate elsewhere, which overstates higher rows.'
-      : country.isTaxable
-        ? 'Net applies the same deduction rate to every row, so it overstates net pay for the higher rows.'
-        : 'Net applies the same contribution rate to every row.';
+const taxedRows = country.payScale.filter((s) => s.taxed).length;
+const netNote = taxedRows === country.payScale.length
+  ? `Net is worked out ${taxedRows > 1 ? 'for each row ' : ''}with the ${taxRules.year} tax rules, for a single person without children.`
+  : taxedRows > 0
+    ? `Scholarships are not taxed. Net for the taxed ${taxedRows > 1 ? 'jobs' : 'job'} is worked out with the ${taxRules.year} tax rules, for a single person without children.`
+    : country.deductionsPercent > 0 && country.payScale.length > 1 ? 'Net takes off the same contribution rate in every row.' : '';
 const payBasis = country.payBasis?.replace(/\.$/, '');
 const costBasis = country.costBasis?.replace(/\.$/, '') ?? 'Range from cheaper to more expensive university cities';
 
@@ -64,7 +61,6 @@ const ticks = Array.from({ length: max / 1000 + 1 }, (_, i) => i * 1000);
 const topics = Object.entries(TOPIC_LABELS)
   .map(([topic, label]) => ({ label, items: country.sources.filter((s: Source) => s.topic === topic) }))
   .filter((t) => t.items.length > 0);
-const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'));
 ---
 
 <Layout title={`PhD in ${withThe(country.name)}: pay, living costs and visas | PhD Europe`} description={description}>
@@ -259,7 +255,7 @@ const usesOecd = country.sources.some((s: Source) => s.url.includes('oecd.org'))
       <section class="method">
         <h2>How these numbers work</h2>
         <p>Pay comes from the pay table, funder rules or advert under Sources, converted at the {auto.exchange_rates?.year ?? 'latest'} ECB average rate.</p>
-        <p>{country.deductionsManual ? 'Net pay was worked out for this salary, for a single person without children.' : country.isTaxable ? (usesOecd ? `Net pay uses the OECD Taxing Wages rate (${auto.pay_deductions?.year ?? 'latest year'}) for a single person at 67% of the average wage.` : 'Net pay uses the rate under Tax & contributions.') : 'Only documented contributions are taken off this stipend.'} Your payslip will differ.</p>
+        <p>{taxedRows > 0 ? `Net pay follows the ${taxRules.year} income tax and contribution rules, for a single person without children who works the whole year. ${country.taxCovers ?? ''}` : country.deductionsPercent > 0 ? 'Only documented contributions are taken off this stipend.' : 'This stipend is not taxed.'} Your payslip will differ.</p>
         <p>Prices: Eurostat, {auto.price_level_index?.year ?? 'latest year'}. Life satisfaction: World Happiness Report, {auto.life_satisfaction?.year ?? 'latest year'}. English: EU survey, 2023, unless it says otherwise. Students from abroad: Eurostat. Weather: ERA5, {auto.climate?.period ?? 'last 10 years'}.</p>
         <p><a href="https://github.com/kazulak/find-country-for-phd/issues">Report a wrong number</a></p>
       </section>

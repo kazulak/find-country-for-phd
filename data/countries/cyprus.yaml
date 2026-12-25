@@ -18,11 +18,11 @@ stipend:
     - label: KIOS (University of Cyprus) salaried post, starting pay
       amount: 20400
       note: EUR 1,700 a month (2026 ad)
-      deductions_percent: 11.45
+      is_taxable: true
     - label: MSCA doctoral network post at KIOS
       amount: 34151.04
       note: EUR 2,845.92 a month (2026 ad), before a mobility allowance of EUR 689.99
-      deductions_percent: 16.3
+      is_taxable: true
 tuition_fees:
   eu_students_eur_per_year: 1000
   non_eu_students_eur_per_year: 1000
@@ -88,15 +88,6 @@ sources:
     url: https://www.kios.ucy.ac.cy/open_positions/european-msca-doctoral-network-phd-scholarship/
     accessed: '2026-12-23'
     note: Job advertisement.
-  - topic: deductions
-    title: 'PwC Tax Summaries: Cyprus, taxes on personal income (reviewed 4 Aug 2026)'
-    url: https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income
-    accessed: '2026-12-23'
-    note: 'Net rates for project posts are our calculation: 8.8% social insurance, 2.65% health contribution and 20% income tax above EUR 22,000.'
-  - topic: deductions
-    title: 'PwC Tax Summaries: Cyprus, other taxes'
-    url: https://taxsummaries.pwc.com/cyprus/individual/other-taxes
-    accessed: '2026-12-23'
   - topic: tuition
     title: 'Cyprus University of Technology: tuition fees'
     url: https://www.cut.ac.cy/studies/admissions/financial-matters/fees/

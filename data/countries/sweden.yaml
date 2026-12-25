@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 36900
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 19.6
   local:
     amount: 34000
     currency: SEK
@@ -79,10 +78,6 @@ sources:
     title: Högskoleförordning (1993:100), chapter 5 section 4
     url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/hogskoleforordning-1993100_sfs-1993-100/
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'Study in Sweden: PhD programmes'
     url: https://studyinsweden.se/plan-your-studies/degree-programmes/phd-programmes/

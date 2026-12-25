@@ -38,7 +38,6 @@
         "amount_eur_per_year",
         "is_taxable",
         "is_social_security_covered",
-        "deductions_percent",
         "pay_structure"
       ],
       "additionalProperties": false,
@@ -62,14 +61,10 @@
           ]
         },
         "deductions_percent": {
-          "description": "Income tax + employee social contributions as % of gross (0 for untaxed stipends without deductions). Refreshed from OECD Taxing Wages for taxed salaries.",
+          "description": "Untaxed stipends only: contributions as % of gross, 0 when nothing is deducted. Taxed pay is worked out from data/tax.yaml instead.",
           "type": "number",
           "minimum": 0,
           "maximum": 60
-        },
-        "deductions_manual": {
-          "description": "true when deductions_percent was worked out for this exact salary (payroll calculator or official rates, cited under topic deductions), so `npm run data:refresh` must not replace it with the OECD average-wage rate.",
-          "type": "boolean"
         },
         "local": {
           "description": "The pay figure as published at the source, in its own currency. `npm run data:refresh` converts it to amount_eur_per_year.",
@@ -130,11 +125,9 @@
               "note": {
                 "type": "string"
               },
-              "deductions_percent": {
-                "description": "Deductions for this step when a payroll calculation or official figure exists (tax is progressive, so higher steps lose more). Defaults to stipend.deductions_percent.",
-                "type": "number",
-                "minimum": 0,
-                "maximum": 60
+              "is_taxable": {
+                "description": "true for a taxed job listed next to an untaxed headline stipend (Cyprus, Malta). Defaults to stipend.is_taxable.",
+                "type": "boolean"
               }
             }
           }

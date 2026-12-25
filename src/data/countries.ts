@@ -26,7 +26,7 @@ export interface AutomatedSource {
 export interface DataMeta {
   refreshed: string | null;
   cities: Record<'population' | 'students' | 'survey' | 'climate', AutomatedSource> & { refreshed: string };
-  automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'phd_from_abroad' | 'climate' | 'pay_deductions' | 'exchange_rates', AutomatedSource>>;
+  automated_sources: Partial<Record<'price_level_index' | 'life_satisfaction' | 'phd_from_abroad' | 'climate' | 'exchange_rates', AutomatedSource>>;
 }
 
 export interface PayStep {
@@ -34,7 +34,8 @@ export interface PayStep {
   note: string | null;
   grossMonthly: number; // EUR, annual extras spread over 12 months
   netMonthly: number; // EUR, estimate
-  ownRate: boolean; // net uses a deduction rate worked out for this step
+  taxed: boolean; // net comes from the tax rules in data/tax.yaml
+  percent: number; // income tax + employee contributions at this pay, % of gross
   published: string; // e.g. "EUR 3,204 / month"
 }
 
@@ -51,8 +52,8 @@ export interface Country {
   grossSalary: number; // EUR per month
   netIncome: number; // EUR per month, rough estimate
   isTaxable: boolean;
-  deductionsManual: boolean; // rate worked out for this exact salary instead of the OECD average-wage rate
-  deductionsPercent: number; // income tax + employee social contributions, % of gross
+  deductionsPercent: number; // income tax + employee social contributions at the headline pay, % of gross
+  taxCovers: string | null; // what the tax rules of this country assume or leave out
   payBasis: string | null; // what the pay figure is, as published
   payStructure: 'steps' | 'flat_rate' | 'minimum_only' | 'set_per_position';
   payScale: PayStep[]; // pay over the PhD / by contract; first entry = headline

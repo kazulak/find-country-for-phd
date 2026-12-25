@@ -1,0 +1,227 @@
+# Income tax and employee contributions for 2026, for a single person without children, paid all year.
+# Amounts are a year's, in the country's own currency, unless the name says month or week.
+# Bands are [from, percent]: the percent applies to income above that amount, up to the next band.
+# lib/tax.js applies these numbers. Only the 17 countries where a PhD can be a taxed job are listed.
+year: 2026
+accessed: '2026-12-25'
+
+austria:
+  payments: 14
+  contributions: { regular: 18.07, extra: 17.07, cap_month: 6930 }
+  low_pay_discount: [[0, 2.95], [2225, 1.95], [2427, 0.95], [2630, 0]] # by monthly pay
+  expenses: 132
+  bands: [[0, 0], [13539, 20], [21992, 30], [36458, 40], [70365, 48], [104859, 50], [1000000, 55]]
+  credit: 496
+  extra_pay: { exempt: 620, percent: 6 }
+  covers: The 13th and 14th salaries are taxed at 6%.
+  sources:
+    - { title: 'PwC Tax Summaries: Austria, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/austria/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Austria, social security 2026', url: 'https://taxsummaries.pwc.com/austria/individual/other-taxes' }
+    - { title: 'Forum Media: lower unemployment contributions on low pay, 2026', url: 'https://www.forum-media.at/news/Personal-Management/Arbeitsrecht/Reduzierter-AlV-Beitrag-fuer-Niedrigverdiener-2026' }
+
+croatia:
+  pension: 20
+  pension_cap: 143496
+  pension_relief_month: { full_to: 700, amount: 300, none_from: 1300, share: 0.5 }
+  allowance: 7200
+  bands: [[0, 23], [60000, 33]]
+  covers: Uses Zagreb's tax rates, the highest in the country. Up to age 25 you pay no tax in the lower band, and from 26 to 30 half of it, so younger candidates keep more.
+  sources:
+    - { title: 'PwC Tax Summaries: Croatia, deductions 2026', url: 'https://taxsummaries.pwc.com/croatia/individual/deductions' }
+    - { title: 'PwC Tax Summaries: Croatia, social security 2026', url: 'https://taxsummaries.pwc.com/croatia/individual/other-taxes' }
+    - { title: 'Narodne novine: Zagreb income tax rates', url: 'https://narodne-novine.nn.hr/clanci/sluzbeni/2025_02_28_291.html' }
+
+cyprus:
+  contributions: [{ name: social insurance, percent: 8.8, cap: 68904 }, { name: health, percent: 2.65, cap: 180000 }]
+  bands: [[0, 0], [22000, 20], [32000, 25], [42000, 30], [72000, 35]]
+  covers: Applies to project posts. PhD scholarships are not taxed.
+  sources:
+    - { title: 'PwC Tax Summaries: Cyprus, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Cyprus, social contributions 2026', url: 'https://taxsummaries.pwc.com/cyprus/individual/other-taxes' }
+
+denmark:
+  atp: 1188
+  labour_market: 8
+  bottom: 12.01
+  municipal: 25.049
+  personal_allowance: 54100
+  employment_deduction: { percent: 12.75, max: 63300 }
+  job_deduction: { percent: 4.5, from: 235200, max: 3100 }
+  higher: [[0, 0], [641200, 7.5], [777900, 15], [2592700, 20]] # after the 8% labour market tax
+  covers: Uses the average municipal tax, without church tax.
+  sources:
+    - { title: 'PwC Tax Summaries: Denmark, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/denmark/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Denmark, deductions 2026', url: 'https://taxsummaries.pwc.com/denmark/individual/deductions' }
+    - { title: 'Danish Tax Agency: employment and job deductions', url: 'https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag' }
+
+estonia:
+  contributions: [{ name: unemployment insurance, percent: 1.6 }, { name: funded pension, percent: 2 }]
+  allowance: 8400
+  bands: [[0, 22]]
+  covers: Includes the 2% funded pension that residents born after 1982 join. You can leave it.
+  sources:
+    - { title: 'PwC Tax Summaries: Estonia, deductions 2026', url: 'https://taxsummaries.pwc.com/estonia/individual/deductions' }
+    - { title: 'Estonian Tax and Customs Board: tax rates 2024-2026', url: 'https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates' }
+
+finland:
+  contributions: [{ name: pension, percent: 7.3 }, { name: unemployment insurance, percent: 0.89 }]
+  daily_allowance: { percent: 0.88, from_pay: 17255 }
+  medical_care: 1.1
+  expenses: 750
+  basic_deduction: { max: 4265, taper: 18 }
+  bands: [[0, 12.64], [22000, 19], [32600, 30.25], [40100, 33.25], [52100, 37.5]]
+  municipal: 7.57
+  work_credit: { percent: 18, max: 3430, taper: 2, taper_from: 35000, taper_to: 50550 }
+  broadcasting: { percent: 2.5, from: 15150, max: 160 }
+  covers: Uses the average municipal tax, without church tax.
+  sources:
+    - { title: 'PwC Tax Summaries: Finland, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/finland/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Finland, social contributions 2026', url: 'https://taxsummaries.pwc.com/finland/individual/other-taxes' }
+    - { title: 'Finnish Tax Administration: automatic deductions 2026', url: 'https://vero.fi/henkiloasiakkaat/vahennykset/mita-voi-vahentaa/verohallinto-laskee-nama-vahennykset-automaattisesti/' }
+    - { title: 'Taxpayers Association of Finland: average municipal tax 2026', url: 'https://www.veronmaksajat.fi/tutkimus-ja-tilastot/suomen-verot-ja-menot/veromuutokset/veromuutoksia-2026/' }
+
+france:
+  ceiling: 48060
+  pension: { on_all: 0.4, to_ceiling: 6.9 }
+  extra_pension: { to_ceiling: 2.84, above: 7.06 }
+  csg: { base: 98.25, deductible: 6.8, not_deductible: 2.9 }
+  expenses: { percent: 10, max: 14555 }
+  bands: [[0, 0], [11600, 11], [29579, 30], [84577, 41], [181917, 45]]
+  small_tax_relief: { up_to: 1982, amount: 897, percent: 45.25 }
+  covers: Based on a public university contract. The tax bands are the ones used in 2026.
+  sources:
+    - { title: 'Service-Public: income tax bands and relief', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34328' }
+    - { title: 'justice.fr: contributions of public contract staff 2026', url: 'https://www.justice.fr/fiche/cotisations-salariales-agent-contractuel-fonction-publique' }
+    - { title: 'Service-Public: 10% deduction for work expenses', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1989' }
+
+germany:
+  pension: { percent: 9.3, cap: 101400 }
+  unemployment: { percent: 1.3, cap: 101400 }
+  health: { percent: 8.75, cap: 69750, deductible: 8.45 }
+  care: { percent: 2.4, cap: 69750 }
+  # The employer's pension payment partly counts as pay for social insurance: what is above EUR 100 a month,
+  # plus 2.5% of the pay behind those EUR 100, less EUR 13.30 a month.
+  workplace_pension: { percent: 1.81, employer_percent: 5.49, free_month: 100, notional_percent: 2.5, notional_free_month: 13.3 }
+  expenses: 1266 # 1,230 for work and 36 for special expenses
+  formula: { free: 12348, first: [17799, 914.51, 1400], second: [69878, 173.1, 2397, 1034.87], third: [277825, 0.42, 11135.63], top: [0.45, 19470.38] }
+  solidarity: { from_tax: 20350, percent: 5.5, phase_in: 11.9 }
+  covers: Tax class I, average public health insurance, no church tax. Includes the 1.81% public-sector pension.
+  sources:
+    - { title: 'Income Tax Act, section 32a: tax formula 2026', url: 'https://www.gesetze-im-internet.de/estg/__32a.html' }
+    - { title: 'Federal Ministry of Health: contributions 2026', url: 'https://www.bundesgesundheitsministerium.de/beitraege' }
+    - { title: 'German government: social insurance ceilings 2026', url: 'https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514' }
+    - { title: 'NRW tax administration: how the public-sector pension is taxed and insured', url: 'https://www.finanzverwaltung.nrw.de/hinweise-zur-zusatzversorgung' }
+    - { title: 'oeffentlicher-dienst.info: TV-L pay calculator 2026 (used as a check)', url: 'https://oeffentlicher-dienst.info/c/t/rechner/tv-l/allg?g=E_13&id=tv-l-2026&z=100' }
+
+latvia:
+  contributions: [{ name: social insurance, percent: 10.5, cap: 105300 }]
+  allowance: 6600
+  bands: [[0, 25.5], [105300, 33]]
+  sources:
+    - { title: 'PwC Tax Summaries: Latvia, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/latvia/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Latvia, deductions 2026', url: 'https://taxsummaries.pwc.com/latvia/individual/deductions' }
+    - { title: 'PwC Tax Summaries: Latvia, social contributions 2026', url: 'https://taxsummaries.pwc.com/latvia/individual/other-taxes' }
+
+luxembourg:
+  contributions: [{ name: health, percent: 3.05, cap: 166279.56 }, { name: pension, percent: 8.5, cap: 166279.56 }]
+  care: { percent: 1.4, free: 8313.96 }
+  expenses: 1020 # 540 for work and 480 for special expenses
+  bands: [[0, 0], [13230, 8], [15435, 9], [17640, 10], [19845, 11], [22050, 12], [24255, 14], [26550, 16], [28845, 18], [31140, 20], [33435, 22], [35730, 24], [38025, 26], [40320, 28], [42615, 30], [44910, 32], [47205, 34], [49500, 36], [51795, 38], [54090, 39], [117450, 40], [176160, 41], [234870, 42]]
+  solidarity: 7
+  credits: { employee: 600, co2: 216, fade_from: 40000, fade_to: 80000 }
+  minimum_wage_credit_month: { from: 1800, full_to: 3000, to: 3600, amount: 81 }
+  sources:
+    - { title: 'PwC Tax Summaries: Luxembourg, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/luxembourg/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Luxembourg, credits 2026', url: 'https://taxsummaries.pwc.com/luxembourg/individual/other-tax-credits-and-incentives' }
+    - { title: 'FEDIL: social contributions from 1 June 2026', url: 'https://fedil.lu/en/publications/social-parameters-applicable-as-from-june-1st-2026/' }
+    - { title: 'LCGB: tax credits 2026', url: 'https://lcgb.lu/files/2026/05/2026-Credits-dimpots-Apercu-FR.pdf' }
+
+malta:
+  social_security: { percent: 10, max_week: 55.93 }
+  bands: [[0, 0], [12000, 15], [16000, 25], [60000, 35]]
+  covers: Applies to project posts. PhD scholarships are not taxed.
+  sources:
+    - { title: 'PwC Tax Summaries: Malta, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/malta/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Malta, social security 2026', url: 'https://taxsummaries.pwc.com/malta/individual/other-taxes' }
+
+netherlands:
+  pension: { percent: 8.13, free: 19200 }
+  disability_pension: { percent: 0.21, free: 29700 }
+  bands: [[0, 35.75], [38883, 37.56], [78426, 49.5]]
+  general_credit: { max: 3115, taper: 6.398, taper_from: 29736 }
+  work_credit: [[0, 8.324], [11965, 31.009], [25845, 1.95], [45592, -6.51]]
+  covers: Includes the ABP pension contribution. The 30% ruling is not included; with it you would keep more.
+  sources:
+    - { title: 'Belastingdienst: box 1 rates 2026', url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1' }
+    - { title: 'Belastingdienst: general tax credit 2026', url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026' }
+    - { title: 'Belastingdienst: employment tax credit 2026', url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026' }
+    - { title: 'ABP: pension contributions 2026', url: 'https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel-2026.pdf' }
+
+norway:
+  national_insurance: 7.6
+  workplace_pension: 2
+  minimum_deduction: { percent: 46, max: 95700 }
+  personal_allowance: 114550
+  general: 22
+  bracket: [[0, 0], [226100, 1.7], [318300, 4], [725050, 13.7], [980100, 16.8], [1467200, 17.8]]
+  covers: Includes the 2% state pension fund contribution. In your first year you can choose a flat 25% tax instead.
+  sources:
+    - { title: 'PwC Tax Summaries: Norway, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/norway/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Norway, deductions 2026', url: 'https://taxsummaries.pwc.com/norway/individual/deductions' }
+    - { title: 'PwC Tax Summaries: Norway, national insurance 2026', url: 'https://taxsummaries.pwc.com/norway/individual/other-taxes' }
+    - { title: 'University of Oslo: your pension', url: 'https://www.uio.no/intranett/ansettelsesforhold/utbetalinger/pensjon/' }
+
+slovenia:
+  contributions: [{ name: social security, percent: 22.1 }, { name: long-term care, percent: 1 }]
+  health_month: 39.36
+  allowance: { base: 5551.93, extra: 20832.39, taper: 1.17259, up_to: 17766.18 }
+  bands: [[0, 16], [9721.43, 26], [28592.44, 33], [57184.88, 39], [82346.23, 50]]
+  covers: Up to age 29 there is a further tax allowance, so younger candidates keep a little more.
+  sources:
+    - { title: 'PwC Tax Summaries: Slovenia, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/slovenia/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Slovenia, deductions 2026', url: 'https://taxsummaries.pwc.com/slovenia/individual/deductions' }
+    - { title: 'PwC Tax Summaries: Slovenia, contributions 2026', url: 'https://taxsummaries.pwc.com/slovenia/individual/other-taxes' }
+
+spain:
+  contributions: [{ name: social security, percent: 6.5, cap: 61214.4 }]
+  expenses: 2000
+  low_pay_reduction: { max: 7302, from: 14852, taper: 1.75, then_from: 17673.52, then_max: 2364.34, then_taper: 1.14, to: 19747.5 }
+  personal_allowance: 5550
+  bands: [[0, 19], [12450, 24], [20200, 30], [35200, 37], [60000, 45], [300000, 47]]
+  low_pay_credit: { max: 590.89, from: 17094, taper: 20 }
+  covers: Uses the general tax scale. Each region sets part of the tax, so it varies a little.
+  sources:
+    - { title: 'PwC Tax Summaries: Spain, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/spain/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Spain, deductions 2026', url: 'https://taxsummaries.pwc.com/spain/individual/deductions' }
+    - { title: 'Spanish Tax Agency: how tax on pay is worked out, 2026', url: 'https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf' }
+    - { title: 'OCU: tax credit for low pay 2026', url: 'https://www.ocu.org/dinero/trabajo-paro/noticias/smi-iprem' }
+
+sweden:
+  base_amount: 59200
+  basic_allowance: [[0, 0.423, 0], [0.99, 0.225, 0.2], [2.72, 0.77, 0], [3.11, 1.081, -0.1], [7.88, 0.293, 0]] # base amounts: from, fixed part, share of pay
+  municipal: 32.38
+  national: [[0, 0], [643000, 20]]
+  job_credit: [[0, 100], [0.91, 38.74], [3.24, 25.1], [8.08, 0]] # by pay in base amounts
+  income_credit: { percent: 0.75, from: 40000, max: 1500 }
+  public_service: { percent: 1, max: 1180 }
+  burial: 0.293
+  covers: Uses the average municipal tax. The 7% pension fee is fully credited back, so it costs nothing.
+  sources:
+    - { title: 'Swedish Ministry of Finance: tax calculation manual 2026', url: 'https://www.regeringen.se/contentassets/1ed01e00001b42e5ad8d47433db63ece/berakningskonventioner_2026.pdf' }
+    - { title: 'Income Tax Act, chapters 63 and 67', url: 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/' }
+    - { title: 'Statistics Sweden: local taxes 2026', url: 'https://www.scb.se/hitta-statistik/statistik-efter-amne/offentlig-ekonomi/finanser-for-den-kommunala-sektorn/kommunalskatterna/pong/statistiknyhet/kommunalskatterna-2026/' }
+
+switzerland:
+  contributions: [{ name: old-age and disability insurance, percent: 5.3 }, { name: unemployment insurance, percent: 1.1, cap: 148200 }, { name: accident insurance, percent: 1, cap: 148200 }]
+  workplace_pension: { percent: 3.5, from_pay: 22680, free: 26460, min_base: 3780, max_pay: 90720 }
+  assumed_pension: 6.5 # what the withholding table takes off before tax
+  canton: { insurance: 2900, work_percent: 10, work_min: 6600, work_max: 12400, multiplier: 2.079 }
+  canton_bands: [[0, 0], [7000, 2], [12000, 3], [16800, 4], [24800, 5], [34500, 6], [45700, 7], [58800, 8], [76400, 9], [110400, 10], [144100, 11], [197400, 12], [266700, 13]]
+  federal: { insurance_percent: 3, insurance_max: 1800, travel_and_meals: 4000, work_percent: 3, work_min: 2000, work_max: 4000 }
+  federal_bands: [[0, 0], [15200, 0.77], [33200, 0.88], [43500, 2.64], [58000, 2.97], [76200, 5.94], [82100, 6.6], [108900, 8.8], [141500, 11], [185100, 13.2]]
+  covers: Tax at source in canton Zurich. Includes the legal minimum workplace pension at ages 25 to 34. Health insurance is not deducted from pay; you pay it yourself.
+  sources:
+    - { title: 'Canton Zurich: how tax at source is worked out, 2026', url: 'https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/quellensteuer-tarife.html' }
+    - { title: 'PwC Tax Summaries: Switzerland, taxes on personal income 2026', url: 'https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income' }
+    - { title: 'PwC Tax Summaries: Switzerland, social security 2026', url: 'https://taxsummaries.pwc.com/switzerland/individual/other-taxes' }
+    - { title: 'Federal Social Insurance Office: workplace pension limits 2026', url: 'https://www.bsv.admin.ch/dam/de/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_25_26_d.pdf' }

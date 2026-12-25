@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 43400
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 23.1
   local:
     amount: 43445
     currency: EUR
@@ -70,10 +69,6 @@ sources:
     url: https://chronicle.lu/category/education-1/63025-luxembourg-reforms-national-research-fund-doctoral-support-system
     accessed: '2026-12-23'
     note: News report.
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'Guichet.lu: enrolling at the University of Luxembourg (doctorate)'
     url: https://guichet.public.lu/en/citoyens/famille-education/etudes-superieures/inscription-etudes-superieures/inscription-uni-lux.html

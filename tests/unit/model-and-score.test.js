@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as yaml from 'js-yaml';
 import { toFlatCountry, estimateNetMonthly } from '../../lib/country-model.js';
+import { takeHome } from '../../lib/tax.js';
 import { rankCountries, leftOver, PRIORITIES, MUST_HAVES, CLOSE_CALL } from '../../lib/score-engine.js';
 
 const countriesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/countries');
@@ -13,7 +14,8 @@ const raw = Object.fromEntries(
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => { const d = yaml.load(fs.readFileSync(path.join(countriesDir, f), 'utf8')); return [d.id, d]; })
 );
-const flat = Object.fromEntries(Object.values(raw).map((d) => [d.id, toFlatCountry(d)]));
+const tax = yaml.load(fs.readFileSync(new URL('../../data/tax.yaml', import.meta.url), 'utf8'));
+const flat = Object.fromEntries(Object.values(raw).map((d) => [d.id, toFlatCountry(d, tax)]));
 
 describe('country model', () => {
   test('maps all 30 countries', () => {
@@ -36,7 +38,7 @@ describe('country model', () => {
   });
 
   test('keeps missing life-satisfaction data missing instead of inventing a value', () => {
-    const withoutScore = toFlatCountry({ ...raw.spain, happiness_index: null });
+    const withoutScore = toFlatCountry({ ...raw.spain, happiness_index: null }, tax);
     assert.equal(withoutScore.happinessIndex, null);
   });
 
@@ -104,17 +106,21 @@ describe('country model', () => {
     }
   });
 
-  test('a step with its own deduction rate uses it instead of the headline rate', () => {
+  test('taxed pay goes through the tax rules, step by step', () => {
     for (const d of Object.values(raw)) {
-      (d.stipend.steps ?? []).forEach((step, i) => {
-        const shown = flat[d.id].payScale[i];
-        const rate = step.deductions_percent ?? d.stipend.deductions_percent;
-        assert.ok(Math.abs(shown.netMonthly - shown.grossMonthly * (1 - rate / 100)) <= 1, `${d.id}: ${step.label}`);
+      const { steps, local, is_taxable: taxable, deductions_percent: flatRate } = d.stipend;
+      flat[d.id].payScale.forEach((shown, i) => {
+        const step = steps?.[i] ?? { amount: local.amount };
+        const year = step.amount * (local.per === 'month' ? (local.payments_per_year ?? 12) : 1);
+        const percent = step.is_taxable ?? taxable ? takeHome(d.id, year, tax).percent : flatRate;
+        assert.ok(Math.abs(shown.netMonthly - shown.grossMonthly * (1 - percent / 100)) <= 1.5, `${d.id}: ${shown.label}`);
+        assert.ok(Math.abs(shown.percent - percent) <= 0.051, `${d.id}: ${shown.label}`);
       });
     }
     const de = flat.germany.payScale;
-    const kept = (s) => s.netMonthly / s.grossMonthly;
-    assert.ok(kept(de.find((s) => s.label.startsWith('100% contract, year 1'))) < kept(de[0]), 'progressive tax: a full-time contract keeps a smaller share');
+    assert.ok(de.find((s) => s.label.startsWith('100% contract, year 1')).percent > de[0].percent, 'progressive tax: a full-time contract keeps a smaller share');
+    assert.equal(flat.cyprus.payScale[0].percent, 0, 'a scholarship is not taxed');
+    assert.ok(flat.cyprus.payScale[2].taxed && flat.cyprus.payScale[2].percent > 10, 'a project post is');
   });
 
   test('funded candidates never pay more than the list fee, and the basis is explained', () => {
@@ -126,9 +132,9 @@ describe('country model', () => {
     }
   });
 
-  test('a manually worked-out deduction rate cites its source', () => {
-    for (const d of Object.values(raw).filter((x) => x.stipend.deductions_manual)) {
-      assert.ok(d.sources.some((s) => s.topic === 'deductions'), d.id);
+  test('every deduction cites its source', () => {
+    for (const c of Object.values(flat).filter((x) => x.payScale.some((s) => s.percent > 0))) {
+      assert.ok(c.sources.some((s) => s.topic === 'deductions' && s.accessed), c.id);
     }
   });
 
@@ -138,10 +144,11 @@ describe('country model', () => {
     }
   });
 
-  test('net pay subtracts the profile deduction rate', () => {
+  test('net pay subtracts the deductions', () => {
     assert.equal(estimateNetMonthly(12000, 0), 1000);
     assert.equal(estimateNetMonthly(12000, 25), 750);
-    assert.equal(flat.germany.netIncome, Math.round((raw.germany.stipend.amount_eur_per_year / 12) * (1 - raw.germany.stipend.deductions_percent / 100)));
+    for (const c of Object.values(flat)) assert.deepEqual([c.netIncome, c.deductionsPercent], [c.payScale[0].netMonthly, c.payScale[0].percent], c.id);
+    assert.throws(() => toFlatCountry({ ...raw.poland, stipend: { ...raw.poland.stipend, is_taxable: true } }, tax), /no rules/);
   });
 });
 

@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 25500
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 18.9
   local:
     amount: 25457
     currency: EUR
@@ -103,10 +102,6 @@ sources:
     title: 'BOE: Ley 14/2011 (Science Law), article 21, predoctoral contract'
     url: https://www.boe.es/buscar/act.php?id=BOE-A-2011-9617
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'UC3M: doctoral fees'
     url: https://www.uc3m.es/doctorado/tasas

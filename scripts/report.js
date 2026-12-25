@@ -51,7 +51,7 @@ const todo = {};
 for (const p of profiles) {
   const sources = p.sources || [];
   const topics = new Set(sources.map(s => s.topic));
-  // Taxed salaries get their deductions from OECD automatically.
+  // Taxed pay is sourced in data/tax.yaml.
   if (p.stipend.is_taxable) topics.add('deductions');
   if (!p.stipend.is_taxable && p.stipend.deductions_percent === 0) topics.add('deductions');
   const missing = TOPICS.filter(t => !topics.has(t));

@@ -5,6 +5,7 @@ import * as yaml from 'js-yaml';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { rentEur } from '../lib/city-model.js';
+import { TAXED_COUNTRIES, taxProblems } from '../lib/tax.js';
 import { applyProblems } from '../lib/apply-model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -88,7 +89,10 @@ function validate() {
         const structure = data.stipend.pay_structure;
         if ((structure === 'steps') && !steps) fail(`[ERROR] File "${file}": pay_structure is "steps" but stipend.steps is missing.`);
         if ((structure === 'flat_rate') && steps) fail(`[ERROR] File "${file}": pay_structure is "flat_rate" but stipend.steps lists different amounts.`);
-        if (steps?.[0].deductions_percent !== undefined) fail(`[ERROR] File "${file}": the first step uses stipend.deductions_percent; remove its own rate.`);
+        const flatRate = data.stipend.deductions_percent;
+        if (steps?.[0].is_taxable !== undefined) fail(`[ERROR] File "${file}": the first step uses stipend.is_taxable; remove its own.`);
+        if (data.stipend.is_taxable === (flatRate !== undefined)) fail(`[ERROR] File "${file}": taxed pay uses data/tax.yaml, so only an untaxed stipend has deductions_percent.`);
+        if ((data.stipend.is_taxable || steps?.some((s) => s.is_taxable)) && !TAXED_COUNTRIES.includes(data.id)) fail(`[ERROR] File "${file}": taxed pay needs rules in data/tax.yaml.`);
         const fees = data.tuition_fees;
         if (fees.funded.eu_eur_per_year > fees.eu_students_eur_per_year || fees.funded.non_eu_eur_per_year > fees.non_eu_students_eur_per_year) {
           fail(`[ERROR] File "${file}": a funded candidate cannot pay more than the list fee.`);
@@ -107,8 +111,8 @@ function validate() {
           || Math.round((low + high) / 2 / 10) * 10 !== cost.estimated_monthly_expenses_eur) {
           fail(`[ERROR] File "${file}": cost_of_living EUR figures do not match cost_of_living.local. Run \`npm run data:refresh\`.`);
         }
-        if (data.stipend.deductions_manual && !topics.has('deductions')) {
-          fail(`[ERROR] File "${file}": deductions_manual needs a source with topic "deductions".`);
+        if (flatRate > 0 && !topics.has('deductions')) {
+          fail(`[ERROR] File "${file}": deductions_percent needs a source with topic "deductions".`);
         }
         for (const required of ['living_costs', 'tuition', 'phd_system', 'funding']) {
           if (!topics.has(required)) fail(`[ERROR] File "${file}": no source with topic "${required}".`);
@@ -159,6 +163,10 @@ function validate() {
     if (!covered.has(id)) { hasErrors = true; console.error(`[ERROR] No city in data/cities/ for ${id}.`); }
   }
   if (!hasErrors) console.log(`[OK] ${cityFiles.length} cities are valid.`);
+
+  // Tax rules
+  const tax = yaml.load(fs.readFileSync(path.join(__dirname, '../data/tax.yaml'), 'utf8'));
+  for (const problem of taxProblems(tax)) { hasErrors = true; console.error(`[ERROR] tax.yaml: ${problem}.`); }
 
   // How to apply
   const apply = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));

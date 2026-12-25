@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 32400
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 22.6
   local:
     amount: 2700
     currency: EUR
@@ -90,10 +89,6 @@ sources:
     title: 'Eurydice: Finland, third cycle (PhD) programmes'
     url: https://eurydice.eacea.ec.europa.eu/eurypedia/finland/third-cycle-phd-programmes
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'Study in Finland: doctoral admissions'
     url: https://www.studyinfinland.fi/admissions/doctoral-admissions

@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 44700
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 18.3
   local:
     amount: 3204
     currency: EUR
@@ -19,15 +18,12 @@ stipend:
     - label: Year 2 (P1)
       amount: 3706
       note: Automatic after 12 months
-      deductions_percent: 22.7
     - label: Year 3 (P2)
       amount: 3873
       note: After a yearly review
-      deductions_percent: 23.9
     - label: Year 4 (P3)
       amount: 4051
       note: Equals salary scale 10, step 2
-      deductions_percent: 25
 tuition_fees:
   eu_students_eur_per_year: 0
   non_eu_students_eur_per_year: 0
@@ -83,23 +79,6 @@ sources:
     title: CAO Nederlandse Universiteiten 2026-2027 (final text)
     url: https://www.universiteitenvannederland.nl/files/publications/CAO%20NU%202026-2027%20definitieve%20cao%20tekst%20%28schone%20versie%29%20dec%202026.pdf
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'Belastingdienst: box 1 rates 2026'
-    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
-    accessed: '2026-12-23'
-    note: Net pay for years 2-4 is our calculation from the official 2026 tax bands and credits, before pension premiums. The 30% ruling is not included.
-  - topic: deductions
-    title: 'Belastingdienst: general tax credit 2026'
-    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026
-    accessed: '2026-12-23'
-  - topic: deductions
-    title: 'Belastingdienst: employment tax credit 2026'
-    url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026
-    accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'TU Delft: PhD fees and funding'
     url: https://www.tudelft.nl/en/education/programmes/phd/phd-admission/fees-and-funding

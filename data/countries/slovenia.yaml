@@ -5,7 +5,6 @@ stipend:
   amount_eur_per_year: 26800
   is_taxable: true
   is_social_security_covered: true
-  deductions_percent: 33
   local:
     amount: 2234.04
     currency: EUR
@@ -83,10 +82,6 @@ sources:
     title: 'ARIS: stable funding and young researchers'
     url: https://www.aris-rs.si/dejavnosti/financiranje-znanosti/stabilno-financiranje-in-mladi-raziskovalci
     accessed: '2026-12-23'
-  - topic: deductions
-    title: 'OECD Taxing Wages: income tax + employee SSC, single person at 67% of average wage (refreshed by npm run data:refresh)'
-    url: https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.CTP.TPS&df%5Bid%5D=DSD_TAX_WAGES_COMP%40DF_TW_COMP
-    accessed: '2026-09-29'
   - topic: tuition
     title: 'University of Ljubljana, Faculty of Arts: doctoral enrolment'
     url: https://www.ff.uni-lj.si/en/study/third-cycle-doctoral-study-programmes/application-enrolment

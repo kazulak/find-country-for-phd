@@ -43,6 +43,13 @@ for (const file of fs.readdirSync(citiesDir).filter(f => f.endsWith('.yaml'))) {
   }
 }
 
+const { year, accessed: taxAccessed, ...taxBy } = yaml.load(fs.readFileSync(path.join(__dirname, '../data/tax.yaml'), 'utf8'));
+for (const [id, t] of Object.entries(taxBy)) {
+  for (const { url } of t.sources) {
+    if (!urls.has(url)) urls.set(url, []);
+    urls.get(url).push(`${id}, tax`);
+  }
+}
 const { accessed, ...applyBy } = yaml.load(fs.readFileSync(path.join(__dirname, '../data/apply.yaml'), 'utf8'));
 for (const [id, a] of Object.entries(applyBy)) {
   for (const { url } of [...(a.where || []), ...(a.dates || []), ...(a.sources || [])]) {
